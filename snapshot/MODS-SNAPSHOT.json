@@ -1,11 +1,7 @@
 [
   {
-    "path": ".doorstop_version",
-    "sha256": "2744735fee2ee237e29f592f88ab669dc8d478fca31e6da4caf9a4a1b3abb7f1"
-  },
-  {
     "path": "BepInEx/config/user.elvenwatcher.heroineoutfits.cfg",
-    "sha256": "4df28844855e4ddf1067380f640a156b3f46791a9085e4f4ef256c38eed4ed58"
+    "sha256": "b1fb312c3b119b3a4b12a7e5c1338eeb995762bce554e19ec4c9d53f8be98593"
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.swordmouseaim.cfg",
@@ -13,7 +9,11 @@
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.tweaks.cfg",
-    "sha256": "de433e0aaf08abd3dbd793a6facd4c00b33464db7d4ab6d359462d5610fbcc97"
+    "sha256": "3c38fcd84cecd2e89bdf4bd9d8a0612b2056ecffd770436abc3af8259a48a31a"
+  },
+  {
+    "path": ".doorstop_version",
+    "sha256": "2744735fee2ee237e29f592f88ab669dc8d478fca31e6da4caf9a4a1b3abb7f1"
   },
   {
     "path": "BepInEx/core/0Harmony.dll",
@@ -188,6 +188,10 @@
     "sha256": "5d60533b1b504a46c788c21aad5302282a8689ff46b27875c038c602b0772074"
   },
   {
+    "path": "BepInEx/plugins/ExtraHeroineSprites/hair.masks.before",
+    "sha256": "fcd6106b3adfb9ac078e7612c9753b613802ef12d0ae55041f322c1e9c4be2e7"
+  },
+  {
     "path": "BepInEx/plugins/HeroineLowHealth/LowHealthSupport.dll",
     "sha256": "3deb01add8b0fe632449f0590929d4b813ef8367c2f3f9097d9fa7bea9a5a25d"
   },
@@ -260,12 +264,28 @@
     "sha256": "ffcbe2e8032ce69393186e1a2e1b06181e2848992db0d73578050adfde7f1949"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/受傷2.png",
+    "sha256": "b364e8f8cd810eb4295b9a03b6858212a73ec9ee00dce4984f6b27e73347fdf9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/受傷3.png",
+    "sha256": "97325881587b306befa7766dc21370807fb9266cf72a499c1e242b147e6c24c9"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/受傷4.png",
-    "sha256": "432ab62f1db0eecc2e23bee1a9c71f2afc5a5ee27d557f8ca9679753122e0156"
+    "sha256": "bc3f6a495e01f8839b9e602973f988fee572c8c5ae56f06b6dab198d678011ce"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/射手血量25%以下.png",
-    "sha256": "5ce3da5bd5da1ba7a34d8eb4ae97ab4def7507664736447af3da8df581593020"
+    "sha256": "24dcf526c4c2592d32bf6a24c7156e70d984da58eb2843623459062681f03198"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/射手血量50%.png",
+    "sha256": "a7d8d1c67c1626aef00a7d33bd738a667d086c247c83ff66ec57bb656c873f9c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/射手血量75%.png",
+    "sha256": "e64c2d9bca6f41f0884ad9c772e7d8d0a59c7cba1754f30a65f49d1215985f9f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/弓箭放傷害技能1.png",
@@ -317,7 +337,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/戰士血量25%以下.png",
-    "sha256": "9829b9fd57dcce588a6f411fd3778ea60de1b95c885fb4fe77fb0caf424cf6b5"
+    "sha256": "ed05326e535bf13dc5b51ff4ebf6f73d9eca7d37e445fe825a9623a67afb3f00"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/戰士血量75%.png",
+    "sha256": "a6c0998ff51be456ad90e50be5404605762bede1c5856302504a7dbc0ba4b519"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/戰士集氣1.png",
@@ -353,7 +377,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/法師血量25%.png",
-    "sha256": "ec6748f39e8df88435e2bb32d027572ee0ad6c432b7c1b8854a617626d423f50"
+    "sha256": "ec44777397b2f1fb4491fe436eeb511deea4de83911dfd50a329cfcdcd3dbd32"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/法師血量50%.png",
+    "sha256": "181befb3afaa396ef65cd6b95deaec5bedfe47f7f0a265d695e6b436fc3c865f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/法師血量75%.png",
+    "sha256": "4fedb3188fd1ea4a96a76a646a02ac548dcd838b231712b85de1fee08fb16bc6"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/法師集氣1.png",
@@ -428,12 +460,28 @@
     "sha256": "0af827b8333fe5d84dd92d7ca8eb039be301a6efb2cce2cf8950ebd3e4c2b4be"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/受傷2.png",
+    "sha256": "270ce16f4cf21f7008ed98d1acfab1826479b25da63258408766c7f89feb6a42"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/受傷3.png",
+    "sha256": "684304f5f12dd007d426cf92d5f2efaba8fcfff3e6cc386ee05e64dafee4fa23"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/受傷4.png",
     "sha256": "25af4696002166cf4830d609110097650f6548a5b306ebe370bcdf40a26da3f8"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/射手血量25%以下.png",
-    "sha256": "b73713d949fa5ab5217be561a7f320c69d5e3b7fabb05e9f9daa2c47ba6937cb"
+    "sha256": "47b61d14ae71e98ecad532b911af16a1fde990f0da2f6fe2216a3c2d36915b66"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/射手血量50%.png",
+    "sha256": "b6ce18c259f10d512a1a52ca60e13803396c416d6f7b8c353642e1dbed359f5e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/射手血量75%.png",
+    "sha256": "76878357468a167b3f47204d7ded86cd837740a98ad19d15fd55798e2bf5a752"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/弓箭放傷害技能1.png",
@@ -485,7 +533,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/戰士血量25%以下.png",
-    "sha256": "42a1f785f7796e2deba083d408899509d89cf0fb999cb75586c678b8cb97dbd4"
+    "sha256": "38551bfede00fff0dbde38d259e8157876e5af47444c1558e1ba95fce1fff9ac"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/戰士血量75%.png",
+    "sha256": "6bcd967e565b48c9f5c4c9b02bbd6f7bed06a2c3591e1d084f8f0666b2136c3f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/戰士集氣1.png",
@@ -521,7 +573,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/法師血量25%.png",
-    "sha256": "c495b9e9842778bb019e05ba115fcc95be1dc944ef0f6ef1246c8f74edf408c5"
+    "sha256": "684b7997f0b6ed1a3bb7c5f830fb50bc77e2b583103bcfd338c008f5f2334073"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/法師血量50%.png",
+    "sha256": "67a65667256e7e7fd889c81bfa20c3e107abaf8fc60a683495d9475bea0a34af"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/法師血量75%.png",
+    "sha256": "16a1c44c804aaba2d7a19ab8b395ecdcc246c372c752755ef63a52fe047830dd"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Багровая/法師集氣1.png",
@@ -596,12 +656,28 @@
     "sha256": "efcf65b4baeade34e60d35a2d8a4f488eabb2c0810e2d9c1ac2cc2ab37bd1824"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/受傷2.png",
+    "sha256": "19a5db9c9f2fce285961cd10bce3b5a653d96b7a8c5936b6dae088ae28cc897e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/受傷3.png",
+    "sha256": "11b041195838f7904d157b6aef0ae7529c5145b53f99eb0da04ec8e17ea409d7"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/受傷4.png",
     "sha256": "5900c9dded32f0dd4cc0c438a8c5324fbbe760b2bf274fb225054588cc6cb387"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/射手血量25%以下.png",
-    "sha256": "88e8ad29c37332a9d3c949ec8bf070a183150b89e84838ec758ec6bf4301810b"
+    "sha256": "f2d3013a0ff56da31527736aec4ee3b2809fcb7791d0cbd017b68bcfe0f6b651"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/射手血量50%.png",
+    "sha256": "286e2237bd612931e16c905ce29f2f484fd987924e49e3be753465a144753375"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/射手血量75%.png",
+    "sha256": "71edc6583b6e180d06b8a4d0b512627b610b106f4d3b21bf6bc471b4afdbb43e"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭放傷害技能1.png",
@@ -653,7 +729,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士血量25%以下.png",
-    "sha256": "f6c23cb4afd5d24974b8614a474542d5922877585e47d62072e60e9fc0bb210e"
+    "sha256": "e60ebb0996d262330352445266eeb3b7d9cf3252d02b1da1c6c6e372b6f664e7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士血量75%.png",
+    "sha256": "d7222157af4727715559c697286a29ec87ae9993887ccbe3d42cf28b63fc57d1"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士集氣1.png",
@@ -689,7 +769,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師血量25%.png",
-    "sha256": "511baf5df1ae52264c18edac508f674b86919ba58519dbd0c8c7bb3ab4f4df49"
+    "sha256": "349367a3194fc8958dbf21293fe7844169a31cad3c601cdfb8872fce267978c4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師血量50%.png",
+    "sha256": "215f2d1ab350b4b938e0ff8fc422f0b0d5426eab597cf53a0621b920dae809ac"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師血量75%.png",
+    "sha256": "61d42ecffbb01e12db3ec5a1b1c186acb4cee3ac22537a04df80474233ab9b60"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師集氣1.png",
@@ -764,12 +852,28 @@
     "sha256": "c193b936a6c57e474a71120682b16ca4345273843091db937c54c15fa1d7c670"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/受傷2.png",
+    "sha256": "61e6fe7472fded84fa9883dc5b838aed39d31aae59f0891ea60c8566e815279c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/受傷3.png",
+    "sha256": "5086b44c4cb8ce1dc31a67aaf46e38e0a3803df160c3ba274f1722aff0975857"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/受傷4.png",
     "sha256": "78f937a7a7a561647785a3332768e92f5997e061e1f792e9b2664f087663d271"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/射手血量25%以下.png",
-    "sha256": "7e214e9f38a9ebbb6bffe708866fb18dd089e476e54eea6b5735bc9df2a12929"
+    "sha256": "b2ea296d13b1311a56a2e9fce31c19d8ac4560ca077df147e7d6fc9c5d0e8dc8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/射手血量50%.png",
+    "sha256": "838d8241bbffa3714f2331aa7832a9a15b66b9d0813ba8ad679f9e227f8277c9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/射手血量75%.png",
+    "sha256": "0ea54937c3016a7e4b4612850b62d22d318148c9b07a7ba9d44488922021fb19"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/弓箭放傷害技能1.png",
@@ -821,7 +925,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/戰士血量25%以下.png",
-    "sha256": "f052ecf51651c7b5b23daea772041130d355a3cdb212574761d17172d0acb3c2"
+    "sha256": "1c6abe6be9fb6c52e44d1556693e36f1e36e879d8c182f137d0e8d2b5255f065"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/戰士血量75%.png",
+    "sha256": "8518c7271dae858769e15ba9d7f3bb991135029ae29f8462dde3c9b9c83afbfc"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/戰士集氣1.png",
@@ -857,7 +965,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/法師血量25%.png",
-    "sha256": "ce0e05725e635ca51d93c3b450ac1bf06af25cc96a3cac638e7f64008d7d4b05"
+    "sha256": "f0b04935b922a6f9f7b88fe144e443ee29a28395cfb81eecf405685f542f5c39"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/法師血量50%.png",
+    "sha256": "013fd6d89fb8021d423d9378f71c320fcfe011e00eb7ac9ce8749e666b3f16aa"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/法師血量75%.png",
+    "sha256": "bafdd30724576b88ea3552f0a68bb241724d11c7133db17d527fa054a192b602"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/法師集氣1.png",
@@ -932,12 +1048,28 @@
     "sha256": "e51b399a56193e371842a5e7524619ae355762812040e334ecdfc7420e28b23e"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/受傷2.png",
+    "sha256": "58656e4a9f9e9cac7197c6b56a8a0e977366d61b5493e1cc26bff699495ab6f9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/受傷3.png",
+    "sha256": "3526ecc8f78d5052e8f02ee8186f7a35b18846e4b4edd6edb3914b3f65ce3839"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/受傷4.png",
     "sha256": "6c85dde88bbfe1c9612024b82374094ef82d02d35adadfe651406c5d619a7e7f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/射手血量25%以下.png",
-    "sha256": "298684a81b3bdf3dc96d4a0652880f7fff5502ac4870b338746f106f604bccc0"
+    "sha256": "04a273c5dae3b4ac95c43dc1a70da803eef207da3eef0735b3fbe2da90f87e77"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/射手血量50%.png",
+    "sha256": "80761ab4b4c0746caf6685ad8f2a0b52c8e4124b6a36f8e3b32af3297739e5ce"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/射手血量75%.png",
+    "sha256": "7f1ef2a5e6e67015f5d51a669ed8eb1144b43527c9bdf44afd1530e234fb590b"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/弓箭放傷害技能1.png",
@@ -989,7 +1121,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/戰士血量25%以下.png",
-    "sha256": "f7f782eecab05385c3f0c37bd5eba84882b0aadf0af0dfa366bfdd229080a3c6"
+    "sha256": "c800d033d22bf01439315212a7d8b6620db7be6c92e2b349f7ad3b86f0e5bd52"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/戰士血量75%.png",
+    "sha256": "5f9d628c4e2f38d0223a48f6a82847d892550b80419ebad3ea4c575a3a390852"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/戰士集氣1.png",
@@ -1025,7 +1161,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/法師血量25%.png",
-    "sha256": "e7abfb98adb1b6bb5540d87d0d10a64964b15eba359866d263e6e144c0149d17"
+    "sha256": "acfe5f619302a6377ddcb719fa85e1a4654517b36cb22a270e97eca76e073c7e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/法師血量50%.png",
+    "sha256": "4b1d64ab87bb1cd748f38ccadf54f71c642b7535de1da49c87041dca2234a358"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/法師血量75%.png",
+    "sha256": "3e7cdd4e7fc83a6a0047974295e3acca04d8d3a668a845b7cf97dffd74192c32"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир/法師集氣1.png",
@@ -1100,12 +1244,28 @@
     "sha256": "d9da822febbc4c502cc88c8d207d89efec3e06b9929d370760aa5030324ca6a4"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/受傷2.png",
+    "sha256": "47fdb8acb7fe82a441bf180a2358fa7fbdbb0c0df1aa221b3844d13bae04546e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/受傷3.png",
+    "sha256": "e9ec9a2c2bb565a2f155b21166a2357c88c33f492c2d8c33e067073f27b54061"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/受傷4.png",
     "sha256": "603ecd89a0ca479391a66ba5ab9bb2338b3d313460aab65239ce6caee7d65d0f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/射手血量25%以下.png",
-    "sha256": "0fc8bdf6561b47081f96df9a3218928928b4708f0c8db50c37198cddc5676d90"
+    "sha256": "cbe86e4b80aff98bc5e746a15d92ab7873eaba8a7980721f0ab333ba8d78c0f1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/射手血量50%.png",
+    "sha256": "99a2a836a544bb2146bb0d173d422b5d0b6ab02b86f91593429d6c8c10c01d55"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/射手血量75%.png",
+    "sha256": "9ded96c537a28fe970fbb9872262d751878cc06a504b3610ecfbfb0be13a5440"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭放傷害技能1.png",
@@ -1157,7 +1317,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士血量25%以下.png",
-    "sha256": "9b3a74e42e9a5405f79bed074cc2964de1e234000ebbedebf4d264c8fb2cffd8"
+    "sha256": "1b9b5b8f2734e83a708409eabbbcc3e4bbe5ac1480729299f48fd3403e524184"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士血量75%.png",
+    "sha256": "36034beea557b2295fea888d92cd7c768c2e921f48ee3bccb53eb557c40efdad"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士集氣1.png",
@@ -1193,7 +1357,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師血量25%.png",
-    "sha256": "654b72e44e22163c61f4ad486a98436479ce02c238535b5d946aa124465a6cfb"
+    "sha256": "7303d90d84a78b5d3faad692e5e132224f328ac2c632a0f1ea1fb605a28a08d3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師血量50%.png",
+    "sha256": "8666846bf083fc2230166fd0cad4d9e9eb1192eb5167c90b0a737b6253915dde"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師血量75%.png",
+    "sha256": "f16c0d8e3d035515d8ad36f491bc45909145bb058a4f0f9d70aabf67c80f77f3"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師集氣1.png",
@@ -1268,12 +1440,28 @@
     "sha256": "7d2e57137452820b129a7540de76ef78aaa95dc0ee28e9772a28c382161ac1b8"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/受傷2.png",
+    "sha256": "f9e8ad83536442133a405c73099c5ec97475e454e8816d0e4dc542188799f6f2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/受傷3.png",
+    "sha256": "6c389554d980ff72ab846849e5a2bd583cf9792ce512f5b7764e213cd4df3363"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/受傷4.png",
     "sha256": "4ee0b8cd8536bbac2ccaec895a9c5b879fc37f3884879189d5fe06a013a28d1b"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/射手血量25%以下.png",
-    "sha256": "a8c6a074f1d86cf234ade76b9ee564427bee6849fa1cf2793c4b64937d67de0e"
+    "sha256": "934f139d9c93b19c2d79095eafb40762ee9a8a0136fc21b55399d79ac1a7d514"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/射手血量50%.png",
+    "sha256": "08e77538215de76c617dc8160e043c0ee0d2536f06caa5e5259a93642eae45f6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/射手血量75%.png",
+    "sha256": "c73ad29ddd0fad0fd7e1d40b190976c6248640e13607ff47675d6e82f422a5fe"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭放傷害技能1.png",
@@ -1325,7 +1513,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士血量25%以下.png",
-    "sha256": "37d8c86dabdf8418674c82e4314f1b1803bbea569f5941f855770232988bf299"
+    "sha256": "7f853d88fead1931d3394d0dba91b5cdd17e6c8cd8b1f3d5c1bcf3d4a2639081"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士血量75%.png",
+    "sha256": "1cd8e4fd45e66a5ead324044f8b1e7f99a04512163b21875e1d5bb4232f6f51d"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士集氣1.png",
@@ -1361,7 +1553,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師血量25%.png",
-    "sha256": "4dae3e07df829a73a8f8b12aaca10d36192446dd6d5b471a9fac5a0e140a46d9"
+    "sha256": "885ddd2510d3597ec816fbc2b343f6d93f599c572d31d6591a0fd7d6aadcfd6a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師血量50%.png",
+    "sha256": "83c20bb264b217ff754b39b27452dff854caa627ca6b96b098bcb2fddab86e54"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師血量75%.png",
+    "sha256": "036af414c00f61e8551e6dd9516d16b6a8373e730de9132529bd6eb09d273731"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師集氣1.png",
@@ -1436,12 +1636,28 @@
     "sha256": "8c5219c86f9926b5aded857b6c88c5a41aac971883911550bef154e6068dae92"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/受傷2.png",
+    "sha256": "4072ddec1a4c53141b2026c3effc628fd73a5998fdb66609092f9e864bed47c0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/受傷3.png",
+    "sha256": "8c0b760ad65baa7084898c49681f327ca2af994febb0973dc15ac6d5009db588"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/受傷4.png",
     "sha256": "845cd5a96381ad5c7bef63e46f5d533f0048d7a2ceb2b314cabda81cbd0a46f9"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/射手血量25%以下.png",
-    "sha256": "83ecea4a8308eee42340fcb625cff72f2f97668453ff2cf1d974a32cb22c5c71"
+    "sha256": "6d380c4a54e8f71436f9acb34060e200a53ac87bcede01eef28907aa487ac82a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/射手血量50%.png",
+    "sha256": "02b323bde615b69888b5762d335bc226c8ce1bd9f6d8059fff20045134338799"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/射手血量75%.png",
+    "sha256": "f80f760267bebf6e5335bb8e2c6ef2810c30d7364174558c2cff80a1ca32a177"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭放傷害技能1.png",
@@ -1493,7 +1709,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士血量25%以下.png",
-    "sha256": "4cc220ca6bad6890ed335242b6194f3633c0f903d45f1e92bae49eb072f42a5c"
+    "sha256": "b63cf590c63b8a20b5f5ad12037a09494f83938b328b56ef706f9a7aacd20923"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士血量75%.png",
+    "sha256": "81c6f26e2378683ae5c4ec1eb9d7f899bcf89bb6a2f9fcedb67628930a3404e0"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士集氣1.png",
@@ -1529,7 +1749,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師血量25%.png",
-    "sha256": "949acc4e39fd0c77573345d043f1da9f8050d014bfea9820e7d70ba9f48e35dc"
+    "sha256": "0bd7ec20fc6fede4d9c7c8bdf0b82e7dbd2391c0f01a1bbee81f81753a97a1c3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師血量50%.png",
+    "sha256": "4f1fe277b724a4dac3ab30081f33365353b861f91ab52c384f1953e2d38f5b43"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師血量75%.png",
+    "sha256": "f8a99f3007a3dcc2922e149bd0f1ac47234882825b7fb94e634e89db0724a7b4"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師集氣1.png",
@@ -1604,12 +1832,28 @@
     "sha256": "ef77cdab21d7f438512642cba90ed7d14d2713766583bca24ac92b81fd12078f"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/受傷2.png",
+    "sha256": "7912bffa20173b97fef0b862a90c13031ca0e2df80b8b4aefff70ce29b1149e8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/受傷3.png",
+    "sha256": "ebb7847821166ea3f92d6dd11c73fc41dd8b7708bc45b0802bea332d1d015918"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/受傷4.png",
     "sha256": "147d69a4089056ee9c043c553363a953d52ddc7b9d33dcdbb74600fcf5781bdc"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/射手血量25%以下.png",
-    "sha256": "fd8b7a1c42435f178df59e05b289631247ffc6f6ded4302d62cf6d10fcf282fb"
+    "sha256": "945eb8940e72b65aa9271b0ae9d98e61f7bd49f33434c0a4350a65dc52cc684f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/射手血量50%.png",
+    "sha256": "4615338553c8abe4a56ddc50c7f2e51eeccccd81822b27b808a45341dac679d5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/射手血量75%.png",
+    "sha256": "97803c45f6cb6e3b88596fb6f72ab97784e67ebe5b30fb06ded3aae023ab88b6"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/弓箭放傷害技能1.png",
@@ -1661,7 +1905,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/戰士血量25%以下.png",
-    "sha256": "e662bdd77f45b19f9c04061f14e547e6390f11d22e579e9c72c3ecc4abc6f3e1"
+    "sha256": "8eceb25fd9906a062b0e9f804dc62610134efaaa4b99102c182aee8f65b3a771"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/戰士血量50%.png",
+    "sha256": "e7dc0cb0b9d81d88c02e48205b93fd9ada1555a2d36fcb9aa1df4fcc7f62f042"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/戰士血量75%.png",
+    "sha256": "e0add081887947b31d62df7ea911ec711b97b02b45634e4d45e22102c48955b0"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/戰士集氣1.png",
@@ -1697,7 +1949,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/法師血量25%.png",
-    "sha256": "e125a00443a3e9a425c685351bce6d457af2769e67ab68c3654a8c11b0466ef2"
+    "sha256": "c6d4863d93b3b6e0ab676a623dc409ecf9aa36960e7a540c1e74150e946dd27a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/法師血量50%.png",
+    "sha256": "9a1742bf77bccd122349992028c28991c8e9d9012ff95d572cf9aae5b2f228e1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/法師血量75%.png",
+    "sha256": "3d750cb4e804b11fe0d1593969d97d9fe3909e8495f3ed32b47ddcd9d5163055"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/法師集氣1.png",
@@ -1772,12 +2032,28 @@
     "sha256": "fde99f3bc17248ce769abf6d691ac7aa66dfad99538a784630152ae8a4ee36cb"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/受傷2.png",
+    "sha256": "8b4d75555a9e5e507841ced04db5ea46e1ca827c4328947b6f655c854663b4ba"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/受傷3.png",
+    "sha256": "2aba4eea5e66975c944f91114c69d4ddd8a3cda2564f4dd304ea0316ebc212ca"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/受傷4.png",
-    "sha256": "e9ad85e4e5289e25574dd318ee2463426fa5d997d65506601bff5ba059735886"
+    "sha256": "303d3498973270f50b91ca1d1b6c799dee9c66013b26366cf29a93e7bc74889c"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/射手血量25%以下.png",
-    "sha256": "796ebb9ead9d5eb3e00919e7ab9371779fe4182c21cd1ae20d540a36db0cd7ba"
+    "sha256": "d1dca14a4843aa0022f9d12db3deb2b1f3443ac644e256faa8410235f039b2ac"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/射手血量50%.png",
+    "sha256": "da884f7ad417edeacc560330158c50a1362e130e1d44b5820815895b50d91240"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/射手血量75%.png",
+    "sha256": "45219839273efcf22e28d2b2bb4584a209a616ff6fd4f98700c137eab9ff174e"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/弓箭放傷害技能1.png",
@@ -1829,7 +2105,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/戰士血量25%以下.png",
-    "sha256": "9097cc5848e2a158c514b42ba3452d43dca7f238de60e907e369d0c801ee923c"
+    "sha256": "e65d4cef2e31985054b3267537ca2f1aa0dc77b927f8cb746dd1fbac54b2c01e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/戰士血量75%.png",
+    "sha256": "078119ab670438d9d598926155879f69d0c68206fd169e97247b139d3996c8b6"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/戰士集氣1.png",
@@ -1865,7 +2145,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/法師血量25%.png",
-    "sha256": "c07653bdb0880d442fa1b3fcad0a84dbc112286bace1728c51577798a0791e7b"
+    "sha256": "1ce5a9f0249d189970e3ed75825bcf23e01aa3a6c4122b7f2784fcc9986ac93f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/法師血量50%.png",
+    "sha256": "2869a9880e4c5c0de32b6de6abaa09144d3cfec01aa0d52dd27e225ff34fc6e3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/法師血量75%.png",
+    "sha256": "042b9d341ffe161a7d2517d2202a77400e21d4790b3a155e852fc306bd531556"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Императрица/法師集氣1.png",
@@ -1940,12 +2228,28 @@
     "sha256": "afb3db1429fae881307dda166610192fd7395545811abc5698098fe546f19dc0"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/受傷2.png",
+    "sha256": "128c2f575a71da25003b9ea4817c2b599b382e6b10d2a828988d6b4cc304e963"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/受傷3.png",
+    "sha256": "414486f6ecc48f80135a03afbf51e78bf12bb044e89dfba9ad402593d491b280"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/受傷4.png",
     "sha256": "26ccc7954773df39ebdf7786446caefd9cee9e02093d2b3107d4a4f98046870b"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/射手血量25%以下.png",
-    "sha256": "b5b478f8b7acb9374fae80954f22c92e68e27827b57304b64adb72c75ec5fcfb"
+    "sha256": "6091b1bbfa7839d8e5f072873ea413f61c7a69abd6fd037b797f773e6a495631"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/射手血量50%.png",
+    "sha256": "d5f180bf7b45d8c64dba3c44dca2b1ced6dd91fe78d9342d166b45ac1d7e6712"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/射手血量75%.png",
+    "sha256": "86a09b645dcef76c5ae1486107687a895b77a6982c6ea480d16d49c16d19cab8"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/弓箭放傷害技能1.png",
@@ -1997,7 +2301,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/戰士血量25%以下.png",
-    "sha256": "76795bebd9fac34b015c1a4a8d95afb4560d885c73991894719e7f9d586be1a5"
+    "sha256": "920e80913f048548d81a9052d9dec90e546c10208eee7b9b8e58efa8fceda773"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/戰士血量75%.png",
+    "sha256": "7f24a5579bfa11bedb132c8bba1ad418368e33fb822d71a39a5dae17fa4f3f30"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/戰士集氣1.png",
@@ -2033,7 +2341,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/法師血量25%.png",
-    "sha256": "72f5c6a1eb138323c27af167613428e5e01203371cbc8540fa25f726c8ec936a"
+    "sha256": "7f04edf875ec63200165684dc27577cdbb99e1c7cd3af6ef173e5ee1a738cd7d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/法師血量50%.png",
+    "sha256": "3f10ef432d60550590d5656b0fa81ccfee7a2e2910961588489a270caf65377b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/法師血量75%.png",
+    "sha256": "187805acd23385ace06f0315c2a34fea27189d32ea042f47e43ad0bda196789c"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Кровавая роза/法師集氣1.png",
@@ -2108,12 +2424,28 @@
     "sha256": "286dbd9a47c133043f30bf7fa30fe38e0f3b97cb95f8ba0590691a3c63a2730e"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/受傷2.png",
+    "sha256": "7f008cea587563374687d462f68376ead86d045ff156d674d0c82f57b257d47b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/受傷3.png",
+    "sha256": "21c4af652026355d98b94e98bcb8b5ccea30b7d23c4009cf9f77a9a76089bb18"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/受傷4.png",
-    "sha256": "c234ef9d2b94340a3caefe132017e66197f0202df4e19bc066a239dd45abeb13"
+    "sha256": "7596bf5d6a1ce0bf400ab84cca602bae2b3e19cdf9ddf105dd331d6401e4fe49"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/射手血量25%以下.png",
-    "sha256": "4707b6f2d90e71dc634a9c51580f21df33a225a84e6009637592419b167b7d57"
+    "sha256": "ac74ae1b507282d2acf1f8a4c9fbb13a8044c4818693903b0636f46224452b60"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/射手血量50%.png",
+    "sha256": "1f6b4131d497df013dfada814c7745b9e9a2fcb7d562ef5a33b5e8dcf79328ae"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/射手血量75%.png",
+    "sha256": "e19f378bf6b88568a8b7c5b31075f8e18d514d612b633de2d3610ecff98e057d"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/弓箭放傷害技能1.png",
@@ -2165,7 +2497,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/戰士血量25%以下.png",
-    "sha256": "4ed3c57a8ffeee43bff32be7b7f7b2c65a41b11382a0171b4a03ef9a377a7a46"
+    "sha256": "eab41dff253331b860b87fe8abec1cea3144950e8f6a5cf20adbda8cff23d611"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/戰士血量50%.png",
+    "sha256": "093c19f7785486fd9ea76943d0f62651688811c684d43d3a7137c252aba39dbe"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/戰士血量75%.png",
+    "sha256": "841af5a57ed652f973a156ba32030f0ba1664cae49717d291f996c3d7ec5d96d"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/戰士集氣1.png",
@@ -2201,7 +2541,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/法師血量25%.png",
-    "sha256": "3f05bb3ec52f7efee240bef2c5680342c5e364382aa57a84a676134a1c3a044c"
+    "sha256": "769381af9339eada7df407395e24557fe8ef056f5d313a95289bea9169c20c30"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/法師血量50%.png",
+    "sha256": "0a276500bd232a469578938747100b14822a840b63ad5a141c8615ab355d7da6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/法師血量75%.png",
+    "sha256": "75892ed5897b5247e60852664ff0d793a0146d84f8206b03920ea20ae95023b3"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Ледяная/法師集氣1.png",
@@ -2276,12 +2624,28 @@
     "sha256": "649e5ee98d467e11dad1d63f84a152921117b9320cdee44658ba8b96a53030b7"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/受傷2.png",
+    "sha256": "4e3b8535cd20c553c977e03f5e91dd4cb5a018d9b02f2d0fc32609883cb14f40"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/受傷3.png",
+    "sha256": "916aab711523d711b2f9f76b1a1da3174cdca89e4ca921aa7e66ee1ee35debe5"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/受傷4.png",
     "sha256": "0bf47509860c7effe7c8594f0cdbb065b463e7b2bb09423d6b737f74757175c7"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/射手血量25%以下.png",
-    "sha256": "e6f8dd46786e3e8c6202046151b25c1769ec96b1f9e5b973da02e825f7d2fb44"
+    "sha256": "1d8920dd3e8176a795a1218558244c1011e503c99eea037e380953854cbc9f70"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/射手血量50%.png",
+    "sha256": "2c4439175cb9501c236c6693e119abecf09231495a38fadf63446738c471fe9e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/射手血量75%.png",
+    "sha256": "7fcd4371158139c9d7a0ef093b1d547b233b9670d6fef73f1a9edfef748be39c"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭放傷害技能1.png",
@@ -2333,7 +2697,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士血量25%以下.png",
-    "sha256": "37ea5bad6e9d0ea4ce2376b5a3dc2b0f2900abc605f74bc660a604221e194777"
+    "sha256": "1e68c45bbdc6ccc0ff1ba2583947897a4755dcae17ca989877730458f96ef0fa"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士血量75%.png",
+    "sha256": "4d868018c26e2ad78ac0c620dcc07372e3fbfc8fe3b5c3d6568389404a531ba8"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士集氣1.png",
@@ -2369,7 +2737,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師血量25%.png",
-    "sha256": "e1bce52a7a268d8607355461a2cef387442ad197a322a011d48049f7c441c708"
+    "sha256": "8b6665211396b52102a3b2f59244a28a6078ff5ab45b97ae6cdbbd6cd46d0855"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師血量50%.png",
+    "sha256": "c74b29d73a31a8aa504de427ab6d0f59d5e806d4d687944da61b5c2cd0225dba"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師血量75%.png",
+    "sha256": "90b062a19de70ba45af77dc60c4fcff30630347a0939de3d37f8ba96a340251b"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師集氣1.png",
@@ -2444,12 +2820,28 @@
     "sha256": "488e4ae31bcb31dbb94f9bf194facb018985a0928696eff5597e9786957e912a"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/受傷2.png",
+    "sha256": "e7812df9d2a9feb5136fd85ed5ed62480f37bbd7e93133050e39bff22664bcfa"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/受傷3.png",
+    "sha256": "482e39c3941bab4b72841ae3c0fa33b9d606a4a20c9b9afde9f04ad172816d99"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/受傷4.png",
     "sha256": "4993df29edea3b110bc9ea531d1de96bb1b84d941bffc28eff6b832053749ab6"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/射手血量25%以下.png",
-    "sha256": "8a8763731f367bc47c5e975d34fe8e7a62d987e78cfbea7999f97b56498027f1"
+    "sha256": "3c34839f56ad720bf37a11e4f5fc839aba07c5ce5f0f214a1066d015a0cf9bfb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/射手血量50%.png",
+    "sha256": "fffd0d028a90496b1db23aa4b0aa4028f96425235dee4795e2f9dc6c7234b6b8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/射手血量75%.png",
+    "sha256": "7f89e54b8bd7ca50cb8f1a737546874ba473b5f8d200020267c87c05b5bc42dd"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭放傷害技能1.png",
@@ -2501,7 +2893,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士血量25%以下.png",
-    "sha256": "a96caa2f5c227565d88833a521c237019c4ffdd866d223ffb38ef5afdf43fbac"
+    "sha256": "5971f309bf29576673d664d3705cc88c74395ec6d185df6902208e458ba808dd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士血量75%.png",
+    "sha256": "dd57845174c59649752ecec10d3475d957a32cdd26b5343da3b18313fbc5f155"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士集氣1.png",
@@ -2537,7 +2933,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師血量25%.png",
-    "sha256": "f7efa86319f467ce0b3e9a78c3ff0848025268b93adc6139860d00f17dfdd439"
+    "sha256": "a1c3ebb6d155a6c4da06f4bad9d24ae90479a960046cbf7a039b8af865087336"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師血量50%.png",
+    "sha256": "1029c44169a23a3ed71be2dc5c5b9149c04d1828bbbe4d1d75e59fab71491b47"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師血量75%.png",
+    "sha256": "d8d30b93bc5f5cdaa18980dffd0277f9262e775c28b8999767a99f442ec97a28"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師集氣1.png",
@@ -2612,12 +3016,28 @@
     "sha256": "5061c86ea3867cdc77668082b67f5582691eef448dc316c66b8ee5be212abb78"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/受傷2.png",
+    "sha256": "b4f2bfdff8be31b5c656ddf41150e06a88706db8f69f972b5b07c4339d755796"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/受傷3.png",
+    "sha256": "84775eb0524d8a8ae802102ea5e960e901458fa7464978f76df52ca3087bb131"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/受傷4.png",
     "sha256": "ae61a3c5bcf2d6f844df8052c43ae36d0ce3446f2824eea0e92e964847eed90a"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/射手血量25%以下.png",
-    "sha256": "78ccdde1cfff941d6b64ec4c2ab20014c53eb132720a305fb676765ea5a3d4ae"
+    "sha256": "9a60ceefea2a2172b8617339191ce7ce2a161a3a9ba67226c3dda69f39be84d0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/射手血量50%.png",
+    "sha256": "bb973587ea982527fea2537c31fbd7c05bee6bfc01e2925aa32c588870110a07"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/射手血量75%.png",
+    "sha256": "4001ab2e9b85e4ad6db1b286aaf104ae4649de7c7c7ab503107d1bbf2ddffdef"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭放傷害技能1.png",
@@ -2669,7 +3089,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士血量25%以下.png",
-    "sha256": "77ca7f01f8bdf2d1009ec9e390810aab30c3f2549eee3402225eac6e05316a7a"
+    "sha256": "3d027de891325e2ab4ec70a18028516ffb3b6c39eb4e1256bc0257e7e2352b43"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士血量75%.png",
+    "sha256": "73e414962051b6ec77721105d1ead8d2b5f28b55bc024729889cd0589d4ba4a1"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士集氣1.png",
@@ -2705,7 +3129,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師血量25%.png",
-    "sha256": "b5feaca04701cd99b8ffe3d5f0fe47741e71bbb1cbce8757432ea1fe4d33055a"
+    "sha256": "c55904c0c43345b7a01516d12eb296c08e6edabdf4f417ad0a6f71a4baaefdfe"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師血量50%.png",
+    "sha256": "3f02be9f943d5101a65f3827846797d1d8817a16b8203c5e6bb57d3a5f2cecab"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師血量75%.png",
+    "sha256": "e732e0711c5960ea76fdc32732853bd74336f00d47f362cedd581298ca9d030f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師集氣1.png",
@@ -2780,12 +3212,28 @@
     "sha256": "1d9f09a91064b45b14ccda93322d8ea7d359a1f25e2d14eaaac6d264c7e8dd4d"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/受傷2.png",
+    "sha256": "81981694eec199eb53ed80842c0be73ce0203a8e96ae2c4b91e06743b66a8b27"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/受傷3.png",
+    "sha256": "9fa41cb654faaa7206b7c0771658f710ddad821628437c149485c337c4a6cc7a"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/受傷4.png",
     "sha256": "ac0e2f42d5c60abbc0b69e38e8dbb8fb2a557f118198857f3e35be7c9922aa6e"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/射手血量25%以下.png",
-    "sha256": "0155736be0cbd3047c4144ffbc9d76e896685115faa7ef3e206f818a1a1aebd8"
+    "sha256": "cd1fe26d6652ad329d1ab6a7d2a4d44f8a8a324cb435d9eb396865006093f351"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/射手血量50%.png",
+    "sha256": "b4cd77fb7412c2beba93b5828e90474178c33b1eca33cbf4952e084126f924e6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/射手血量75%.png",
+    "sha256": "2cda0e364a173f0bdea0acd7172c8dc12ccb7fcd2e2260066e80793a2598fa42"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/弓箭放傷害技能1.png",
@@ -2837,7 +3285,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/戰士血量25%以下.png",
-    "sha256": "17a2fa09782e14231888c973744f06a8141321812f44e1312171f9c43e718cc3"
+    "sha256": "1bb1021b64e8d091d767c8846585c354c44a5771bae282706d238d9497515a54"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/戰士血量50%.png",
+    "sha256": "f4d95514ac9da659eb4c544055e220ef4c0f8fbc8b6d1ebba4e5d7e67294ee15"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/戰士血量75%.png",
+    "sha256": "b41f9c4c181d800e1888051da09f3d852eb63e56053d49e83b1c2c4e21bfb350"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/戰士集氣1.png",
@@ -2873,7 +3329,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/法師血量25%.png",
-    "sha256": "a71de37d8635e3b80abd6a644be452aaf90e6a4cbe12a2e7b2e4166f989e5e61"
+    "sha256": "4eb0797f01f1b4ab128bd3044c0991dcd7e345aa5cb9efdb2d9045414d464e00"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/法師血量50%.png",
+    "sha256": "60485f6e689102586cbb3e88e94a2da81973132166fd7cfbd270fdcddfc4a27f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/法師血量75%.png",
+    "sha256": "e2864a193b217fdf45e441a9a536e772a0f9db73b91c32d84d21f439b6368c9b"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/法師集氣1.png",
@@ -2948,12 +3412,28 @@
     "sha256": "7f7dfd068a01c62ec81dbb3d0f965ebf5daeb12784fe312e46e65a498d3c43b3"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/受傷2.png",
+    "sha256": "abef5f6c5faada776c1fd862bdad873f84c55365229601d62118493a1fcca913"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/受傷3.png",
+    "sha256": "2cd570b43d4c10498f3e8bf76f70f8bdcf01f9743ca90ea053ed0b8bd849acdd"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/受傷4.png",
-    "sha256": "d77b14cdbcaed9c30f18fec4f1d7ca426a82e04bb2cc5b1c3819245fa6b86ec9"
+    "sha256": "5955dfd42d4d17e187d0eeb3840b3b051243100977a37f9cadf6ef6703c6a7c5"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/射手血量25%以下.png",
-    "sha256": "eee0aa4e1b046bed3b76ea78a33b65eea87a63a2e3731cae1321e3f0a225a0f0"
+    "sha256": "2917605850b38118e629d54fa8e09239df0592bc8a40b8f68c61451059e61964"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/射手血量50%.png",
+    "sha256": "879aa6041ce616402346a79ce762145f998f2b25b0f5545debb9ece1ae43c475"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/射手血量75%.png",
+    "sha256": "791b2a7a81e7dd7612e7b78b7e3bfeee949e2e0046a1c76a3be96075f3f27d9e"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/弓箭放傷害技能1.png",
@@ -3005,7 +3485,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/戰士血量25%以下.png",
-    "sha256": "de9e6865f4342429d6551e359a9be340db82533d188002175f728abbf3c5b639"
+    "sha256": "95882458c5a8b5ff469cbed095b44d8aa0996fc666af71580bb0dd036a39a429"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/戰士血量75%.png",
+    "sha256": "d8fbb102c7814a1b3939b87c0ea510bac4e6909df74c3108dc749292b2af13a3"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/戰士集氣1.png",
@@ -3041,7 +3525,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/法師血量25%.png",
-    "sha256": "722f11d63d7a3e38d1d2cd16371cff1cb3988f45ede1a90938ba2b50ce0f7a25"
+    "sha256": "d53f0ec10c0a3f0009db9c268198069bdf986bff5545229dc21db579520d5644"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/法師血量50%.png",
+    "sha256": "8f59c8c953c3d2723ede3a286d5b7b810023b081f7404b0e9a89624dd54732ce"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/法師血量75%.png",
+    "sha256": "8522f0d2fae801a4679ecd86c857026da091edd9dab825e3d57600b0fa387056"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя/法師集氣1.png",
@@ -3116,12 +3608,28 @@
     "sha256": "7c66b8e7a070e2319d5f39a87256046763d195e7c943d563500b091462439c29"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/受傷2.png",
+    "sha256": "c2498aa9818a803cdb637920b4790b27f8ce2f2b012e2d96b8f0d0abe912c221"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/受傷3.png",
+    "sha256": "e732647d8d6ee1466e6f95055b68e45649527cf83ca8bf6d9965a0499e1fe08b"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/受傷4.png",
     "sha256": "42b131b3c2d8a7014e1ad3bff86d874dbc315530e53f75042e44cabe51cfe378"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/射手血量25%以下.png",
-    "sha256": "aeffbb538e40195bfc7e0b041750f87d50a1342644d2ccf2a8af3b0f1642631c"
+    "sha256": "f47362ea78fcf553cf9368c12eaeffc06e42b7485e027df6d01c9275de026442"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/射手血量50%.png",
+    "sha256": "3ad11f9672e8ca5c192709546c58954a6ab052f955da0bef2c8db9062d8607b4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/射手血量75%.png",
+    "sha256": "17fb4175566180e34c9887e9ec053b3fbff436fdd1a93797dff0593623d6603a"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭放傷害技能1.png",
@@ -3173,7 +3681,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士血量25%以下.png",
-    "sha256": "5d9d324d2af7b392960efed84ffccfb52a5ff7a0b79a29f9e0ab50cab560bfb2"
+    "sha256": "1f91c604b357192b7e2eef800092e93a16d326062cbb675b5c1c543062b3f64a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士血量75%.png",
+    "sha256": "57e2d0fb28703cfc54f9f80113cb8a22981e871795944e369afff715cac02899"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士集氣1.png",
@@ -3209,7 +3721,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師血量25%.png",
-    "sha256": "d022c8af747d554f264594ef7a1cd34edf41a0e62f530d5806c6b79cfdb435fc"
+    "sha256": "c7e1dbed45db3d058e7a7891ba1e131fbadf66b7955892190e4b968906f2385d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師血量50%.png",
+    "sha256": "61d80b64c36909e9f640f5fbf9c951c23b72fcf9c4811d6fb4f85eaa92d4c887"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師血量75%.png",
+    "sha256": "d901743a87fe13d771a6ae196628363cf7da1ad826543e5d54e094cec291eec9"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師集氣1.png",
@@ -3284,12 +3804,28 @@
     "sha256": "f825037d749df62a6bb972636dfc758a68a80a5b9a8b962f721c61b7d8b86d34"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/受傷2.png",
+    "sha256": "7097b553b73fefdce98795f6dd5b9786a78c2be4d4a193af6e7f1bf412943317"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/受傷3.png",
+    "sha256": "01c8bec494a9a6a45120564596aa8919ffd38549fa71c80503ee5969463df50e"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/受傷4.png",
     "sha256": "99c70090089e52cb8daffe2486d02e039c44239323b72ef4c604db5e0903349a"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/射手血量25%以下.png",
-    "sha256": "f7bb90f687043935f5d133fb4de1a67262740799d355000837e56229ab0eded3"
+    "sha256": "5d5dcc46bdf994e1a285ee0da83974d8e2b35d800cad5666ec0ec6098155f495"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/射手血量50%.png",
+    "sha256": "98377a144031d52926e8fe722bf51ca7e75a2962be9faaa7d191f3b2341c7a68"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/射手血量75%.png",
+    "sha256": "c516ba5a4dddbbae54e7030813a43a90d0c1e2080a3aafbc076123d580ca420f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭放傷害技能1.png",
@@ -3341,7 +3877,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士血量25%以下.png",
-    "sha256": "a12e74d41438df5fbdfb7f9e9d514fd92c8bf8ca57d8bd486a074064ecd61c21"
+    "sha256": "f62b9e33a5875d8036012a442bc9aa33d60e5d386c634ba33bba25946b90b893"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士血量75%.png",
+    "sha256": "56aef52b991bdaa0c595ac32d55127888c83d2e574b895bfe1b4b204e55be74f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士集氣1.png",
@@ -3377,7 +3917,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師血量25%.png",
-    "sha256": "4ac108a97989f8163d15956774a644f1ec5ba24a2850682a3425caba0520f99b"
+    "sha256": "5911e661339a95f3249d38f99ed84f3063c064936ffe2e3dec86f6a5fa0898ad"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師血量50%.png",
+    "sha256": "66c828b663f47a0da8edc6039c1e5a57f4d9cc0f0fc24fc3cef265df50c3a3e4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師血量75%.png",
+    "sha256": "bef669772c4557460441a60f3cda16307ddc7dcbb74ac1d84d16d8d361f688af"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師集氣1.png",
@@ -3452,12 +4000,28 @@
     "sha256": "41d64da233df2724947baa84d3e5442541f11c166623b19d55fedca12b452522"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/受傷2.png",
+    "sha256": "8e273256ea6ec1b8ecab8bc5683f45190f517e8cae3deb7ead88620cf6d9adcc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/受傷3.png",
+    "sha256": "f9a7e83f873e05f6ff85757471ffa873860a785b8760796eaf0a4881509aea89"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/受傷4.png",
-    "sha256": "c7dd806757b142f108ecf3fc367a4fa40cba1900d44c926d806d7512e38ac48a"
+    "sha256": "9f7ae1180607de628b4c506a395aa4aee27fc4e1a84fb4da7cd16f082ac7c553"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/射手血量25%以下.png",
-    "sha256": "d308013a9594a81172dca6ed5f367a3776eefd8a0570787c8b09a6f9728a76c4"
+    "sha256": "04bc0908910cdeca5e52c330c9136777345f5adc522291d62b10e1bb7d070777"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/射手血量50%.png",
+    "sha256": "8d327ca6f5769064dd2c88ed23808ff3e8ad40c3c0978a11746092c1453b72fd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/射手血量75%.png",
+    "sha256": "69a6818d8658d2a6e02720beeb30b2b01d74e18ff562809acd2eb79fda989a00"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/弓箭放傷害技能1.png",
@@ -3509,7 +4073,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/戰士血量25%以下.png",
-    "sha256": "a60f9974d8c7c08fb3be3e4164dfdff7db90175403ec3c5fc27a233304ccac60"
+    "sha256": "71287789bd28b2d9586cfdf003cc89d8fa2222ac6448391d4e69ea6b617dbcf9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/戰士血量50%.png",
+    "sha256": "3506765d1c17368a28361e7a099a79af5cdb9d3781b0da9865082fec5cb8026c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/戰士血量75%.png",
+    "sha256": "a7ab1966b14f6e6893405f0ab3e04a6690db12f881fcb50e3ed914e41b4bbd9c"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/戰士集氣1.png",
@@ -3545,7 +4117,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/法師血量25%.png",
-    "sha256": "4569678f3cb0072d7a0be74f73855c4562e31fd573223078863f8adfa1f912cc"
+    "sha256": "6b7f9dab3f2ace3e9e14d98af4595681d0243cb3c6472191bb24d3fd180bf350"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/法師血量50%.png",
+    "sha256": "e271caa3a923242456b2a68297286dc3a7ecf5e64f0aa1fb8bc4ed8e836348c1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/法師血量75%.png",
+    "sha256": "21e842ea811ff68193b86a93f732ee57b7fbd84e70412dff175d24729c68b0b9"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/法師集氣1.png",
@@ -3620,12 +4200,24 @@
     "sha256": "a25d09ae8e993103405de9f9d8c61a12d9637b357d4b9eea88cda8ef5057887d"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/受傷2.png",
+    "sha256": "10df3973238c343c65bacfbbdd97a63fe105587958e7acaaee6a25aedbc571ba"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/受傷3.png",
+    "sha256": "3f894f8e5662910819fde8c2c6fe5b2d0d4b38d863f4df120c9c71ad0cf71477"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/受傷4.png",
     "sha256": "dae3ea234cf967bad129c88e8dd5053058821eab81bec4a5cf47e5c354a90705"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/射手血量25%以下.png",
-    "sha256": "f522928abc170f09c2496b0ef0fbc256c4b1790790e5de24ef3f359fca9283b5"
+    "sha256": "a62da11933df5e4fbb951558bd4d2f8fbe47b5a8772e9231b4009f4aa8e13ed2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/射手血量75%.png",
+    "sha256": "286ed4388db7ec3c24cccd8e26de528850df8e89e16b8b24b3df2c525e46015f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/弓箭放傷害技能1.png",
@@ -3680,6 +4272,10 @@
     "sha256": "fd9fe07b80c80254b6a20d49cb35ef120ef60ca6802b2de7174d4d70d07b4e8f"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/戰士血量75%.png",
+    "sha256": "edd45cc9d6b8d8e98caf0caecde6a9fbf31ecfdb15f42762f84ebad6bd7f281f"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/戰士集氣1.png",
     "sha256": "578d073ad196d188823ddb976c32caf71b3481e12cdaac33dce82b10e7fcebbb"
   },
@@ -3713,7 +4309,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/法師血量25%.png",
-    "sha256": "04a57e043d8e34030711fa67071943faf97aed62711ce0b26949ca680e187a95"
+    "sha256": "2336881b6c5b3f15b7a08a459de5228ea04e855d2ed62f899225d7712506898c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/法師血量50%.png",
+    "sha256": "7b7e448004038b82f04455831efaba0a475d670c0e10294ba57882edcefd1f71"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/法師血量75%.png",
+    "sha256": "ec06194bf0ca9496c844dc327883e92011df93a8c934d9c7d2972bed6098480f"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сапфир/法師集氣1.png",
@@ -3788,12 +4392,28 @@
     "sha256": "b1e24acce4c73f89e37471e1e7a3e2fd82868054fda01c16258ef095607a39d7"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/受傷2.png",
+    "sha256": "8fca2230c214b8c7345b4914d64db7509aa988afdc7b213391b50ea59a95caab"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/受傷3.png",
+    "sha256": "0a12de6e8d36fec0e49c4790feb740acbbf6035b61de022e985c5ad6990f6cd5"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/受傷4.png",
     "sha256": "8b94eb123f727e7ea2b86fa37c7406b9ddbc51a5d2075f03f4bd00ff092fa464"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/射手血量25%以下.png",
-    "sha256": "902aa5d38c34a89e8a58bc102a119ff332947784b7a91856bd223a2efafae893"
+    "sha256": "34ba7f71dc52c93b9aae052d5c5cdc230dc7523c5f5896841927dd1be523e9ad"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/射手血量50%.png",
+    "sha256": "eee6c1753b4924bdcb22a4aed9d12f48ebc6e36cd0c08e2d70a65084ade4dc03"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/射手血量75%.png",
+    "sha256": "8f4f7f8d7196e73b48f6b9dd8c295ed26c57f4a5d03a094b67cb98583d235244"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭放傷害技能1.png",
@@ -3845,7 +4465,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士血量25%以下.png",
-    "sha256": "06184b72de1a0b44e4e413c0c87c0a6d80bef93df03b4afb072fd2a27a53fd7e"
+    "sha256": "89f9b3f0bf78c992bc5a2c86f27fd39bb9b3cdbe63d18d72d83a1824ac56ed10"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士血量75%.png",
+    "sha256": "bbd7989bcea1cc6e15010f9c06676e63cf3c852a0daaf0f88c8a72e3c25c0788"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士集氣1.png",
@@ -3881,7 +4505,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師血量25%.png",
-    "sha256": "197a12501ae4b8565aae1e8109d8f68ecacabcb514be282950b1bd5eab9571ce"
+    "sha256": "816f592ef22846f24057e6cc3556f75c8a836f4231eb22759886e66cbcaf311e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師血量50%.png",
+    "sha256": "99ebf4173ff3f4281a1c96885141eae53b198cabba0d5db6f826e35b846698de"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師血量75%.png",
+    "sha256": "21eedd1800fa3ee7ddecc6e0251eba670a01bec46a970d34026fd708f1bf5c3a"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師集氣1.png",
@@ -3956,12 +4588,28 @@
     "sha256": "c193b936a6c57e474a71120682b16ca4345273843091db937c54c15fa1d7c670"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/受傷2.png",
+    "sha256": "0af428b666d48a7efa310afbb7e1fc0c7185ee1aef8c8047ae323d708329ea0c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/受傷3.png",
+    "sha256": "d50babf2adf70162c3687bfff97781199193bdf590897339b505f0c4c73eea5a"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/受傷4.png",
     "sha256": "42adebad3f6ba422cce2eab33d8c9e0e032017a7670ef999f6cfff19822caf24"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/射手血量25%以下.png",
-    "sha256": "dd005ea65e139dd198d0b76350c7cac07420445878b4626e4cb2b6230d33827c"
+    "sha256": "7fe5c5d369835a85aca97da584d42bfec3b4853aab696ac03b9f7e48a00946b1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/射手血量50%.png",
+    "sha256": "b6d6e23a30c48a7bb6335b50c0a94cb98c5d11fb97b350e973520b811d989204"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/射手血量75%.png",
+    "sha256": "bc86a3f02830236c062b52b563874ff5e5ac2daf4088a6bd0ba3212fd4b249bc"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/弓箭放傷害技能1.png",
@@ -4013,7 +4661,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/戰士血量25%以下.png",
-    "sha256": "6d08e9b9e94826da831f774b58fb7e13d6c6554f2c243e02c5c674d462b650c8"
+    "sha256": "a24a8f9e5d141d7d66a457cd41c5756c028978f46c3c605f0f954fbfbe29f56c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/戰士血量75%.png",
+    "sha256": "4506336bc9aa43af5969eca4a05e933536faa2b870d693b0c314f75138a384b2"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/戰士集氣1.png",
@@ -4049,7 +4701,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/法師血量25%.png",
-    "sha256": "ca02351c8617db6a215500dfe9efa35fb38965a4a0cb6ed6970d1b7a43ebbbc7"
+    "sha256": "0cc114a446416e4b4101203dbdd8610f606b98bcd5e44669a86eae8dbdd8c192"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/法師血量50%.png",
+    "sha256": "03aac1502c35361aa44035eea25672fc64a77bd1130e1cc8f1c97d2f158ef821"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/法師血量75%.png",
+    "sha256": "63474028fe59769ed09ad0953d7ef3dc5e23c4c9d0b5983cfef27f812010696c"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/法師集氣1.png",
@@ -4124,12 +4784,28 @@
     "sha256": "c193b936a6c57e474a71120682b16ca4345273843091db937c54c15fa1d7c670"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/受傷2.png",
+    "sha256": "61e6fe7472fded84fa9883dc5b838aed39d31aae59f0891ea60c8566e815279c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/受傷3.png",
+    "sha256": "5086b44c4cb8ce1dc31a67aaf46e38e0a3803df160c3ba274f1722aff0975857"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/受傷4.png",
     "sha256": "78f937a7a7a561647785a3332768e92f5997e061e1f792e9b2664f087663d271"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/射手血量25%以下.png",
-    "sha256": "7e214e9f38a9ebbb6bffe708866fb18dd089e476e54eea6b5735bc9df2a12929"
+    "sha256": "b2ea296d13b1311a56a2e9fce31c19d8ac4560ca077df147e7d6fc9c5d0e8dc8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/射手血量50%.png",
+    "sha256": "838d8241bbffa3714f2331aa7832a9a15b66b9d0813ba8ad679f9e227f8277c9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/射手血量75%.png",
+    "sha256": "0ea54937c3016a7e4b4612850b62d22d318148c9b07a7ba9d44488922021fb19"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/弓箭放傷害技能1.png",
@@ -4181,7 +4857,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/戰士血量25%以下.png",
-    "sha256": "f052ecf51651c7b5b23daea772041130d355a3cdb212574761d17172d0acb3c2"
+    "sha256": "1c6abe6be9fb6c52e44d1556693e36f1e36e879d8c182f137d0e8d2b5255f065"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/戰士血量75%.png",
+    "sha256": "8518c7271dae858769e15ba9d7f3bb991135029ae29f8462dde3c9b9c83afbfc"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/戰士集氣1.png",
@@ -4217,7 +4897,15 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/法師血量25%.png",
-    "sha256": "ce0e05725e635ca51d93c3b450ac1bf06af25cc96a3cac638e7f64008d7d4b05"
+    "sha256": "f0b04935b922a6f9f7b88fe144e443ee29a28395cfb81eecf405685f542f5c39"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/法師血量50%.png",
+    "sha256": "013fd6d89fb8021d423d9378f71c320fcfe011e00eb7ac9ce8749e666b3f16aa"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/法師血量75%.png",
+    "sha256": "bafdd30724576b88ea3552f0a68bb241724d11c7133db17d527fa054a192b602"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Чёрная/法師集氣1.png",
@@ -4401,7 +5089,7 @@
   },
   {
     "path": "BepInEx/plugins/SceneOutfits/SceneOutfits.dll",
-    "sha256": "89f80300669482f569dcdb99077596aceed96b14999471678928918186ec0de8"
+    "sha256": "707541eb6e5a733bfb5faa0dfb226b873a08984f707149a3b860d999149aaefa"
   },
   {
     "path": "BepInEx/plugins/SceneOutfits/assets/clothlut.bin",
@@ -4677,11 +5365,15 @@
   },
   {
     "path": "BepInEx/plugins/SwordMouseAim/SwordMouseAim.cs",
-    "sha256": "7f2b2719a2833eb5920cb2024b4ca8cfe834d9156a71f00549aa800b958308d3"
+    "sha256": "2fc01b4c19b8d8ae2c84c721ce0f3772e87fac6e40df05f31de8c5f97b4a544c"
   },
   {
     "path": "BepInEx/plugins/SwordMouseAim/SwordMouseAim.dll",
     "sha256": "63a47a530f9eb11ace5684447bf393f0f827f6d9ca813de1ec632233146d90a0"
+  },
+  {
+    "path": "BepInEx/plugins/WardrobePages/WardrobePages.cs",
+    "sha256": "2232a3b5ff14749afb64eb3e75f29c5e584c5af88f1e81e8fa9a27860b8e4bea"
   },
   {
     "path": "BepInEx/plugins/WardrobePages/WardrobePages.dll",
