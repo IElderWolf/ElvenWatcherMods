@@ -5,7 +5,7 @@
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.heroineoutfits.cfg",
-    "sha256": "c7e02f621d018619150b6d7f23074a49717fe319f69074b8232d5665939ecc80"
+    "sha256": "4df28844855e4ddf1067380f640a156b3f46791a9085e4f4ef256c38eed4ed58"
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.swordmouseaim.cfg",
@@ -13,7 +13,7 @@
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.tweaks.cfg",
-    "sha256": "c91bd94cda3e6c299f015f918200c0ebe2acb181bef83c593043472a5251346b"
+    "sha256": "de433e0aaf08abd3dbd793a6facd4c00b33464db7d4ab6d359462d5610fbcc97"
   },
   {
     "path": "BepInEx/core/0Harmony.dll",
