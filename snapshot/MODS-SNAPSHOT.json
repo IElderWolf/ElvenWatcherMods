@@ -169,7 +169,7 @@
   },
   {
     "path": "BepInEx/plugins/ExtraHeroineSprites/hair.masks",
-    "sha256": "2bf0e4102c177908daa267c71d334cb30afa9e9916a495847e3a139d25f1255f"
+    "sha256": "5d60533b1b504a46c788c21aad5302282a8689ff46b27875c038c602b0772074"
   },
   {
     "path": "BepInEx/plugins/HeroineLowHealth/LowHealthSupport.dll",
@@ -4225,99 +4225,99 @@
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Аметист.outfit",
-    "sha256": "fc2ad77e9b3842ea3642c5453c56d4609938d9248dd212534cd19725817c68a1"
+    "sha256": "0d670c3e4622eda4d6fd916a43d39eb55f84509530fd7ec439e80c76fb3bd3da"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Багровая.outfit",
-    "sha256": "f254e7797d5fd9d2dbcda8b7fe3cda5f86ddde8652203e3358b3d9c4a1e5f217"
+    "sha256": "e8c5261aee70a1766aeecb25c4a0d80d2c04b8c67dd08747b1cdc1820c9a1733"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Бездонная сирена.outfit",
-    "sha256": "58b52b55a2f62cb4ab724363b5a366527234fce1f54da77dcfe020968f918a7e"
+    "sha256": "3df712b86070ce382348d756ea364fa365be9c1c37bcc0bf8ad0d3d1c789dda7"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Боевая.outfit",
-    "sha256": "9740e91278c11da37d614e760532fccb1a1cc72b5222d254fe749f447cde1bd4"
+    "sha256": "23272d503ea0f7acd9afc3f0be9342fb97a7654388b3c4f2a6fb06d9341fdb3e"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Вампир.outfit",
-    "sha256": "6d6f63df3dee32d7e980834bab81e744c2f6e20aa6b4faf743bba2e28160375d"
+    "sha256": "adfb230ac21898266f918edfa0b4ec31ab0882281c7c16be8067b28ab8a00f36"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Гранатовая корона.outfit",
-    "sha256": "1e176af31f696455ff25a8a6e92c1ce76ab5d4c07def57aef6c37194820acde3"
+    "sha256": "4b36b5fefafb6d68c6d68ff0a6cfef34979ea8cb72bc8ea04238673b938db43c"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Грозовой опал.outfit",
-    "sha256": "56cd5bf13617a65c1833c9ab1d37aa14dcd1f20a191e4a91e4b81ff32d557f49"
+    "sha256": "900b7d469f6996f9954c2d4ddea119476e7702d08908b2a124a74abf7e1f0cb4"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Звёздная бездна.outfit",
-    "sha256": "1286d38cf29db50635d7f188ac4a161da21bfe5ce5c66b6428d4a8faba1b1fd6"
+    "sha256": "bbb4f4ceb091d35cf7fd7794c9dbb2a7c503c0b680099836c17599cfc71d5f15"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Золотая.outfit",
-    "sha256": "ec1dadf14b8f91309034bc9893bc2d3bf99677f2ca4ac6d5ee8d446faa5121ad"
+    "sha256": "3b80878d0696588d679de626cd555a8cc24daa25daa7f50c7ee71d1b745aa6c0"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Императрица.outfit",
-    "sha256": "2f281309a20fb630d1bbb1b3c5e71cdfc012604fc22d92a14ef80b966e4e7733"
+    "sha256": "b043c6848d54bf3c85cf0dd8a72fd6e3e494160bfe38f568a99a4e2dd238a2a9"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Кровавая роза.outfit",
-    "sha256": "095af6ce2ca26f7a61e49e737c7731876c0f2d524f9f013edaa655f9ef27169b"
+    "sha256": "e6b623ca23102f9b29c7da48664133626d05073d74c11651a7c7466580a9c66c"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Ледяная.outfit",
-    "sha256": "00537fe23a8bc38c212efb53c71a72fe0043e6bab588b90b6ddb8f4779eec50f"
+    "sha256": "567e3c0d2a7dd47b47a9b8bc9499bccdd1fb9e21eeacf3cadaf38d94ae02444e"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Лунный фарфор.outfit",
-    "sha256": "14f89c8cd9b8e321d550e782e207ab346f329e0ee93a8fa79c203a144f0315e4"
+    "sha256": "00cc9db8953cabedf105a98f32f7bf83a14dcaa4478871a982e862d715dca66c"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Медный рассвет.outfit",
-    "sha256": "bdda6f72fc518cef1af1cc1e920c0dac30a71100477679970b833e05ec61a5c4"
+    "sha256": "40e43ba69b02a9d01e0b64476a10a08e3b2fcdd7498298cf98e68e8efed8ebab"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Нефритовая стража.outfit",
-    "sha256": "275e3cb70018945d11d5717331bed6b46785e06874e899c8915a69d0b98975a2"
+    "sha256": "ff11395d5a361e31960061a37b1c9017902430cc51db13c3ab7cf1d1100477b3"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Паладин.outfit",
-    "sha256": "410e0b2c95468f35684d0baaade48e25ebf88a7d6b19cf934306d5db79438414"
+    "sha256": "70694b382f42a9282e5b889179dc0d8fb46c70b749166978e7432fc158489238"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Пламя.outfit",
-    "sha256": "b46d4e736fbccc4d60e1afcc46f5fceb639c32fad74faa0d9aff9d7d6ab03d7a"
+    "sha256": "7b10a4a9ca678e0a0592fa8d5391acc69565325dafc790b13167250705007cc4"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Полуночный прилив.outfit",
-    "sha256": "54a61ede96ee92dc0058da6ffeefd55590797ba51380de8c0ea9a383b232461f"
+    "sha256": "21fc314187b3b236e26e29c487c2870f9f1749e3f3716c78c4aab2c969a7a18c"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Призрачный лотос.outfit",
-    "sha256": "2bba76df49a30d251f351984a37de2ec3453ebed892bd7252c28b0be4474cc34"
+    "sha256": "7f3427b3401fbfe1ef3d62efa916b00677738e4c73410d817eb060fc3dea5463"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Сакура.outfit",
-    "sha256": "804fb0170be4afe12d325fdefc25358e11aa29f6f3773ae49142bf6e59152405"
+    "sha256": "bbd1310224d8ebc0b9cbf53161f0341c8543ec4c338a03f107f3c7e1408e01a5"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Сапфир.outfit",
-    "sha256": "8b02e44b2d21b16b662fe37397a5d4d70ef59007f49795596bd6179ec3cb7822"
+    "sha256": "1f8ad5d489d61d9f4807d7380cad9c543de46c5f34facab5395287b1f3de7947"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Солнечный феникс.outfit",
-    "sha256": "f34e803898179be9c2445454ad786cc8b3eceed29c93818233985a076fd47b3c"
+    "sha256": "16c3b6f86530581190707cf86b39190979f105015c8dab9a9cdfe555e13f537c"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Тень.outfit",
-    "sha256": "4d71e43e60e714d35121045e31233f7d0c9a476b307965dc83267cb00596c922"
+    "sha256": "b4e80bb9ed7f43ff08dd91f721444c64ce069445d5349b973d018c3a8e165d89"
   },
   {
     "path": "BepInEx/plugins/MenuHeroine/redrawn/Чёрная.outfit",
-    "sha256": "0dcbd98042ffa931e075cffefc570e21f08d3d807d88d04b8ad048436239fb96"
+    "sha256": "d0135ef3e29abbdbc4e6911bf8326356f347c8d7920d8d7cd93fe1f2a92f8836"
   },
   {
     "path": "BepInEx/plugins/PortraitHairFix/H001.png",

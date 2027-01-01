@@ -1,6 +1,6 @@
 import sys,os,pickle,collections
 sys.argv=['x','none'];cwd=os.getcwd()
-exec(open('/root/w/bat/rec.py').read().split("if __name__=='__main__'")[0])
+exec(open('/root/w/bat/rec.py').read().replace('h>=max(1,.18*len(rk))','h>=max(1,.12*len(rk))').split("if __name__=='__main__'")[0])
 os.chdir('/tmp/cov');sys.path.insert(0,'/tmp/cov')
 from c5 import NEW,OLD,ALL,ORI,OD,read,im,path,key
 FW,FH=350,450
@@ -11,9 +11,29 @@ BUST=PM([(96,182),(104,160),(122,150),(150,146),(164,152),(180,140),(215,138),(2
 WAIST=PM([(118,196),(166,196),(208,200),(222,208),(224,226),(206,233),(168,243),(146,238),(118,232)])
 SKIRT=PM([(104,229),(146,233),(166,243),(206,232),(224,226),(254,236),(252,275),(216,288),(160,278),(118,245)])
 SASH=PM([(112,205),(122,196),(166,196),(203,200),(206,233),(168,243),(146,236),(112,231)])
-TAS=PM([(136,158),(168,152),(168,188),(136,188)]);UND=PM([(128,226),(190,226),(190,296),(128,296)])|PM([(136,112),(188,112),(188,136),(136,136)])
+TAS=PM([(136,158),(158,146),(176,146),(170,188),(136,188)]);UND=PM([(128,226),(190,226),(190,296),(128,296)])|PM([(136,112),(188,112),(188,136),(136,136)])
 LN=[H('3c4027'),H('394324')]
 def frs(a):return [(y,x) for y in range(0,a.shape[0],FH) for x in range(0,a.shape[1],FW) if (a[y:y+FH,x:x+FW,3]==255).any()]
+def vote(mask,lab,lbl4):
+    out=np.zeros(mask.shape,int)
+    for j,sl in enumerate(nd.find_objects(lbl4),1):
+        if sl is None:continue
+        q=lbl4[sl]==j;out[sl][q]=np.bincount(lab[sl][q]).argmax()
+    return out
+def pieces(m,lab):
+    # in some frames the bodice touches the sash by a few pixels: cut such a piece at its neck
+    lb,c=nd.label(m);n=c
+    for j,sl in enumerate(nd.find_objects(lb),1):
+        q=lb[sl]==j;b=np.bincount(lab[sl][q],minlength=4)
+        if (b>120).sum()<2:continue
+        for it in range(1,6):
+            e=nd.binary_erosion(q,iterations=it);l2,c2=nd.label(e);z=[i for i in range(1,c2+1) if (l2==i).sum()>70]
+            vs={int(np.bincount(lab[sl][l2==i],minlength=4).argmax()) for i in z}
+            if len(vs)>1:
+                keep=np.isin(l2,z);ix=nd.distance_transform_edt(~keep,return_distances=False,return_indices=True);r=l2[ix[0],ix[1]]
+                lb[sl][q]=n+r[q];n+=c2;break
+    return lb
+SH_=[]
 def segv(a,k):
     S=np.zeros(k.shape,np.uint8);ref=None
     for y,x in frs(a):
@@ -30,11 +50,15 @@ def segv(a,k):
             _,dy,dx=best
         mv=lambda m:np.roll(m,(dy,dx),(0,1))
         g=np.isin(f,list(GREEN));ln=np.isin(f,LN);wh=np.isin(f,list(WHITE));s=np.zeros(f.shape,int)
-        lab=np.where(mv(BUST)|mv(WAIST),1,np.where(mv(SKIRT),2,3));s+=vote(g&~ln,lab,nd.label(g&~ln)[0])
+        lab=np.where(mv(BUST),1,np.where(mv(WAIST)|mv(SKIRT),2,3));lab2=lab;s+=vote(g&~ln,lab,pieces(g&~ln,lab))
         lab=np.where(mv(SASH)|mv(SKIRT),2,np.where(mv(BUST),1,3));s+=vote(ln,lab,nd.label(ln)[0])
-        lb,c=nd.label(g)
+        lb,c=nd.label(ln,np.ones((3,3)))
         for j,sl in enumerate(nd.find_objects(lb),1):
-            if sl[0].stop<=159+dy:s[sl][lb[sl]==j]=3
+            if nd.center_of_mass(lb[sl]==j)[0]+sl[0].start<160+dy:s[sl][lb[sl]==j]=3
+        lb=pieces(g,lab2);
+        for j,sl in enumerate(nd.find_objects(lb),1):
+            if sl is None:continue
+            if nd.center_of_mass(lb[sl]==j)[0]+sl[0].start<152+dy:s[sl][lb[sl]==j]=3
         keep=vote(wh,(mv(TAS)|mv(UND)).astype(int),nd.label(wh,np.ones((3,3)))[0])
         s[wh&(keep==0)]=5
         # shading shared with skin and tights
@@ -44,7 +68,7 @@ def segv(a,k):
             if not (q&~t[sl]).any():
                 s2=tuple(slice(max(0,z.start-2),z.stop+2) for z in sl);r=nd.binary_dilation(lb[s2]==j,np.ones((3,3)),iterations=2)
                 if not (r&wh[s2]&~t[s2]).any():s[sl][q]=0
-        S[y:y+FH,x:x+FW]=s
+        S[y:y+FH,x:x+FW]=s;SH_.append((dy,dx))
     S[a[...,3]<255]=0;return S
 def newramps(d):
     o=key(np.asarray(Image.open(ORI+'射手血量100%.png').convert('RGBA')));q=key(im(read(path(d))['射手血量100%']))
@@ -70,7 +94,7 @@ if __name__=='__main__':
     G={}
     for n in(1,2,3):
         a=np.array(Image.open(ORI+'勝利結算%d.png'%n).convert('RGBA'));k=key(a);k[a[...,3]==0]=-1;S=segv(a,k);G[n]=(a,k,S);print(n,np.bincount(S.ravel()),flush=True)
-    pickle.dump(G,open('vic.pkl','wb'))
+    pickle.dump(G,open('vic.pkl','wb'));print(SH_[:30])
     from concurrent.futures import ProcessPoolExecutor
     I=[]
     for n in(1,2,3):
