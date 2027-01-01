@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.30.0.0")]
+[assembly: AssemblyVersion("1.31.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.30.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.31.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -130,7 +130,8 @@ namespace ElvenWatcherTweaks
             typeof(LongArrows), typeof(PointsOnLoad), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
             typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
             typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
-            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder)
+            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
+            typeof(MoreHit), typeof(MoreCrit), typeof(RainAim), typeof(MeteorAim), typeof(LeapAim), typeof(LongChoice)
         };
 
         internal static float ExpFactor { get { return ExpEnabled.Value ? ExpMultiplier.Value : 1f; } }
@@ -142,6 +143,7 @@ namespace ElvenWatcherTweaks
         private void Update()
         {
             SkillLook.Tick();
+            SkillPages.Tick();
             IInputSystem input = UnityInput.Current;
             if (input.GetKeyDown(_menuKey.Value)) { _open = !_open; }
             if (input.GetKeyDown(_editorKey.Value)) { _editor.Open = !_editor.Open; }
@@ -333,7 +335,7 @@ namespace ElvenWatcherTweaks
                     ExtraBar.Small.Value = GUILayout.Toggle(ExtraBar.Small.Value, " Полоска 1-5 на карте поменьше");
                 }
                 else {if (GUILayout.Button((_skillsOpen ? "< " : "") + "Доп. навыки на кнопках 1-5" + (_skillsOpen ? "" : " >"), GUILayout.Height(30))) { _skillsOpen = !_skillsOpen; _outfitsOpen = false; } }
-                NewSkills.Enabled.Value = GUILayout.Toggle(NewSkills.Enabled.Value, " Новые навыки воина и лучника" + (NewSkills.Enabled.Value != NewSkills.Ready ? " (нужен перезапуск)" : ""));
+                NewSkills.Enabled.Value = GUILayout.Toggle(NewSkills.Enabled.Value, " Новые навыки всех классов" + (NewSkills.Enabled.Value != NewSkills.Ready ? " (нужен перезапуск)" : ""));
                 ArcherRework.Enabled.Value = GUILayout.Toggle(ArcherRework.Enabled.Value, " Усиленные навыки лучника" + (ArcherRework.Enabled.Value != ArcherRework.Ready ? " (нужен перезапуск)" : ""));
                 PassiveTaunt.Enabled.Value = GUILayout.Toggle(PassiveTaunt.Enabled.Value, " Пассивный таунт воина" + (PassiveTaunt.Enabled.Value != PassiveTaunt.Ready ? " (нужен перезапуск)" : ""));
                 Reach.LongStep.Value = GUILayout.Toggle(Reach.LongStep.Value, " Spirit Step+: 10 сек невидимость и усиление");

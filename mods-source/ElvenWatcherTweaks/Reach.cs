@@ -38,7 +38,7 @@ namespace ElvenWatcherTweaks
         internal static readonly int[] Flying = { 9, Fork, 170, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 190, 191, 201, 355, 356 };
         internal static readonly int[] ForkSkills = { 374, 375, 376 };
         // Basic attack, its combos, both also with Giant Strength; Whirlwind, Crushing Chop and the mod's Blood Whirlwind.
-        internal static readonly int[] Swings = { 282, 299, 300, 301, 356, 357, 358, 362, 363, 364, 564, 565, 566, 642, 643, 644, 645, 646, 647, 648, 649, 650, 990110, 990111, 990112 };
+        internal static readonly int[] Swings = { 282, 299, 300, 301, 356, 357, 358, 362, 363, 364, 564, 565, 566, 642, 643, 644, 645, 646, 647, 648, 649, 650, 990110, 990111, 990112, 990131, 990132, 990133 };
         private static readonly int[] Blades = { 8, 164, 288 };
         internal static readonly int[] Steps = { 418, 419, 420 }, Revenge = { 567, 568, 569 };
 
@@ -192,6 +192,8 @@ namespace ElvenWatcherTweaks
             catch (Exception e) { Plugin.Log.LogError("Дальность стрел осталась обычной: " + e); }
             try { FlurryArrow.Make(defs.projectileDict); }
             catch (Exception e) { Plugin.Log.LogError("Синие стрелы Focused Flurry не добавлены: " + e); }
+            try { MoreArrows.Make(defs.projectileDict); }
+            catch (Exception e) { Plugin.Log.LogError("Снаряды новых навыков не добавлены: " + e); }
         }
     }
 

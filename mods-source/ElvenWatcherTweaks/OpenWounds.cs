@@ -47,13 +47,15 @@ namespace ElvenWatcherTweaks
             modifiers[might.modifierNumber] = might;
         }
 
-        internal static int Level(SpellSensorRunData data)
+        private static int Level(SpellSensorRunData data) { return Level(data, Id); }
+
+        internal static int Level(SpellSensorRunData data, int first)
         {
             if (!NewSkills.Ready || data == null || data.owner == null || data.spellContext == null) { return 0; }
             GladiatorCmpt owner = data.owner.GetCmpt<GladiatorCmpt>();
             if (owner == null || !owner.isPlayer) { return 0; }
-            bool sword = (data.spellContext.agentTag & AbilityAgentTag.BasicAttack) != 0 || (data.spellrequest != null && Sword.Contains(data.spellrequest.projectileNumber));
-            return sword ? FrostShot.Level(data.owner.GetCmpt<SpellContextContainerCmpt>(), Id) : 0;
+            bool sword = (data.spellContext.agentTag & AbilityAgentTag.BasicAttack) != 0 || (data.spellrequest != null && (Sword.Contains(data.spellrequest.projectileNumber) || MoreSkills.IsLeap(data.spellContext.spellNumber)));
+            return sword ? FrostShot.Level(data.owner.GetCmpt<SpellContextContainerCmpt>(), first) : 0;
         }
 
         private static AddModifierNode Node(int number, int layers, bool add, SpellGladiatorTarget target)

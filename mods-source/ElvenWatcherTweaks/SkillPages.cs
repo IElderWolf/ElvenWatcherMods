@@ -1,0 +1,331 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Battlefield;
+using Ecs;
+using HarmonyLib;
+using Nekoko;
+using TMPro;
+using UI.NekokoUI;
+using UI.NekokoUI.Inventory;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ElvenWatcherTweaks
+{
+    // The skill tree of the game stays as it was made; the new skills have pages of their own behind it, with names under the
+    // icons. Pages turn with the arrows under the tree or the mouse wheel.
+    internal static class SkillPages
+    {
+        private const int Columns = 4, Rows = 3, PerPage = Columns * Rows;
+        // In the coordinates of the window, from its centre.
+        private static readonly Vector2 Centre = new Vector2(447f, -27f), Size = new Vector2(764f, 626f), Pager = new Vector2(737f, -381f);
+        private const float StepX = 184f, StepY = 192f, IconUp = 24f;
+
+        private class Pad
+        {
+            internal SkillTreePadHandle Handle;
+            internal Transform Box;
+            internal GameObject Card;
+            internal List<GameObject> Own = new List<GameObject>(), Names = new List<GameObject>();
+            internal int Pages { get { return 1 + (Own.Count + PerPage - 1) / PerPage; } }
+        }
+
+        private static readonly List<Pad> Pads = new List<Pad>();
+        private static SkillTreeInventoryPanelHandle _panel;
+        private static GameObject _pager, _title;
+        private static TextMeshProUGUI _number, _titleText;
+        private static int _page, _shownPage = -1, _shownJob = -1;
+        private static float _turned;
+        private static bool _failed;
+
+        internal static void Build(InventoryHandle bag)
+        {
+            try
+            {
+                if (_panel != null && _pager != null && ReferenceEquals(_panel, bag.skillTreeInventoryPanelHandle)) { _shownPage = -1; return; }
+                _failed = false;
+                _panel = bag.skillTreeInventoryPanelHandle;
+                _page = 0;
+                _shownPage = _shownJob = -1;
+                Pads.Clear();
+                Transform window = _panel.advancedTierGateCg.transform.parent;
+                Color paper = Paper(window);
+                foreach (SkillTreePadHandle handle in _panel.skillTreePadHandles) { Add(handle, window, paper); }
+                _title = Text(_panel.advancedTierText, window, "EW_PageTitle", 0f);
+                _titleText = _title.GetComponent<TextMeshProUGUI>();
+                var at = (RectTransform)_title.transform;
+                at.anchoredPosition = ((RectTransform)_panel.advancedTierText.transform).anchoredPosition;
+                MakePager(window);
+                Plugin.Log.LogInfo("Страницы новых навыков: " + string.Join(", ", Pads.Select(p => p.Handle.skillTreeType + " – " + p.Own.Count + " на " + (p.Pages - 1)).ToArray()));
+            }
+            catch (Exception e) { Fail(e); }
+        }
+
+        private static void Fail(Exception e)
+        {
+            _failed = true;
+            Plugin.Log.LogError("Страницы навыков не работают: " + e);
+        }
+
+        private static void Add(SkillTreePadHandle handle, Transform window, Color paper)
+        {
+            List<AbilityNodeHandle> own = NewSkills.All.Where(s => s.Job == handle.skillTreeType).Select(s => handle.skillHandles.Find(h => h != null && h.abilityKey == s.Key)).Where(h => h != null).ToList();
+            if (own.Count == 0) { return; }
+            var pad = new Pad { Handle = handle, Box = own[0].transform.parent };
+            // The nodes lie in a box with a corner of its own; both places are measured from the same window.
+            Vector2 corner = pad.Box.InverseTransformPoint(window.TransformPoint(Vector3.zero));
+            pad.Card = Plate("EW_Page", pad.Box, Centre + corner, Size, Darker(paper, 0.55f));
+            Plate("Paper", pad.Card.transform, Vector2.zero, Size - new Vector2(8f, 8f), paper);
+            pad.Card.transform.SetAsFirstSibling(); // over the lines of the tree, under the icons
+            for (int i = 0; i < own.Count; i++)
+            {
+                Vector2 place = Centre + corner + Cell(i % PerPage);
+                ((RectTransform)own[i].transform).anchoredPosition = place + new Vector2(0f, IconUp);
+                NewSkill skill = NewSkills.All.First(s => s.Key == own[i].abilityKey);
+                GameObject name = Text(_panel.remainPointText, pad.Box, skill.Key + "_name", 20f);
+                name.GetComponent<TextMeshProUGUI>().text = skill.Title + (skill.Passive ? "\n<size=75%>Passive</size>" : "");
+                var r = (RectTransform)name.transform;
+                r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+                r.sizeDelta = new Vector2(StepX - 8f, 56f);
+                r.anchoredPosition = place + new Vector2(0f, IconUp - 36f - 34f);
+                pad.Own.Add(own[i].gameObject);
+                pad.Names.Add(name);
+            }
+            Pads.Add(pad);
+        }
+
+        internal static Vector2 Cell(int i) { return new Vector2((i % Columns - (Columns - 1) / 2f) * StepX, ((Rows - 1) / 2f - i / Columns) * StepY); }
+
+        private static GameObject Text(TextMeshProUGUI like, Transform parent, string name, float size)
+        {
+            GameObject o = UnityEngine.Object.Instantiate(like.gameObject, parent, false);
+            o.name = name;
+            TextMeshProUGUI t = o.GetComponent<TextMeshProUGUI>();
+            t.raycastTarget = false;
+            if (size > 0f)
+            {
+                t.enableAutoSizing = false;
+                t.fontSize = size;
+                t.alignment = TextAlignmentOptions.Top;
+                t.enableWordWrapping = true;
+                t.overflowMode = TextOverflowModes.Overflow;
+            }
+            o.SetActive(true);
+            return o;
+        }
+
+        private static GameObject Plate(string name, Transform parent, Vector2 at, Vector2 size, Color color)
+        {
+            var o = new GameObject(name, typeof(RectTransform), typeof(Image));
+            o.layer = parent.gameObject.layer;
+            o.transform.SetParent(parent, false);
+            var r = (RectTransform)o.transform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+            r.sizeDelta = size;
+            r.anchoredPosition = at;
+            Image i = o.GetComponent<Image>();
+            i.color = color;
+            i.raycastTarget = false;
+            return o;
+        }
+
+        private static void MakePager(Transform window)
+        {
+            _pager = new GameObject("EW_Pager", typeof(RectTransform));
+            _pager.layer = window.gameObject.layer;
+            _pager.transform.SetParent(window, false);
+            var r = (RectTransform)_pager.transform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+            r.sizeDelta = new Vector2(180f, 48f);
+            r.anchoredPosition = Pager;
+            _pager.transform.SetAsLastSibling(); // also over the locks of the columns
+            Arrow("<", -62f, -1);
+            Arrow(">", 62f, 1);
+            GameObject number = Text(_panel.remainPointText, _pager.transform, "Number", 26f);
+            _number = number.GetComponent<TextMeshProUGUI>();
+            _number.alignment = TextAlignmentOptions.Center;
+            _number.enableWordWrapping = false;
+            Fill(number, new Vector2(80f, 44f));
+        }
+
+        private static void Fill(GameObject o, Vector2 size)
+        {
+            var r = (RectTransform)o.transform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+            r.sizeDelta = size;
+            r.anchoredPosition = Vector2.zero;
+        }
+
+        private static readonly Color Wood = new Color32(92, 58, 38, 255), Edge = new Color32(44, 27, 20, 255), Light = new Color32(246, 222, 174, 255);
+
+        private static void Arrow(string sign, float x, int step)
+        {
+            GameObject edge = Plate("Arrow" + sign, _pager.transform, new Vector2(x, 0f), new Vector2(46f, 46f), Edge), wood = Plate("Wood", edge.transform, Vector2.zero, new Vector2(40f, 40f), Color.white);
+            Image face = wood.GetComponent<Image>();
+            face.raycastTarget = true;
+            Button b = wood.AddComponent<Button>();
+            b.targetGraphic = face;
+            b.navigation = new Navigation { mode = Navigation.Mode.None };
+            ColorBlock c = b.colors;
+            c.normalColor = c.selectedColor = Wood;
+            c.highlightedColor = Wood * 1.35f;
+            c.pressedColor = Wood * 0.8f;
+            c.disabledColor = new Color(Wood.r, Wood.g, Wood.b, 0.35f);
+            c.fadeDuration = 0.05f;
+            b.colors = c;
+            b.onClick.AddListener(() => Turn(step));
+            GameObject mark = Text(_panel.remainPointText, wood.transform, "Sign", 30f);
+            TextMeshProUGUI t = mark.GetComponent<TextMeshProUGUI>();
+            t.text = sign;
+            t.color = Light;
+            t.alignment = TextAlignmentOptions.Center;
+            Fill(mark, new Vector2(40f, 40f));
+        }
+
+        private static Pad Now { get { return _panel == null ? null : Pads.Find(p => p.Handle != null && p.Handle.skillTreeType == _panel.skillTreePadIndex); } }
+
+        private static void Turn(int step)
+        {
+            Pad pad = Now;
+            if (pad == null) { return; }
+            _page = Turned(_page, step, pad.Pages);
+            _turned = Time.unscaledTime;
+        }
+
+        internal static int Turned(int page, int step, int pages) { return ((page + step) % pages + pages) % pages; }
+
+        internal static void Tick()
+        {
+            if (_failed || _panel == null || _pager == null) { return; }
+            try
+            {
+                Pad pad = Now;
+                if (_pager.activeSelf != (pad != null)) { _pager.SetActive(pad != null); }
+                if (pad == null) { return; }
+                Wheel(pad);
+                int page = Mathf.Min(_page, pad.Pages - 1);
+                if (page > 0) { Locked(); }
+                if (page == _shownPage && _shownJob == _panel.skillTreePadIndex) { return; }
+                _shownPage = _page = page;
+                _shownJob = _panel.skillTreePadIndex;
+                Show(pad, page);
+            }
+            catch (Exception e) { Fail(e); }
+        }
+
+        private static void Wheel(Pad pad)
+        {
+            float wheel = Input.mouseScrollDelta.y;
+            if (wheel == 0f || Time.unscaledTime - _turned < 0.2f || !pad.Box.gameObject.activeInHierarchy) { return; }
+            var area = (RectTransform)pad.Card.transform;
+            if (area.GetComponentsInParent<CanvasGroup>(true).Any(g => g.alpha < 0.5f)) { return; } // another tab of the window
+            Canvas canvas = pad.Box.GetComponentInParent<Canvas>();
+            if (canvas == null || !RectTransformUtility.RectangleContainsScreenPoint(area, Input.mousePosition, canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera)) { return; }
+            Turn(wheel < 0f ? 1 : -1);
+        }
+
+        private static void Show(Pad pad, int page)
+        {
+            bool tree = page == 0;
+            pad.Card.SetActive(!tree);
+            foreach (AbilityNodeHandle h in pad.Handle.skillHandles) { if (h != null && !pad.Own.Contains(h.gameObject)) { h.gameObject.SetActive(tree); } }
+            for (int i = 0; i < pad.Own.Count; i++)
+            {
+                bool here = !tree && i / PerPage == page - 1;
+                pad.Own[i].SetActive(here);
+                pad.Names[i].SetActive(here);
+            }
+            foreach (Component c in new Component[] { _panel.basicTierText, _panel.advancedTierText, _panel.finisherTierText, _panel.advancedTierGateCg, _panel.finisherTierGateCg }) { if (c != null) { c.gameObject.SetActive(tree); } }
+            _title.SetActive(!tree);
+            _number.text = (page + 1) + "/" + pad.Pages;
+        }
+
+        // The lock of the middle column holds for the new skills too; its picture would lie across the page, so it says it in words.
+        private static void Locked()
+        {
+            bool locked = _panel.advancedTierGateCg.alpha > 0.5f;
+            string text = locked && _panel.advancedTierLimitText != null ? _panel.advancedTierLimitText.text.Replace("\n", " ") : "New Skills";
+            if (_titleText.text != text) { _titleText.text = text; }
+        }
+
+        // --- the colour of the paper under the tree ---
+
+        private static Color Darker(Color c, float k) { return new Color(c.r * k, c.g * k, c.b * k, 1f); }
+
+        private static Color Paper(Transform window)
+        {
+            Color paper = new Color32(166, 126, 92, 255);
+            try
+            {
+                Transform back = window.Find("大底框");
+                Image image = back == null ? null : back.GetComponent<Image>();
+                if (image == null || image.sprite == null) { return paper; }
+                Color[] pixels;
+                int w, h;
+                NewSkills.Read(image.sprite, out pixels, out w, out h);
+                Vector2 size = image.sprite.rect.size, cut = image.sprite.packed ? image.sprite.textureRectOffset : Vector2.zero, from = Centre - Size / 2f + new Vector2(960f, 540f);
+                Color found;
+                if (Most(pixels, w, h, Mathf.RoundToInt(from.x / 1920f * size.x - cut.x), Mathf.RoundToInt(from.y / 1080f * size.y - cut.y), Mathf.RoundToInt(Size.x / 1920f * size.x), Mathf.RoundToInt(Size.y / 1080f * size.y), out found)) { paper = found * image.color; paper.a = 1f; }
+            }
+            catch (Exception e) { Plugin.Log.LogWarning("Цвет страницы навыков взят запасной: " + e.Message); }
+            return paper;
+        }
+
+        // The commonest colour of a part of the picture.
+        internal static bool Most(Color[] pixels, int w, int h, int x0, int y0, int width, int height, out Color most)
+        {
+            var count = new Dictionary<int, int>();
+            most = Color.clear;
+            int best = 0, bestKey = 0;
+            for (int y = Math.Max(0, y0); y < Math.Min(h, y0 + height); y++)
+            {
+                for (int x = Math.Max(0, x0); x < Math.Min(w, x0 + width); x++)
+                {
+                    Color c = pixels[y * w + x];
+                    if (c.a < 0.9f) { continue; }
+                    int key = ((int)(c.r * 255f + 0.5f) << 16) | ((int)(c.g * 255f + 0.5f) << 8) | (int)(c.b * 255f + 0.5f), n;
+                    count.TryGetValue(key, out n);
+                    count[key] = ++n;
+                    if (n > best) { best = n; bestKey = key; }
+                }
+            }
+            if (best == 0) { return false; }
+            most = new Color((bestKey >> 16) / 255f, (bestKey >> 8 & 255) / 255f, (bestKey & 255) / 255f, 1f);
+            return true;
+        }
+    }
+
+    // With more skills to learn, the list that opens over a button could grow past the top of the screen: it gets smaller instead.
+    // Rows beyond the nine ready ones also have to be told whether the window is open, or they do not take clicks.
+    [HarmonyPatch(typeof(InventoryControllerSub), "RebuildBindingOptionsForPage")]
+    internal static class LongChoice
+    {
+        internal const int Fits = 15;
+
+        private static void Postfix(EntityCollector<InventoryHandle, UiDisplayCmpt> ____inventoryCollector)
+        {
+            try
+            {
+                InventoryHandle bag = ____inventoryCollector.T1List[0];
+                foreach (SkillBindingAssetHandle slot in bag.skillTreeInventoryPanelHandle.skillBindingHandles)
+                {
+                    if (slot == null || slot.slotRect == null) { continue; }
+                    float k = Scale(slot.skillContexts.Count);
+                    slot.slotRect.localScale = new Vector3(k, k, 1f);
+                    for (int i = 9; i < slot.skillHandles.Count; i++)
+                    {
+                        NekokoButtonHandle row = slot.skillHandles[i];
+                        if (row == null || row.ui == null || bag.buttonHandles.Contains(row)) { continue; }
+                        NekokoUiFunc.SetWorkButtonHandle(row);
+                        row.ui.isWork = bag.lastWorkState;
+                        bag.buttonHandles.Add(row);
+                    }
+                }
+            }
+            catch (Exception e) { Plugin.Log.LogWarning("Список навыков кнопки: " + e.Message); }
+        }
+
+        internal static float Scale(int rows) { return rows <= Fits ? 1f : Mathf.Max(0.45f, (float)Fits / rows); }
+    }
+}

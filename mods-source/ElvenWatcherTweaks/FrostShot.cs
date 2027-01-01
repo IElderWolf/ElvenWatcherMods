@@ -27,7 +27,7 @@ namespace ElvenWatcherTweaks
         private static readonly HashSet<int> Slowed = new HashSet<int> { GameSlow, 52, 269, 270, Frost };
         private static readonly HashSet<int> Ground = new HashSet<int> { 187, 188, 189 }; // burning ground is not an arrow
         // Blasts of the arrows that explode count.
-        private static readonly HashSet<int> Arrows = new HashSet<int>(Reach.Flying.Concat(new[] { Reach.OwnFork, FlurryArrow.Number, 171, 172, 173, 354 }));
+        private static readonly HashSet<int> Arrows = new HashSet<int>(Reach.Flying.Concat(new[] { Reach.OwnFork, FlurryArrow.Number, MoreArrows.Crystal, MoreArrows.Falling, MoreArrows.Landing, 171, 172, 173, 354 }));
 
         internal static void Change(AbilityDefinition a, int i, Dictionary<int, ModifierDefinition> modifiers)
         {
@@ -59,14 +59,16 @@ namespace ElvenWatcherTweaks
         }
 
         // 0 when this hit is not an arrow of the heroine or the skill is not learned.
-        internal static int Level(SpellSensorRunData data)
+        internal static int Level(SpellSensorRunData data) { return Level(data, Id); }
+
+        internal static int Level(SpellSensorRunData data, int first)
         {
             if (!NewSkills.Ready || data == null || data.owner == null || data.spellContext == null) { return 0; }
             GladiatorCmpt owner = data.owner.GetCmpt<GladiatorCmpt>();
             if (owner == null || !owner.isPlayer) { return 0; }
             int shot = data.spellrequest == null ? 0 : data.spellrequest.projectileNumber;
             bool arrow = !Ground.Contains(shot) && ((data.spellContext.agentTag & AbilityAgentTag.BasicAttack) != 0 || Arrows.Contains(shot));
-            return arrow ? Level(data.owner.GetCmpt<SpellContextContainerCmpt>(), Id) : 0;
+            return arrow ? Level(data.owner.GetCmpt<SpellContextContainerCmpt>(), first) : 0;
         }
 
         internal static bool IsSlowed(PropertyContainerCmpt target)

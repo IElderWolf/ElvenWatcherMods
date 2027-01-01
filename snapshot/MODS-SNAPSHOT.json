@@ -77,11 +77,11 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ElvenWatcherTweaks.cs",
-    "sha256": "9bd5154f5ac3c221db1fc81909c2c26b373f9e8823eacf0159da19d075ced819"
+    "sha256": "c84f6cf4d78ffaf25cce83894269e4652f548ce24b7007284c715b7d8891d754"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ElvenWatcherTweaks.dll",
-    "sha256": "4da1e9d30f962ceff536670cc9210084111fcfdd557c7da6aa79f5f0e3180c74"
+    "sha256": "076e8eb5fc2b46d7a831d34ab7f6c0a8032766d6ee0b7936061c239f6a53fa7d"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ExtraBar.cs",
@@ -109,7 +109,7 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/FrostShot.cs",
-    "sha256": "3588c0b0a523adba129e1db4ac5a3fa32530b5f000a72e56efb0caae5a6b9790"
+    "sha256": "99530f37121ef061775dd4ebf0b88dead7875555f15a3e01125adb35284d0453"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/KeyNames.cs",
@@ -120,12 +120,20 @@
     "sha256": "f739998366192e5c9d9fcbe14b5f839132dfeb376e0655dbc1de1309eedc97e4"
   },
   {
+    "path": "BepInEx/plugins/ElvenWatcherTweaks/MorePassives.cs",
+    "sha256": "21f0281a699b5bda91460db5fa77a973938b6e194f12fd440514527790db099e"
+  },
+  {
+    "path": "BepInEx/plugins/ElvenWatcherTweaks/MoreSkills.cs",
+    "sha256": "6eece128c0adba90150ed7c5b5e8fc6b789869ceed513aed4b96de405ac79a78"
+  },
+  {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/NewSkills.cs",
-    "sha256": "fe7dcee69d132d4daf779af3cbf9bfda2fdac5706dd68f2d7898d1c69bfebd43"
+    "sha256": "d4fd12b644924007f2f16a176854e1db9c9da18b0da8da7cd06959e7326b47a8"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/OpenWounds.cs",
-    "sha256": "1d5e26eb74351dc8920d4f9cc442356a65c9d80177ae2c7cd5ef8df8c8ad0b59"
+    "sha256": "4ce7b5bea158554c43bb542bde95fca15c10e7ab41320db9682aa202b11d425b"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/PartnerEditor.cs",
@@ -137,7 +145,11 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/Reach.cs",
-    "sha256": "57a1e98ec5178738cec9eeaf88a6d792f63e3d53875899495276c5032900168a"
+    "sha256": "1f449dddfc64ae469be521a3c5ef5b875aff9c2e6a5e3110e7aeec973ab65f63"
+  },
+  {
+    "path": "BepInEx/plugins/ElvenWatcherTweaks/SkillPages.cs",
+    "sha256": "8c556c439fe723be49002877633c605da797bd997b73ddfc6a58edea248f6a9a"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/Spawns.cs",
