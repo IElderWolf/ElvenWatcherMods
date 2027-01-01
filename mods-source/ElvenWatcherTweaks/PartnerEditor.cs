@@ -401,6 +401,31 @@ namespace ElvenWatcherTweaks
             return string.IsNullOrEmpty(g.nickname) ? species : g.nickname + " (" + species + ")";
         }
 
+        // Who gets the bonus and when it works, by the game's own marks on the trait.
+        internal static string Whom(CompanionTraitDefinition t)
+        {
+            if (t.scope == CompanionTraitScope.Innate) { return "на себя"; }
+            string who;
+            switch (t.appliesTo)
+            {
+                case CompanionTraitAppliesTo.Town: who = "на город"; break;
+                case CompanionTraitAppliesTo.Expedition: who = "на вылазку"; break;
+                case CompanionTraitAppliesTo.Player: who = "на игрока"; break;
+                // the game gives "all" bonuses to the heroine too, kin bonuses only to companions of that kind
+                case CompanionTraitAppliesTo.AllPartners:
+                    who = t.effects != null && t.effects.Any(e => e.target == CompanionTraitEffectTarget.PartyFactionMatch)
+                        ? ((t.requiredFaction & GolemFactionType.Player) != 0 ? "на игрока и свой вид в отряде" : "на свой вид в отряде") : "на игрока и весь отряд";
+                    break;
+                default: who = "на себя"; break;
+            }
+            switch (t.scope)
+            {
+                case CompanionTraitScope.Owned: return who + ", всегда";
+                case CompanionTraitScope.Dispatch: return who + ", при отправке на территорию";
+                default: return who;
+            }
+        }
+
         private string TraitText(string id)
         {
             string s;
@@ -416,7 +441,7 @@ namespace ElvenWatcherTweaks
                 desc = desc.Replace("[X]", sign + v.ToString("0.##") + CompanionTraitResolverUtility.ResolveValueSuffix(e.valueSuffix, _loc));
             }
             desc = Tags.Replace(NekokoDialogTool.ReplaceText(desc) ?? "", "").Replace("\n", " ");
-            s = t.starLevel + "* " + (Localize(t.nameLocKey) + " " + t.tierLabel).Trim() + ": " + desc;
+            s = t.starLevel + "* " + (Localize(t.nameLocKey) + " " + t.tierLabel).Trim() + ": " + desc + "  [" + Whom(t) + "]";
             _traitText[id] = s;
             return s;
         }
@@ -553,7 +578,7 @@ namespace ElvenWatcherTweaks
             GUILayout.EndHorizontal();
             _traitScroll = GUILayout.BeginScrollView(_traitScroll, GUILayout.Height(500));
             int have = DraftTraits().Count(t => t.starLevel == _traitStar);
-            GUILayout.Label("Особенностей этого уровня: " + have + " из " + PartnerLimits.TraitsPerStar(_traitStar) + ". Показаны только те, что игра могла бы дать этому партнёру.");
+            GUILayout.Label("Особенностей этого уровня: " + have + " из " + PartnerLimits.TraitsPerStar(_traitStar) + ". Показаны только те, что игра могла бы дать этому партнёру. В скобках - на кого действует; «всегда» - достаточно владеть партнёром, остальное - пока он в отряде.");
             foreach (CompanionTraitDefinition t in _traitChoices)
             {
                 if (GUILayout.Button(TraitText(t.id), LeftButton))

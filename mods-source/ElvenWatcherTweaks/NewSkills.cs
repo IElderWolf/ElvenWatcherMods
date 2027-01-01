@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ElvenWatcherTweaks
 {
-    // Six new skills for the sword and the bow, put together from parts of the game's own skills: each one is a copy of an
+    // New skills for the sword and the bow, put together from parts of the game's own skills: each one is a copy of an
     // existing skill with other numbers, effects or arrows. They live only in memory; the save keeps just their names and levels.
     internal class NewSkill
     {
@@ -31,6 +31,7 @@ namespace ElvenWatcherTweaks
         internal int[] Sp;
         internal string Title;
         internal string[] Text;
+        internal bool Passive;        // works without a button
         internal Action<AbilityDefinition, int> Change;
 
         internal string Icon { get { return Key + "_icon"; } }
@@ -86,6 +87,20 @@ namespace ElvenWatcherTweaks
             },
             new NewSkill
             {
+                Key = Flurry.Key, Job = 2, Node = "多重矢", Place = new Vector2(327f, -509f), Hue = 0.45f, Id = Flurry.Id, Base = new[] { 396, 397, 398 },
+                Cooldown = new[] { 10f, 9f, 8f }, Sp = new[] { 20, 20, 20 }, Title = "Focused Flurry",
+                Text = Each(i => "Basic Attacks that hit grant " + Num("1 stack") + " of " + Word("Focus") + ", up to " + Num(Flurry.Full.ToString()) + ". At " + Num(Flurry.Full + " stacks") + ", spend them all: for " + Num(Flurry.Lasts[i] + "s") + ", increases " + Word("ATK SPD") + " by " + Num(Pct(Flurry.Speed[i])) + " and each Basic Attack fires a burst of " + Num(Flurry.Arrows + " arrows") + ", small and blue, straight ahead. Each arrow deals DMG equal to " + Num(Pct(Flurry.Hit[i])) + " of " + Word("ATK") + ". Forked Arrow cannot trigger during this effect."),
+                Change = (a, i) => Flurry.Change(a, i, _abilities, _modifiers)
+            },
+            new NewSkill
+            {
+                Key = FrostShot.Key, Job = 2, Node = "寒冰箭矢", Place = new Vector2(164.7f, -509f), Hue = 0.07f, Id = FrostShot.Id, Base = new[] { 404, 405, 406 }, Passive = true,
+                Cooldown = new float[3], Sp = new int[3], Title = "Frost Shot",
+                Text = Each(i => Word("Passive.") + " Basic Attacks and arrow skills slow enemies by " + Num(Pct(FrostShot.Layers[i] * FrostShot.PerLayer)) + " for " + Num(FrostShot.Lasts + "s") + ", or by " + Num(Pct(FrostShot.Layers[i] * 2 * FrostShot.PerLayer)) + " on a critical hit. Arrows hit " + Bad("slowed") + " or " + Bad("frozen") + " enemies with " + Num("+" + Pct(FrostShot.Bonus[i])) + " " + Word("ATK") + "."),
+                Change = (a, i) => FrostShot.Change(a, i, _modifiers)
+            },
+            new NewSkill
+            {
                 Key = "EW_BloodWhirl", Job = 1, Node = "旋風斬", Place = new Vector2(327f, 23.7f), Hue = 0.95f, Id = 990110, Base = new[] { 299, 300, 301 },
                 Cooldown = new[] { 12f, 11f, 10f }, Sp = new[] { 20, 22, 24 }, Title = "Blood Whirlwind",
                 Text = Each(i => "Spin and slash " + Num((5 + i * 2) + " times") + ". Each hit deals DMG equal to " + Num(Pct(WhirlHit[i])) + " of " + Word("ATK") + " and heals you for " + Num(Pct(WhirlHeal[i])) + " of the damage dealt."),
@@ -100,6 +115,13 @@ namespace ElvenWatcherTweaks
                         d.vampirePercentValue = new SingleSpellArgument(WhirlHeal[i]);
                     }
                 }
+            },
+            new NewSkill
+            {
+                Key = OpenWounds.Key, Job = 1, Node = "嗜血狂暴", Place = new Vector2(327f, -509f), Hue = 0.93f, Id = OpenWounds.Id, Base = new[] { 328, 329, 330 }, Passive = true,
+                Cooldown = new float[3], Sp = new int[3], Title = "Open Wounds",
+                Text = Each(i => Word("Passive.") + " Sword hits inflict " + Num("1 stack") + " of " + Bad("Bleed") + " for " + Num(OpenWounds.Lasts + "s") + ", up to " + Num(OpenWounds.Full.ToString()) + ". Each stack deals DMG equal to " + Num(Pct(OpenWounds.PerStack[i])) + " of " + Word("ATK") + " every second and ignores " + Word("DEF") + ". When an enemy has " + Num(OpenWounds.Full + " stacks") + ", gain " + Word("Blood Might") + " for " + Num(OpenWounds.Lasts + "s") + ": " + Num("+" + Pct(OpenWounds.Attack[i])) + " " + Word("ATK") + " and your hits inflict all " + Num(OpenWounds.Full + " stacks") + " at once."),
+                Change = (a, i) => OpenWounds.Change(a, i, _modifiers)
             },
             new NewSkill
             {
@@ -150,7 +172,7 @@ namespace ElvenWatcherTweaks
 
         private static void Remove(AbilityDefinition a, Predicate<BaseSpellAssemblyNode> what) { foreach (AbilitySensorDefinition s in a.sensorDefinitions) { s.behaviourNodes.RemoveAll(what); } }
 
-        private static void Hit(AbilityDefinition a, float partOfAttack)
+        internal static void Hit(AbilityDefinition a, float partOfAttack)
         {
             int changed = 0;
             foreach (SendDamageNode d in Nodes<SendDamageNode>(a))
@@ -219,7 +241,7 @@ namespace ElvenWatcherTweaks
             cast.behaviourNodes.Insert(cast.behaviourNodes.IndexOf(circle), self);
         }
 
-        private static ModifyStablePropertyNode Property(ModifierDefinition m, StablePropertyKey key) { return m.sensorDefinitions.SelectMany(s => s.behaviourNodes).OfType<ModifyStablePropertyNode>().First(n => n.propertyKey == key); }
+        internal static ModifyStablePropertyNode Property(ModifierDefinition m, StablePropertyKey key) { return m.sensorDefinitions.SelectMany(s => s.behaviourNodes).OfType<ModifyStablePropertyNode>().First(n => n.propertyKey == key); }
 
         private static void Share(ModifyStablePropertyNode node, float value) { SetShare((SingleSpellArgument)node.spellArgument, value); }
 
@@ -325,7 +347,8 @@ namespace ElvenWatcherTweaks
                 tier = AbilityTier.Advanced,
                 levels = Enumerable.Range(0, 3).Select(i => new AbilityLevelRow { abilityId = skill.Id + i, cooldownSec = skill.Cooldown[i], spCost = skill.Sp[i], upgradePoint = Price[i] }).ToList(),
                 mutexWith = new List<string>(),
-                spellGuiKind = SpellGuiKindNormal
+                noBinding = skill.Passive,
+                spellGuiKind = skill.Passive ? BattlefieldPanel.SpellGuiKind.None : SpellGuiKindNormal
             };
         }
 
@@ -344,6 +367,7 @@ namespace ElvenWatcherTweaks
                         words[skill.Key + "_D" + (i + 1)] = skill.Text[i];
                     }
                 }
+                words[Flurry.NotReady] = "Not enough Focus";
             }
         }
 
@@ -399,7 +423,7 @@ namespace ElvenWatcherTweaks
             return r;
         }
 
-        private static void Read(Sprite sprite, out Color[] pixels, out int w, out int h)
+        internal static void Read(Sprite sprite, out Color[] pixels, out int w, out int h)
         {
             Rect part = sprite.packed && sprite.packingMode == SpritePackingMode.Tight ? sprite.rect : sprite.textureRect;
             Texture2D sheet = sprite.texture;
@@ -422,12 +446,12 @@ namespace ElvenWatcherTweaks
             }
         }
 
-        private static Sprite Paint(Color[] pixels, int w, int h, string name, Func<Color, Color> how, float pixelsPerUnit)
+        internal static Sprite Paint(Color[] pixels, int w, int h, string name, Func<Color, Color> how, float pixelsPerUnit, Vector2? pivot = null)
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = name, hideFlags = HideFlags.DontUnloadUnusedAsset };
             t.SetPixels(pixels.Select(how).ToArray());
             t.Apply(false, false);
-            Sprite s = Sprite.Create(t, new Rect(0f, 0f, w, h), new Vector2(0.5f, 0.5f), pixelsPerUnit);
+            Sprite s = Sprite.Create(t, new Rect(0f, 0f, w, h), pivot ?? new Vector2(0.5f, 0.5f), pixelsPerUnit);
             s.name = name;
             s.hideFlags = HideFlags.DontUnloadUnusedAsset;
             return s;
@@ -459,6 +483,14 @@ namespace ElvenWatcherTweaks
                 if (PassiveTaunt.Ready) { Plugin.Log.LogInfo("Таунт воина теперь пассивный."); }
             }
             catch (Exception e) { Plugin.Log.LogError("Таунт воина остался обычным: " + e); }
+            try { Flurry.Finish(____globalDefinitionContainer.abilityDict); }
+            catch (Exception e) { Plugin.Log.LogError("Focused Flurry не работает: " + e); }
+            LongArrows.Install(____globalDefinitionContainer);
+            try { FlurryArrow.Use(____globalDefinitionContainer.abilityDict, ____globalDefinitionContainer.projectileDict); }
+            catch (Exception e) { Plugin.Log.LogError("Focused Flurry стреляет обычными стрелами: " + e); }
+            try { Reach.InstallSkills(____globalDefinitionContainer.abilityDict, ____globalDefinitionContainer.modifierDict); }
+            catch (Exception e) { Plugin.Log.LogError("Дальность меча и время навыков остались обычными: " + e); }
+            Plugin.Log.LogInfo("Дальность: стрелы x" + Reach.ArrowsNow + ", меч x" + Reach.SwordNow + "; Spirit Step+ 10 сек: " + Reach.StepNow + "; Revenge Arrow 30 сек: " + Reach.RevengeNow);
             SkillLook.Settled = true;
             SkillLook.KeepTexts();
         }
@@ -516,6 +548,7 @@ namespace ElvenWatcherTweaks
             NewSkills.AddTexts(Words);
             ArcherRework.AddTexts(Words);
             PassiveTaunt.AddTexts(Words);
+            Reach.AddTexts(Words);
             SpecimenMarks.AddTexts(Words);
             foreach (Dictionary<string, string> d in Words.dictionary.Values) { d[Mark] = "1"; }
             return missing;

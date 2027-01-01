@@ -305,10 +305,14 @@ namespace ElvenWatcherTweaks
             }
             if (slots[_slot] != "" && GUILayout.Button("Очистить кнопку " + KeyName(ExtraSkills.Keys[_slot].Value))) { ExtraSkills.Set(_job, _slot, ""); }
 
-            GUILayout.Label("Положение панели навыков на экране:");
-            float x = GUILayout.HorizontalSlider(ExtraSkills.HudX.Value, 0f, 100f), y = GUILayout.HorizontalSlider(ExtraSkills.HudY.Value, 0f, 100f);
-            if (Mathf.Abs(x - ExtraSkills.HudX.Value) > 0.2f) { ExtraSkills.HudX.Value = x; }
-            if (Mathf.Abs(y - ExtraSkills.HudY.Value) > 0.2f) { ExtraSkills.HudY.Value = y; }
+            if (ExtraBar.Failed)
+            {
+                GUILayout.Label("Положение панели навыков на экране:");
+                float x = GUILayout.HorizontalSlider(ExtraSkills.HudX.Value, 0f, 100f), y = GUILayout.HorizontalSlider(ExtraSkills.HudY.Value, 0f, 100f);
+                if (Mathf.Abs(x - ExtraSkills.HudX.Value) > 0.2f) { ExtraSkills.HudX.Value = x; }
+                if (Mathf.Abs(y - ExtraSkills.HudY.Value) > 0.2f) { ExtraSkills.HudY.Value = y; }
+            }
+            else { ExtraBar.Small.Value = GUILayout.Toggle(ExtraBar.Small.Value, " Полоска 1-5 поменьше"); }
             GUILayout.Label(_battle.isOpen ? "Сейчас вы на карте: изменения заработают со следующего выхода." : "Изменения заработают при следующем выходе на карту.");
         }
 

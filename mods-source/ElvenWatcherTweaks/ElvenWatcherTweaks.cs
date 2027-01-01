@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.15.0.0")]
+[assembly: AssemblyVersion("1.29.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.15.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.29.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -90,11 +90,19 @@ namespace ElvenWatcherTweaks
             Companions.Distance = Config.Bind("Partners", "FightDistance", 3f, new ConfigDescription("Во сколько раз дальше от героини компаньоны могут уходить в бою. 1 = как в игре.", new AcceptableValueRange<float>(1f, 5f)));
             Look.Bind(Config);
             ExtraSkills.Bind(Config);
+            ExtraBar.Bind(Config);
             ForgeTracker.Bind(Config);
             SpecimenMarks.Bind(Config);
+            SpecimenTracker.Bind(Config);
             NewSkills.Bind(Config);
             ArcherRework.Bind(Config);
             PassiveTaunt.Bind(Config);
+            Reach.Bind(Config);
+            LevelPoints.Bind(Config);
+            Taming.Bind(Config);
+            SpecimenLuck.Bind(Config);
+            Workbenches.Bind(Config);
+            Spawns.Bind(Config);
             _editor = new PartnerEditor(Toast);
             _apText = _apValue.Value.ToString();
             _capText = PartnerCap.Value.ToString();
@@ -118,7 +126,11 @@ namespace ElvenWatcherTweaks
             typeof(UpkeepPreview), typeof(UpkeepCharge), typeof(PassiveCompanions), typeof(CompanionDistance),
             typeof(ExtraSkillBinding), typeof(ExtraSkillButton), typeof(ExtraSkillOldPaths),
             typeof(ForgePage), typeof(NewSkillDefinitions), typeof(NewSkillProgress), typeof(NewSkillNodes), typeof(NewSkillTexts),
-            typeof(PassiveTauntBinding), typeof(EnglishKeyNames), typeof(ExpeditionPage), typeof(KillGold)
+            typeof(PassiveTauntBinding), typeof(EnglishKeyNames), typeof(ExpeditionPage), typeof(ExpeditionCorner), typeof(KillGold),
+            typeof(LongArrows), typeof(PointsOnLoad), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
+            typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
+            typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
+            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder)
         };
 
         internal static float ExpFactor { get { return ExpEnabled.Value ? ExpMultiplier.Value : 1f; } }
@@ -202,7 +214,7 @@ namespace ElvenWatcherTweaks
             GUISkin plain = GUI.skin;
             GUI.skin = Look.Use(plain);
             if (passive && !toast) { GUI.Box(new Rect(Screen.width / s / 2f - 160f, 24f, 320f, 28f), "Компаньоны не сражаются [" + Companions.Key.Value + "]"); }
-            if (Event.current.type == EventType.Repaint && !_barFailed)
+            if (Event.current.type == EventType.Repaint && !_barFailed && ExtraBar.Failed)
             {
                 try { _skills.DrawBar(Screen.width / s, Screen.height / s - 20f, _open && _skillsOpen); }
                 catch (Exception e) { _barFailed = true; Log.LogError("Панель дополнительных навыков отключена: " + e); }
@@ -280,6 +292,10 @@ namespace ElvenWatcherTweaks
             {
                 FreeRespec.Value = GUILayout.Toggle(FreeRespec.Value, " Бесплатный респек (характеристики и таланты)");
                 FreezeTimer.Value = GUILayout.Toggle(FreezeTimer.Value, " Остановить таймер экспедиции [" + _timerKey.Value + "]");
+                float crowd = Spawns.Times.Value;
+                GUILayout.Label("Монстры в экспедиции: x" + crowd.ToString("0.#") + (crowd == 1f ? " (как в игре)" : ""));
+                crowd = Mathf.Round(GUILayout.HorizontalSlider(crowd, 0.5f, 5f) * 2f) / 2f;
+                if (crowd != Spawns.Times.Value) { Spawns.Times.Value = crowd; }
                 ExpEnabled.Value = GUILayout.Toggle(ExpEnabled.Value, " Множитель опыта: " + Mathf.RoundToInt(ExpMultiplier.Value * 100f) + "%");
                 float m = Mathf.Round(GUILayout.HorizontalSlider(Mathf.Min(ExpMultiplier.Value, 10f), 1f, 10f) * 2f) / 2f;
                 if (GUI.changed && Mathf.Abs(m - Mathf.Min(ExpMultiplier.Value, 10f)) > 0.01f) { ExpMultiplier.Value = m; }
@@ -291,6 +307,11 @@ namespace ElvenWatcherTweaks
                 LootEnabled.Value = GUILayout.Toggle(LootEnabled.Value, " Подбираемые ресурсы: x" + LootMultiplier.Value);
                 int loot = Mathf.RoundToInt(GUILayout.HorizontalSlider(LootMultiplier.Value, 1f, 10f));
                 if (loot != LootMultiplier.Value) { LootMultiplier.Value = loot; }
+                int luck = SpecimenLuck.Times.Value;
+                GUILayout.Label("Шанс статуэток: x" + luck + (luck <= 1 ? " (как в игре)" : ", с обычного врага около " + (luck * 0.515f).ToString("0.#") + "%"));
+                luck = Mathf.RoundToInt(GUILayout.HorizontalSlider(luck, 1f, 20f));
+                if (luck != SpecimenLuck.Times.Value) { SpecimenLuck.Times.Value = luck; }
+                Workbenches.Enabled.Value = GUILayout.Toggle(Workbenches.Enabled.Value, " Обработка материалов: мастерство до 30 уровня");
                 GlobalParameterCmpt p = Params;
                 GUILayout.Label("AP сейчас: " + (p != null ? p.GetInt(ApKey).ToString() : "нет данных"));
                 GUILayout.BeginHorizontal();
@@ -306,10 +327,25 @@ namespace ElvenWatcherTweaks
             else if (_tab == 1)
             {
                 if (_outfits.Found && GUILayout.Button((_outfitsOpen ? "< " : "") + "Наряды героини: " + _outfits.Current() + (_outfitsOpen ? "" : " >"), GUILayout.Height(30))) { _outfitsOpen = !_outfitsOpen; _skillsOpen = false; }
-                if (GUILayout.Button((_skillsOpen ? "< " : "") + "Доп. навыки на кнопках 1-5" + (_skillsOpen ? "" : " >"), GUILayout.Height(30))) { _skillsOpen = !_skillsOpen; _outfitsOpen = false; }
+                if (ExtraSlots.Ready)
+                {
+                    GUILayout.Label("Навыки на кнопки 1-5 ставятся на странице навыков игры");
+                    ExtraBar.Small.Value = GUILayout.Toggle(ExtraBar.Small.Value, " Полоска 1-5 на карте поменьше");
+                }
+                else {if (GUILayout.Button((_skillsOpen ? "< " : "") + "Доп. навыки на кнопках 1-5" + (_skillsOpen ? "" : " >"), GUILayout.Height(30))) { _skillsOpen = !_skillsOpen; _outfitsOpen = false; } }
                 NewSkills.Enabled.Value = GUILayout.Toggle(NewSkills.Enabled.Value, " Новые навыки воина и лучника" + (NewSkills.Enabled.Value != NewSkills.Ready ? " (нужен перезапуск)" : ""));
                 ArcherRework.Enabled.Value = GUILayout.Toggle(ArcherRework.Enabled.Value, " Усиленные навыки лучника" + (ArcherRework.Enabled.Value != ArcherRework.Ready ? " (нужен перезапуск)" : ""));
                 PassiveTaunt.Enabled.Value = GUILayout.Toggle(PassiveTaunt.Enabled.Value, " Пассивный таунт воина" + (PassiveTaunt.Enabled.Value != PassiveTaunt.Ready ? " (нужен перезапуск)" : ""));
+                Reach.LongStep.Value = GUILayout.Toggle(Reach.LongStep.Value, " Spirit Step+: 10 сек невидимость и усиление");
+                Reach.LongRevenge.Value = GUILayout.Toggle(Reach.LongRevenge.Value, " Revenge Arrow: действует 30 сек");
+                GUILayout.Label("Дальность стрел: x" + Reach.Arrows.Value.ToString("0.##") + (Reach.Arrows.Value <= 1f ? " (как в игре)" : ""));
+                float arrows = Mathf.Round(GUILayout.HorizontalSlider(Reach.Arrows.Value, 1f, 3f) * 4f) / 4f;
+                if (arrows != Reach.Arrows.Value) { Reach.Arrows.Value = arrows; }
+                GUILayout.Label("Дальность меча: +" + Mathf.RoundToInt(Reach.Sword.Value * 100f - 100f) + "%");
+                float sword = Mathf.Round(GUILayout.HorizontalSlider(Reach.Sword.Value, 1f, 2f) * 20f) / 20f;
+                if (Mathf.Abs(sword - Reach.Sword.Value) > 0.001f) { Reach.Sword.Value = sword; }
+                if (Reach.Pending) { GUILayout.Label("Дальность и время навыков изменятся после перезапуска"); }
+                LevelPoints.Enabled.Value = GUILayout.Toggle(LevelPoints.Enabled.Value, " 5 очков характеристик за уровень вместо 4 (при загрузке сейва)");
             }
             else if (_tab == 2)
             {
@@ -318,6 +354,10 @@ namespace ElvenWatcherTweaks
                 GUILayout.Label("Компаньоны отходят в бою: x" + Companions.Distance.Value.ToString("0.#") + (Companions.Distance.Value <= 1f ? " (как в игре)" : ""));
                 float far = Mathf.Round(GUILayout.HorizontalSlider(Companions.Distance.Value, 1f, 5f) * 2f) / 2f;
                 if (far != Companions.Distance.Value) { Companions.Distance.Value = far; }
+                int tame = Taming.Cut.Value;
+                GUILayout.Label("Перезарядка приручения: " + (tame >= 100 ? "нет" : Taming.Shorter(25f).ToString("0.#") + " сек") + (tame <= 0 ? " (как в игре)" : " (-" + tame + "%)"));
+                tame = Mathf.RoundToInt(GUILayout.HorizontalSlider(tame, 0f, 100f) / 10f) * 10;
+                if (tame != Taming.Cut.Value) { Taming.Cut.Value = tame; }
                 PartnerCapEnabled.Value = GUILayout.Toggle(PartnerCapEnabled.Value, " Свой лимит партнёров: " + PartnerCap.Value);
                 GUILayout.BeginHorizontal();
                 _capText = GUILayout.TextField(_capText, 3, GUILayout.Width(70));
@@ -343,6 +383,7 @@ namespace ElvenWatcherTweaks
                 MarkAnswers.Value = GUILayout.Toggle(MarkAnswers.Value, " Помечать верные ответы в викторине");
                 ForgeTracker.Enabled.Value = GUILayout.Toggle(ForgeTracker.Enabled.Value, " Трекер мастерства ковки в мастерской");
                 SpecimenMarks.Enabled.Value = GUILayout.Toggle(SpecimenMarks.Enabled.Value, " Недостающие статуэтки на выборе экспедиции");
+                SpecimenTracker.Enabled.Value = GUILayout.Toggle(SpecimenTracker.Enabled.Value, " Список статуэток во время экспедиции");
                 Look.Enabled.Value = GUILayout.Toggle(Look.Enabled.Value, " Оформление окон в стиле игры");
             }
             GUILayout.Space(4f);

@@ -17,11 +17,11 @@ using SpellSystem;
 using SpellSystem.Node;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 namespace SwordMouseAim
 {
-    [BepInPlugin("user.elvenwatcher.swordmouseaim", "Elven Watcher Sword Mouse Aim", "1.0.0")]
+    [BepInPlugin("user.elvenwatcher.swordmouseaim", "Elven Watcher Sword Mouse Aim", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -58,11 +58,7 @@ namespace SwordMouseAim
         private void OnGUI()
         {
             if (Time.unscaledTime >= _toastUntil) { return; }
-            float s = Mathf.Max(1f, Screen.height / 1080f * 1.25f);
-            Matrix4x4 old = GUI.matrix;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
-            GUI.Box(new Rect(Screen.width / s / 2f - 170f, 60f, 340f, 28f), _toast);
-            GUI.matrix = old;
+            ElvenWatcherMods.LookLink.Message(_toast, 60f);
         }
     }
 

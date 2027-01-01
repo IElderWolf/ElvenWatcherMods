@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -13,17 +13,19 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using LDHandle;
+using System.Threading;
 using Loader;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.7.0.0")]
 
 namespace HeroineOutfits
 {
     // Outfits for the pixel-art heroine: a file outfits\<name>.outfit, or a folder outfits\<name>\ with <texture name>.png files.
     // Each picture replaces the game's sheet of the same name and size.
     // The picture is copied into the live texture, so animations, sprites and the game's files stay untouched.
-    [BepInPlugin("user.elvenwatcher.heroineoutfits", "Elven Watcher Heroine Outfits", "1.3.0")]
+    [BepInPlugin("user.elvenwatcher.heroineoutfits", "Elven Watcher Heroine Outfits", "1.7.0")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -52,6 +54,17 @@ namespace HeroineOutfits
             _key = Config.Bind("General", "ToggleKey", KeyCode.F11, "Следующий наряд. Вместе с Shift - следующий цвет волос.");
             _export = Config.Bind("Export", "SaveOriginals", false, "Один раз сохранить исходные спрайты героини в папку originals.");
             new Harmony("user.elvenwatcher.heroineoutfits").CreateClassProcessor(typeof(AfterAnimationsLoaded)).Patch();
+            // The title screen already shows the large portrait, long before the animations are loaded.
+            try { _sheets = Read(_root, _outfit.Value); }
+            catch (Exception e) { Log.LogError("Наряд " + _outfit.Value + " не читается: " + e.Message); }
+            try
+            {
+                MethodInfo start = AccessTools.Method(Type.GetType("Spine.Unity.SkeletonGraphic, spine-unity", true), "Initialize", new[] { typeof(bool) });
+                new Harmony("user.elvenwatcher.heroineoutfits").Patch(start, postfix: new HarmonyMethod(typeof(Plugin), nameof(PortraitAppeared)));
+            }
+            catch (Exception e) { Log.LogError("Большой портрет не будет переодеваться: " + e.Message); }
+            try { new Harmony("user.elvenwatcher.heroineoutfits").Patch(AccessTools.Method(typeof(AnimaContainerCmpt), "RequestLoad"), postfix: new HarmonyMethod(typeof(Plugin), nameof(ClipRequested))); }
+            catch (Exception e) { Log.LogError("Портрет при атаках не будет переодеваться: " + e.Message); }
             Log.LogInfo("Готово. Нарядов найдено: " + Names(_root).Count);
         }
 
@@ -87,7 +100,14 @@ namespace HeroineOutfits
             {
                 foreach (string file in Directory.GetFiles(path, "*.png")) { sheets[Path.GetFileNameWithoutExtension(file)] = File.ReadAllBytes(file); }
             }
+            Twins(sheets);
             return sheets;
+        }
+
+        // The game keeps the same pictures a second time under other names.
+        private static void Twins(Dictionary<string, byte[]> sheets)
+        {
+            foreach (string name in new[] { "LINA", "LINA2" }) { if (sheets.ContainsKey(name) && !sheets.ContainsKey(name + "_UI")) { sheets[name + "_UI"] = sheets[name]; } }
         }
 
         // "" is the game's own look; after the last outfit the list starts over.
@@ -110,6 +130,7 @@ namespace HeroineOutfits
         internal void OnAnimationsLoaded()
         {
             ApplyEverywhere();
+            if (!File.Exists(Path.Combine(_root, "originals", "samples.txt"))) { StartCoroutine(ExportSamples()); }
             if (_export.Value && !File.Exists(Path.Combine(_root, "originals", "done.txt"))) { StartCoroutine(Export()); }
         }
 
@@ -164,7 +185,7 @@ namespace HeroineOutfits
                 if (_masks == null)
                 {
                     _masks = new Dictionary<string, byte[]>();
-                    try { using (Stream s = typeof(Plugin).Assembly.GetManifestResourceStream("hair.masks")) { ReadPack(s, _masks); } }
+                    try { using (Stream s = typeof(Plugin).Assembly.GetManifestResourceStream("hair.masks")) { ReadPack(s, _masks); Twins(_masks); } }
                     catch (Exception e) { Log.LogError("Маски волос не читаются: " + e.Message); }
                 }
                 return _masks;
@@ -340,6 +361,173 @@ namespace HeroineOutfits
 
         private readonly HashSet<Texture2D> _applied = new HashSet<Texture2D>();
 
+        // The large animated portrait is loaded anew for every scene that shows it.
+        private static void PortraitAppeared(object __instance)
+        {
+            try
+            {
+                var graphic = __instance as UnityEngine.UI.Graphic;
+                var sheet = graphic != null ? graphic.mainTexture as Texture2D : null;
+                if (Instance == null || sheet == null || Instance._applied.Contains(sheet)) { return; }
+                string name = SafeName(sheet.name);
+                if (Instance._sheets.ContainsKey(name) || HairColour.Find(Instance._hair.Value) != null && Instance.Masks.ContainsKey(name)) { Instance.Apply(sheet); }
+            }
+            catch (Exception e) { Log.LogError("Большой портрет: " + e); }
+        }
+
+        private const string Portrait = "H001";
+        private string _packedKey;  // which look the prepared portrait has
+        private byte[] _packed;
+        private bool _packing;
+
+        private string LookKey() { return _outfit.Value + "|" + _hair.Value + "|" + _sheets.ContainsKey(Portrait); }
+
+        // The portrait is stored compressed (BC7), and the game cannot compress at run time, so the mod does it, off the main thread.
+        // live may be null: then the portrait is only prepared, so that it is ready when a scene shows it.
+        private IEnumerator DressPortrait(Texture2D live)
+        {
+            while (_packing) { yield return null; }
+            string key = LookKey();
+            if (_packedKey != key)
+            {
+                byte[] png, maskPng = null;
+                Color32[] pixels = null, mask = null;
+                int width = 2048, height = 2048;
+                HairColour hair = HairColour.Find(_hair.Value);
+                try
+                {
+                    Texture2D original;
+                    if (live != null) { width = live.width; height = live.height; }
+                    if (_sheets.TryGetValue(Portrait, out png)) { pixels = Decode(png, width, height); }
+                    else if (hair != null && live != null) { pixels = Readback(_originals.TryGetValue(live, out original) ? original : live); }
+                    if (pixels != null && hair != null && Masks.TryGetValue(Portrait, out maskPng)) { mask = Decode(maskPng, width, height); }
+                }
+                catch (Exception e) { Log.LogError("Большой портрет не читается: " + e.Message); pixels = null; }
+                if (pixels == null) { yield break; }
+                _packing = true;
+                byte[] done = null;
+                Exception trouble = null;
+                var work = new Thread(() =>
+                {
+                    try
+                    {
+                        if (mask != null) { Tint(pixels, mask, hair, true); }
+                        done = Bc7.Encode(pixels, width, height);
+                    }
+                    catch (Exception e) { trouble = e; }
+                }) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal };
+                work.Start();
+                while (work.IsAlive) { yield return null; }
+                _packing = false;
+                if (trouble != null || done == null) { Log.LogError("Большой портрет не собрался: " + trouble); yield break; }
+                _packed = done;
+                _packedKey = key;
+            }
+            if (live == null || key != LookKey() || _packed.Length != live.width * live.height) { yield break; }
+            Texture2D ready = null;
+            try
+            {
+                KeepOriginal(live);
+                ready = new Texture2D(live.width, live.height, live.graphicsFormat, TextureCreationFlags.None);
+                ready.LoadRawTextureData(_packed);
+                ready.Apply(false, false);
+                CopyInto(ready, live);
+                Log.LogInfo("Большой портрет переодет: " + Current());
+            }
+            catch (Exception e) { Log.LogError("Большой портрет не переоделся: " + e.Message); }
+            finally { if (ready != null) { Destroy(ready); } }
+        }
+
+        // --- the battle figure attacking and casting: eighteen big sheets which the game reads only when a fight needs them ---
+
+        private readonly HashSet<string> _awaited = new HashSet<string>();
+        private readonly HashSet<Texture2D> _dressedAttacks = new HashSet<Texture2D>();
+        private bool _drawing;
+
+        private static void ClipRequested(AnimaContainerCmpt __instance, string clipName, bool __result)
+        {
+            string sheet = Attacks.SheetOf(clipName);
+            if (!__result || sheet == null || Instance == null || Instance._exporting || !Instance._awaited.Add(clipName)) { return; }
+            Instance.StartCoroutine(Instance.DressClip(__instance, clipName, sheet));
+        }
+
+        private bool Plain { get { return !_sheets.ContainsKey(Attacks.TableKey) && HairColour.Find(_hair.Value) == null; } }
+
+        // The clip is held back until its sheet is dressed; the game itself is used to waiting for it.
+        private IEnumerator DressClip(AnimaContainerCmpt clips, string clip, string sheet)
+        {
+            float limit = Time.realtimeSinceStartup + 60f;
+            while (!clips.animaDictionary.ContainsKey(clip) && Time.realtimeSinceStartup < limit) { yield return null; }
+            AnimationClip loaded;
+            if (!clips.animaDictionary.TryGetValue(clip, out loaded)) { _awaited.Remove(clip); yield break; }
+            if (Plain) { yield break; }
+            clips.animaDictionary.Remove(clip);
+            clips.notLoaded[clip] = null;
+            Texture2D live = Resources.FindObjectsOfTypeAll<Texture2D>().FirstOrDefault(t => t.name == sheet && !_originals.ContainsValue(t));
+            if (live != null)
+            {
+                IEnumerator work = DressAttack(live);
+                limit = Time.realtimeSinceStartup + 10f;
+                while (Time.realtimeSinceStartup < limit && Step(work)) { yield return null; }
+            }
+            clips.animaDictionary[clip] = loaded;
+            clips.notLoaded.Remove(clip);
+        }
+
+        private static bool Step(IEnumerator work)
+        {
+            try { return work.MoveNext(); }
+            catch (Exception e) { Log.LogError("Портрет при атаке: " + e); return false; }
+        }
+
+        private IEnumerator DressAttack(Texture2D live)
+        {
+            while (_drawing) { yield return null; }
+            if (live == null || Plain && !_dressedAttacks.Contains(live)) { yield break; }
+            _drawing = true;
+            byte[] table, picture = null;
+            _sheets.TryGetValue(Attacks.TableKey, out table);
+            HairColour hair = HairColour.Find(_hair.Value);
+            string name = live.name, look = LookKey();
+            int width = live.width, height = live.height;
+            Exception trouble = null;
+            var work = new Thread(() =>
+            {
+                try { picture = Attacks.Draw(name, width, height, table, hair); }
+                catch (Exception e) { trouble = e; }
+            }) { IsBackground = true };
+            work.Start();
+            while (work.IsAlive) { yield return null; }
+            Texture2D ready = null;
+            try
+            {
+                if (trouble != null) { Log.LogError("Портрет при атаке " + name + ": " + trouble); }
+                else if (picture == null || live.format != TextureFormat.RGBA32) { Log.LogWarning(name + " " + width + "x" + height + " " + live.format + ": размер или формат не тот, пропускаю."); }
+                else if (live != null)
+                {
+                    ready = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                    ready.LoadRawTextureData(picture);
+                    ready.Apply(false, false);
+                    Graphics.CopyTexture(ready, 0, 0, live, 0, 0);
+                    _dressedAttacks.Add(live);
+                    Log.LogInfo("Портрет при атаке переодет: " + name + ", " + Current());
+                }
+            }
+            finally { _drawing = false; if (ready != null) { Destroy(ready); } }
+            if (look != LookKey() && live != null) { StartCoroutine(DressAttack(live)); }
+        }
+
+        private void KeepOriginal(Texture2D live)
+        {
+            if (_originals.ContainsKey(live)) { return; }
+            foreach (Texture2D gone in _originals.Keys.Where(t => t == null).ToList()) { Destroy(_originals[gone]); _originals.Remove(gone); }
+            bool mips = live.mipmapCount > 1;
+            var original = new Texture2D(live.width, live.height, live.graphicsFormat, mips ? TextureCreationFlags.MipChain : TextureCreationFlags.None) { name = live.name + " (original)", hideFlags = HideFlags.HideAndDontSave };
+            original.Apply(false, true); // only the copy in video memory is needed
+            CopyInto(live, original);
+            _originals[live] = original;
+        }
+
         private void ApplyEverywhere()
         {
             try { _sheets = Read(_root, _outfit.Value); }
@@ -371,6 +559,13 @@ namespace HeroineOutfits
                 yield return null;
             }
             Log.LogInfo("Наряд: " + Current() + ", листов обновлено: " + done);
+            _dressedAttacks.RemoveWhere(t => t == null);
+            foreach (Texture2D t in Resources.FindObjectsOfTypeAll<Texture2D>().Where(t => Attacks.Knows(t.name)).ToList())
+            {
+                IEnumerator work = DressAttack(t);
+                while (Step(work)) { yield return null; }
+            }
+            if (_sheets.ContainsKey(Portrait) && _packedKey != LookKey()) { StartCoroutine(DressPortrait(null)); }
         }
 
         private void Apply(Texture2D live)
@@ -385,6 +580,11 @@ namespace HeroineOutfits
             if (!dress && !dye)
             {
                 if (known) { CopyInto(original, live); }
+                return;
+            }
+            if (live.format == TextureFormat.BC7)
+            {
+                if (live.name == Portrait && live.mipmapCount == 1) { StartCoroutine(DressPortrait(live)); }
                 return;
             }
             Texture2D ready = null;
@@ -449,22 +649,41 @@ namespace HeroineOutfits
         private static void Dye(Color32[] pixels, byte[] mask, int width, int height, HairColour hair)
         {
             Color32[] m = Decode(mask, width, height);
-            if (m != null) { Tint(pixels, m, hair); }
+            if (m != null) { Tint(pixels, m, hair, false); }
         }
 
-        internal static void Tint(Color32[] pixels, Color32[] mask, HairColour hair)
+        internal static void Tint(Color32[] pixels, Color32[] mask, HairColour hair, bool premultiplied)
         {
+            Color32 deep = hair.Shades[4], line = new Color32((byte)(deep.r / 5), (byte)(deep.g / 5), (byte)(deep.b / 5), 255);
             for (int i = 0; i < pixels.Length; i++)
             {
                 int shade = mask[i].r;
                 if (shade < 1 || shade > 5) { continue; }
                 Color32 from = HairColour.Original[shade - 1], to = hair.Shades[shade - 1], p = pixels[i];
+                if (mask[i].b > 0)
+                {
+                    // Battle figure and portraits have their own shades of hair: here the new colour is set outright, between two neighbours.
+                    Color32 next = shade < 5 ? hair.Shades[shade] : line;
+                    int part = mask[i].b - 1, cover = mask[i].g, alpha = premultiplied ? p.a : 255, clear = mask[i].a; // less than 255: a white flash lies over the picture
+                    p.r = Set(p.r, to.r, next.r, part, cover, alpha, clear);
+                    p.g = Set(p.g, to.g, next.g, part, cover, alpha, clear);
+                    p.b = Set(p.b, to.b, next.b, part, cover, alpha, clear);
+                    pixels[i] = p;
+                    continue;
+                }
                 int k = mask[i].g;
                 p.r = Shift(p.r, to.r - from.r, k);
                 p.g = Shift(p.g, to.g - from.g, k);
                 p.b = Shift(p.b, to.b - from.b, k);
                 pixels[i] = p;
             }
+        }
+
+        private static byte Set(byte old, int from, int to, int part, int cover, int alpha, int clear)
+        {
+            int colour = (from * (254 - part) + to * part) / 254 * alpha / 255;
+            colour = (colour * clear + 255 * (255 - clear)) / 255;
+            return (byte)((old * (255 - cover) + colour * cover) / 255);
         }
 
         private static byte Shift(byte value, int difference, int strength)
@@ -518,6 +737,28 @@ namespace HeroineOutfits
             _exporting = false;
             Log.LogInfo("Исходных листов сохранено: " + saved + " → " + dir);
             Say("Спрайты героини сохранены: " + saved);
+        }
+
+        // Once: a few pictures of the town buttons and of the victory scene, to see whether the heroine is on them.
+        private IEnumerator ExportSamples()
+        {
+            yield return new WaitForSecondsRealtime(3f);
+            Sprite[] sprites = Resources.FindObjectsOfTypeAll<Sprite>();
+            var seen = new Dictionary<string, int>();
+            int saved = 0;
+            foreach (Texture2D t in sprites.Where(s => s != null && s.texture != null).Select(s => s.texture).Distinct().OrderBy(t => t.name, StringComparer.Ordinal).ToList())
+            {
+                string kind = new[] { "勝利結算", "進入戰場", "野外探索", "踏入", "遠征", "散步", "彩蛋", "男僕", "米婭", "全魔物", "CATCH", "呼叫" }.FirstOrDefault(k => t.name.StartsWith(k));
+                if (kind == null) { continue; }
+                int n;
+                seen.TryGetValue(kind, out n);
+                seen[kind] = n + 1;
+                if (n % 30 != 0 && n > 3) { continue; }
+                if (SaveOne(t, sprites)) { saved++; }
+                yield return null;
+            }
+            File.WriteAllText(Path.Combine(_root, "originals", "samples.txt"), string.Join("\n", seen.Select(p => p.Key + "\t" + p.Value).ToArray()));
+            Log.LogInfo("Образцов сохранено: " + saved);
         }
 
         private bool SaveOne(Texture2D sheet, Sprite[] sprites)
@@ -588,12 +829,7 @@ namespace HeroineOutfits
             new HairColour("Синие", "e4f4ff 5aa0f0 2f64bc 1f3f82 14244e"),
             new HairColour("Фиолетовые", "f6e8ff a878ec 7046b8 48287c 281648"),
             new HairColour("Бирюзовые", "e8fff8 58d8c8 2c9a98 1e6470 123a48"),
-            new HairColour("Зелёные", "f4ffe0 8ccc58 4c9440 2c6038 183624"),
-            new HairColour("Северное сияние", "d8fff2 70e9cf 32a8c5 6559aa 30245c"),
-            new HairColour("Опаловый закат", "fff0bc ffa585 e66d9c 9154a1 47275e"),
-            new HairColour("Аметистовый лёд", "f3f6ff b5b1ff 8374d7 4a478e 24204e"),
-            new HairColour("Павлиньи", "e7ffd1 65dca6 188eac 3557a2 252451"),
-            new HairColour("Чёрная вишня", "ffd6df c95b83 8d2459 511942 260f2b"),
+            new HairColour("Зелёные", "f4ffe0 8ccc58 4c9440 2c6038 183624")
         };
 
         internal static HairColour Find(string name) { return All.FirstOrDefault(h => h.Name == name); }
