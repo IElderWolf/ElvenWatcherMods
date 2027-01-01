@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.33.0.0")]
+[assembly: AssemblyVersion("1.34.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.33.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.34.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -404,6 +404,7 @@ namespace ElvenWatcherTweaks
                 MarkAnswers.Value = GUILayout.Toggle(MarkAnswers.Value, " Помечать верные ответы в викторине");
                 ForgeTracker.Enabled.Value = GUILayout.Toggle(ForgeTracker.Enabled.Value, " Трекер мастерства ковки в мастерской");
                 SpecimenMarks.Enabled.Value = GUILayout.Toggle(SpecimenMarks.Enabled.Value, " Недостающие статуэтки на выборе экспедиции");
+                SpecimenMarks.Paws.Value = GUILayout.Toggle(SpecimenMarks.Paws.Value, " Лапки пойманных на карте экспедиций");
                 SpecimenTracker.Enabled.Value = GUILayout.Toggle(SpecimenTracker.Enabled.Value, " Список статуэток во время экспедиции");
                 if (SpecimenTracker.Enabled.Value) { SpecimenTracker.Paws.Value = GUILayout.Toggle(SpecimenTracker.Paws.Value, " В списке: лапка - кто пойман, кто нет"); }
                 Look.Enabled.Value = GUILayout.Toggle(Look.Enabled.Value, " Оформление окон в стиле игры");

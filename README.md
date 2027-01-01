@@ -56,7 +56,7 @@
 
 - `launcher/` — исходный код лаунчера. Сборка на Windows с .NET Framework 4.8: `launcher/build.ps1`.
 - `mods-source/` — файлы и исходники модов. Некоторые DLL доработаны после компиляции, поэтому для игры берите готовую сборку из релиза.
-- Исходники ElvenWatcherTweaks и сборщик релиза `tools/release/MakeRelease.cs` для v1.5.0 находятся в ветке [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites).
+- Исходники ElvenWatcherTweaks и сборщик релиза `tools/release/MakeRelease.cs` находятся в ветке [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites).
 
 Релиз состоит из пакетов `mods-*.zip`, списка `ElvenWatcherMods-modules-<тег>.json` с контрольными суммами SHA-256 и файла `ElvenWatcherLauncher.exe`. Имя лаунчера должно оставаться таким же, чтобы ссылка в начале страницы работала.
 

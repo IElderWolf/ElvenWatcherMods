@@ -16,18 +16,21 @@ using UnityEngine.UI;
 namespace ElvenWatcherTweaks
 {
     // On the page where a place for an expedition is chosen: a mark on every local monster whose specimen the library still
-    // lacks, and their number on the place's plate. It only reads the game's data.
+    // lacks, and their number on the place's plate; under every monster a paw tells whether she has one of the kind. It only reads the game's data.
     internal static class SpecimenMarks
     {
-        private const string MarkName = "ElvenWatcherTweaks_mark", PlateName = "ElvenWatcherTweaks_count";
+        private const string MarkName = "ElvenWatcherTweaks_mark", PawName = "ElvenWatcherTweaks_paw", PlateName = "ElvenWatcherTweaks_count";
         internal const string MissingKey = "ElvenWatcherTweaks_specimen_no", OwnedKey = "ElvenWatcherTweaks_specimen_yes";
 
-        internal static ConfigEntry<bool> Enabled;
+        internal const string Free = "_free", Caught = "_caught"; // the same lines with a word about catching
+
+        internal static ConfigEntry<bool> Enabled, Paws;
         private static Sprite _mark, _plate;
 
         internal static void Bind(ConfigFile config)
         {
             Enabled = config.Bind("Expedition", "SpecimenMarks", true, "Отмечать на выборе места экспедиции существ, чьей статуэтки ещё нет в библиотеке.");
+            Paws = config.Bind("Expedition", "MapCaughtMarks", true, "На выборе места экспедиции отмечать лапкой, какие существа уже пойманы, а какие нет.");
         }
 
         internal static void AddTexts(LocalizationContainerCmpt loc)
@@ -37,6 +40,11 @@ namespace ElvenWatcherTweaks
                 bool tw = language.Key == "TW";
                 language.Value[MissingKey] = tw ? "C[7]尚未獲得標本C[E]" : "C[7]Specimen not found yetC[E]";
                 language.Value[OwnedKey] = tw ? "已獲得標本" : "Specimen already in the library";
+                foreach (string key in new[] { MissingKey, OwnedKey })
+                {
+                    language.Value[key + Caught] = language.Value[key] + (tw ? "\n已捕獲" : "\nCaught");
+                    language.Value[key + Free] = language.Value[key] + (tw ? "\nC[7]尚未捕獲C[E]" : "\nC[7]Not caught yetC[E]");
+                }
             }
         }
 
@@ -84,14 +92,17 @@ namespace ElvenWatcherTweaks
             // The page leaves out monsters without a picture, so the same ones are left out here to keep to its slots.
             List<GolemDefinition> shown = local(page.infoContext.stageId).Select(n => { GolemDefinition d; return defs.golemDefinitions.TryGetValue(n, out d) ? d : null; })
                 .Where(d => { Sprite icon; return d != null && !string.IsNullOrEmpty(d.iconName) && sprites.spriteDictionary.TryGetValue(d.iconName, out icon) && icon != null; }).ToList();
+            HashSet<string> caught = Paws.Value ? SpecimenTracker.Caught(manifest, null, defs) : null; // those of the last trip are in the shelter by now
             List<Image> slots = page.infoHandle.encounterListSlot;
             for (int i = 0; slots != null && i < slots.Count; i++)
             {
                 if (slots[i] == null) { continue; }
-                GolemDefinition d = on && i < shown.Count ? shown[i] : null;
-                bool lacks = d != null && Lacks(manifest, defs, d.number);
+                GolemDefinition d = i < shown.Count ? shown[i] : null;
+                bool lacks = on && d != null && Lacks(manifest, defs, d.number);
                 Mark(slots[i].rectTransform, lacks);
-                Tip(slots[i], d, lacks);
+                bool known = caught != null && d != null && !string.IsNullOrEmpty(d.specimenArticleId), has = known && caught.Contains(d.specimenArticleId);
+                Paw(slots[i].rectTransform, known, has);
+                Tip(slots[i], on ? d : null, (lacks ? MissingKey : OwnedKey) + (known ? has ? Caught : Free : ""));
             }
             foreach (ExpeditionMapAssetHandle place in page.expeditionMapAssetHandles)
             {
@@ -99,7 +110,7 @@ namespace ElvenWatcherTweaks
             }
         }
 
-        private static void Tip(Image slot, GolemDefinition d, bool lacks)
+        private static void Tip(Image slot, GolemDefinition d, string text)
         {
             if (d == null || string.IsNullOrEmpty(d.specimenArticleId)) { ExpeditionYieldTooltipUtility.ClearTooltip(slot); return; }
             TooltipTargetMono tip = slot.GetComponent<TooltipTargetMono>();
@@ -108,7 +119,7 @@ namespace ElvenWatcherTweaks
             tip.articleContext = null;
             tip.tooltipType = TooltipType.Template;
             tip.tooltipTitle = d.defaultTitleLocalizationKey;
-            tip.tooltipDescription = lacks ? MissingKey : OwnedKey;
+            tip.tooltipDescription = text;
             tip.priceMode = TooltipPriceMode.None;
             tip.tooltipDirty = true;
         }
@@ -123,6 +134,22 @@ namespace ElvenWatcherTweaks
                 mark = Picture(MarkName, slot, _mark, new Vector2(26f, 26f), new Vector2(-22f, -22f));
             }
             mark.gameObject.SetActive(visible);
+        }
+
+        // Under the monster's feet, in the middle, so that it is clear whose it is.
+        private static void Paw(RectTransform slot, bool visible, bool caught)
+        {
+            Transform paw = slot.Find(PawName);
+            if (paw == null)
+            {
+                if (!visible) { return; }
+                RectTransform r = Picture(PawName, slot, null, new Vector2(27f, 24f), Vector2.zero);
+                r.anchorMin = r.anchorMax = new Vector2(0.5f, 0f);
+                r.anchoredPosition = new Vector2(0f, 14f);
+                paw = r;
+            }
+            paw.gameObject.SetActive(visible);
+            if (visible) { paw.GetComponent<Image>().sprite = SpecimenTracker.PawSprite(caught); }
         }
 
         private static void Count(ExpeditionMapAssetHandle place, int missing)

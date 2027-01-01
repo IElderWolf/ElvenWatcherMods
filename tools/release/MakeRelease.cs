@@ -11,7 +11,7 @@ using System.Text;
 // a list of packages, one for each mod and each outfit, so that only the differing ones are downloaded.
 internal static class MakeRelease
 {
-    const string Tag = "v1.5.0", Root = "ElvenWatcherMods/", Manual = "manual/";
+    const string Tag = "v1.5.1", Root = "ElvenWatcherMods/", Manual = "manual/";
 
     static int Main(string[] args)
     {
@@ -121,7 +121,7 @@ internal static class MakeRelease
         }
         File.WriteAllText(Path.Combine(dir, "ElvenWatcherMods-modules-" + Tag + ".json"), "{\"format\":1,\"tag\":\"" + Tag + "\",\"modules\":[" + string.Join(",", index.ToArray()) + "]}", new UTF8Encoding(false));
         File.Copy(Path.Combine(here, "ElvenWatcherLauncher.exe"), Path.Combine(dir, "ElvenWatcherLauncher.exe"), true);
-        Console.WriteLine("Файлов: " + files + ", новых и изменённых после v1.4.0: " + differ + ", всего " + (size / 1048576.0).ToString("0") + " МБ.");
+        Console.WriteLine("Файлов: " + files + ", новых и изменённых после v1.5.0: " + differ + ", всего " + (size / 1048576.0).ToString("0") + " МБ.");
         Console.WriteLine("Готово: " + dir);
         Console.WriteLine("Перетащите ВСЕ файлы из этой папки (" + Directory.GetFiles(dir).Length + ") на открывшуюся страницу GitHub, дождитесь загрузки и нажмите Publish release.");
         if (open)

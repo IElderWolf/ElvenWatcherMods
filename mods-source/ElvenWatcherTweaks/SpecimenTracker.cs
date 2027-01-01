@@ -240,8 +240,8 @@ namespace ElvenWatcherTweaks
                 for (int i = 0; i < 7; i++) { art.Rect(path[i, 0] - 1, path[i, 1] - 2, 3, 4, shade); }
                 for (int i = 0; i < 7; i++) { art.Rect(path[i, 0], path[i, 1] - 1, 1, 2, green); }
                 _tick = Draw(art);
-                _paw = Draw(Paw(green, shade, false));
-                _noPaw = Draw(Paw(PixelArt.Rgb(0x8C8480), PixelArt.Rgb(0x141010), true));
+                _paw = PawSprite(true);
+                _noPaw = PawSprite(false);
             }
             var s = new Slot { Root = new GameObject("slot", typeof(RectTransform)) };
             s.Root.layer = _root.layer;
@@ -262,6 +262,12 @@ namespace ElvenWatcherTweaks
             s.Paw = Picture("paw", r);
             s.Paw.rectTransform.anchorMin = s.Paw.rectTransform.anchorMax = s.Paw.rectTransform.pivot = Vector2.zero;
             return s;
+        }
+
+        internal static Sprite PawSprite(bool caught)
+        {
+            if (caught) { return _paw != null ? _paw : _paw = Draw(Paw(PixelArt.Rgb(0x8FD06A), PixelArt.Rgb(0x1B2A14), false)); }
+            return _noPaw != null ? _noPaw : _noPaw = Draw(Paw(PixelArt.Rgb(0x8C8480), PixelArt.Rgb(0x141010), true));
         }
 
         // A paw print; for a monster not caught yet it is grey and crossed out.
