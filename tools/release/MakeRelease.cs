@@ -57,7 +57,7 @@ internal static class MakeRelease
     // is one package, and a clean installation stays well below the limit.
     static string Group(string path)
     {
-        string[] p = path.Split('/');
+        string[] p = path.Split(new[] { '/' });
         if (p.Length < 4 || p[0] != "BepInEx" || p[1] != "plugins") { return "Базовые файлы и настройки"; }
         if (p[2] == "HeroineOutfits" && p[3] == "outfits" && p.Length > 4) { return "Наряд · " + (p.Length > 5 ? p[4] : Path.GetFileNameWithoutExtension(p[4])); }
         if (p[2] == "MenuHeroine" && p[3] == "redrawn" && (path.EndsWith(".outfit") || path.EndsWith(".attacks"))) { return "Наряд · " + Path.GetFileNameWithoutExtension(p[4]); }
