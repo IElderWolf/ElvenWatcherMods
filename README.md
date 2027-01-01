@@ -56,8 +56,16 @@
 
 - `launcher/` — исходный код лаунчера. Сборка на Windows с .NET Framework 4.8: `launcher/build.ps1`.
 - `mods-source/` — файлы и исходники модов. Некоторые DLL доработаны после компиляции, поэтому для игры берите готовую сборку из релиза.
-- Исходники ElvenWatcherTweaks и сборщик релиза `tools/release/MakeRelease.cs` находятся в ветке [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites).
+- Свежие файлы модов находятся в ветке [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites).
 
-Релиз состоит из пакетов `mods-*.zip`, списка `ElvenWatcherMods-modules-<тег>.json` с контрольными суммами SHA-256 и файла `ElvenWatcherLauncher.exe`. Имя лаунчера должно оставаться таким же, чтобы ссылка в начале страницы работала.
+### Выпуск новой версии
+
+1. Положите изменённые файлы в `mods-source/` ветки с модами. Описание релиза можно добавить в `tools/release/notes/<версия>.md`.
+2. Откройте Actions → «Собрать релиз» → Run workflow и введите номер версии, например `v1.6.0`.
+3. Проверьте черновик в релизах и нажмите Publish release.
+
+GitHub возьмёт неизменившиеся пакеты из прошлого релиза и соберёт только новые. Сам он ничего не публикует. Если сборка прервалась, запустите её ещё раз с тем же номером.
+
+Релиз состоит из пакетов `mods-*.zip`, списка `ElvenWatcherMods-modules-<версия>.json` с контрольными суммами SHA-256 и файла `ElvenWatcherLauncher.exe`. Не переименовывайте эти файлы: по именам их находят лаунчер и ссылка в начале страницы.
 
 Список изменений каждой версии находится в [релизах](https://github.com/IElderWolf/ElvenWatcherMods/releases).
