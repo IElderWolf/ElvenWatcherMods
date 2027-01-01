@@ -77,11 +77,11 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ElvenWatcherTweaks.cs",
-    "sha256": "a4b13ea228c4a3bb37ed37263304b192e812b4037af0dc87993d49439190cfc9"
+    "sha256": "9bd5154f5ac3c221db1fc81909c2c26b373f9e8823eacf0159da19d075ced819"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ElvenWatcherTweaks.dll",
-    "sha256": "c71f20996ca94ad0dc33538ec0f620682e8a5acd76e4be7761efb321a077d2ab"
+    "sha256": "4da1e9d30f962ceff536670cc9210084111fcfdd557c7da6aa79f5f0e3180c74"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ExtraBar.cs",
@@ -153,7 +153,7 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/SpecimenTracker.cs",
-    "sha256": "11bbf5e67f90297d406804d0ec8ab52c62045b0831855c9bfac9c654903cdfee"
+    "sha256": "c7dc91366b230e4d9e9ca1c583526df0558ef689d8838bd0415d952f68f5f28c"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/Taming.cs",

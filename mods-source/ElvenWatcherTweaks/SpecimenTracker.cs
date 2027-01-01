@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Article;
+using Battlefield;
 using Battlefield.AI;
 using BattlefieldPanel;
 using BepInEx.Configuration;
@@ -17,7 +18,7 @@ using UnityEngine.UI;
 namespace ElvenWatcherTweaks
 {
     // During an expedition, under the Retreat button: every local monster, those whose specimen is still lacking in full
-    // colour and first, the others dimmed with a tick. It lives in the game's own panel, so it hides and fades with it,
+    // colour and first, the others dimmed with a tick; the paw tells whether one of the kind has been tamed. It lives in the game's own panel, so it hides and fades with it,
     // and it never catches the mouse.
     internal static class SpecimenTracker
     {
@@ -29,18 +30,19 @@ namespace ElvenWatcherTweaks
             internal GameObject Root;
             internal Image Back, Icon;
             internal GameObject Tick;
+            internal Image Paw;
             internal TextMeshProUGUI Unknown;
             internal string Title;
         }
 
-        private struct Entry { internal int Number; internal Sprite Icon; internal string Title; internal bool Lacks; }
+        private struct Entry { internal int Number; internal Sprite Icon; internal string Title; internal bool Lacks, Caught; }
 
-        internal static ConfigEntry<bool> Enabled;
+        internal static ConfigEntry<bool> Enabled, Paws;
         private static GameObject _root;
         private static BattlefieldOverlayPanelHandleCmpt _panel;
-        private static TextMeshProUGUI _header, _hint;
+        private static TextMeshProUGUI _header, _second, _hint;
         private static readonly List<Slot> Slots = new List<Slot>();
-        private static Sprite _have, _lack, _tick;
+        private static Sprite _have, _lack, _tick, _paw, _noPaw;
         private static float _nextLook, _unit;
         private static string _shown;
         private static Slot _hintOf;
@@ -48,6 +50,7 @@ namespace ElvenWatcherTweaks
         internal static void Bind(ConfigFile config)
         {
             Enabled = config.Bind("Expedition", "SpecimenTracker", true, "Список статуэток местных существ во время экспедиции, под кнопкой отступления.");
+            Paws = config.Bind("Expedition", "CaughtMarks", true, "В этом списке отмечать лапкой, какие существа уже пойманы, а какие нет.");
         }
 
         // Called every frame while an expedition runs.
@@ -73,6 +76,7 @@ namespace ElvenWatcherTweaks
             var manifest = world.GetSingletonCmpt<ManifestTransferCmpt>();
             var sprites = world.GetSingletonCmpt<SpriteContainerCmpt>();
             var loc = world.GetSingletonCmpt<LocalizationContainerCmpt>();
+            HashSet<string> caught = Caught(manifest, world.GetSingletonCmpt<BattlefieldTransferCmpt>(), defs);
             var list = new List<Entry>();
             var seen = new HashSet<string>();
             foreach (int n in SpecimenMarks.Monsters(table, progress.stageId, Mathf.Max(0, progress.nowStage - 1)))
@@ -81,9 +85,24 @@ namespace ElvenWatcherTweaks
                 if (!defs.golemDefinitions.TryGetValue(n, out d) || d == null || string.IsNullOrEmpty(d.specimenArticleId) || !seen.Add(d.specimenArticleId)) { continue; }
                 Sprite icon = null;
                 if (!string.IsNullOrEmpty(d.iconName)) { sprites.spriteDictionary.TryGetValue(d.iconName, out icon); }
-                list.Add(new Entry { Number = n, Icon = icon, Title = NekokoDialogTool.ReplaceText(loc.Localize(d.defaultTitleLocalizationKey) ?? ""), Lacks = SpecimenMarks.Lacks(manifest, defs, n) });
+                list.Add(new Entry { Number = n, Icon = icon, Title = NekokoDialogTool.ReplaceText(loc.Localize(d.defaultTitleLocalizationKey) ?? ""), Lacks = SpecimenMarks.Lacks(manifest, defs, n), Caught = caught.Contains(d.specimenArticleId) });
             }
             return list.OrderBy(e => e.Lacks ? 0 : 1).ToList(); // a stable sort: the order of the map page is kept
+        }
+
+        // Kinds of monsters she has now: at the farm, in the shelter and tamed on this very trip. The list shows one picture for
+        // all monsters that share a specimen, so a kind is known by its specimen.
+        internal static HashSet<string> Caught(ManifestTransferCmpt manifest, BattlefieldTransferCmpt field, GlobalDefinitionContainerCmpt defs)
+        {
+            IEnumerable<GolemContext> all = manifest.partnerContexts.Values.Concat(manifest.shelterContexts.Values);
+            if (field != null && field.battlefieldContext != null && field.battlefieldContext.tamedGolems != null) { all = all.Concat(field.battlefieldContext.tamedGolems); }
+            var kinds = new HashSet<string>();
+            foreach (GolemContext g in all)
+            {
+                GolemDefinition d;
+                if (g != null && defs.golemDefinitions.TryGetValue(g.golemDefinitionId, out d) && d != null && !string.IsNullOrEmpty(d.specimenArticleId)) { kinds.Add(d.specimenArticleId); }
+            }
+            return kinds;
         }
 
         // --- picture ---
@@ -105,6 +124,7 @@ namespace ElvenWatcherTweaks
             r.pivot = Vector2.one;
             r.sizeDelta = Vector2.zero;
             _header = Text("header", r, TextAlignmentOptions.Right);
+            _second = Text("caught", r, TextAlignmentOptions.Right);
             _hint = Text("hint", r, TextAlignmentOptions.Right);
             _hint.color = Look.Gold;
         }
@@ -126,8 +146,8 @@ namespace ElvenWatcherTweaks
 
         private static void Fill(List<Entry> list)
         {
-            string now = string.Join(",", list.Select(e => e.Number + (e.Lacks ? "-" : "+") + (e.Icon != null ? "i" : "") + e.Title).ToArray());
-            if (now == _shown && _header.gameObject.activeInHierarchy) { _header.ForceMeshUpdate(true); }
+            string now = string.Join(",", list.Select(e => e.Number + (e.Lacks ? "-" : "+") + (e.Caught ? "c" : "") + (e.Icon != null ? "i" : "") + e.Title).ToArray()) + Paws.Value;
+            if (now == _shown && _header.gameObject.activeInHierarchy) { _header.ForceMeshUpdate(true); if (_second.gameObject.activeSelf) { _second.ForceMeshUpdate(true); } }
             if (now == _shown || _unit <= 0f) { return; }
             _shown = now;
             float u = _unit, size = 30f * u, step = 33f * u, line = 17f * u;
@@ -136,6 +156,13 @@ namespace ElvenWatcherTweaks
             _header.text = "Specimens " + (list.Count - lacks) + "/" + list.Count;
             _header.color = lacks == 0 ? new Color32(0x8F, 0xD0, 0x6A, 255) : Look.Cream;
             Lay(_header, 0f, 0f, 160f * u, line);
+            int caught = list.Count(e => e.Caught);
+            bool paws = Paws.Value && list.Count > 0;
+            _second.gameObject.SetActive(paws);
+            _second.text = "Caught " + caught + "/" + list.Count;
+            _second.color = caught == list.Count ? new Color32(0x8F, 0xD0, 0x6A, 255) : Look.Cream;
+            if (paws) { Lay(_second, 0f, -line, 160f * u, line); }
+            float top = paws ? line * 2f : line;
             int columns = list.Count > Columns * 4 ? Columns + 2 : Columns;
             for (int i = 0; i < Math.Max(list.Count, Slots.Count); i++)
             {
@@ -148,7 +175,7 @@ namespace ElvenWatcherTweaks
                 int inRow = Math.Min(columns, list.Count - i / columns * columns);
                 var r = (RectTransform)s.Root.transform;
                 r.sizeDelta = new Vector2(size, size);
-                r.anchoredPosition = new Vector2(-(inRow - 1 - i % columns) * step, -line - 3f * u - i / columns * step);
+                r.anchoredPosition = new Vector2(-(inRow - 1 - i % columns) * step, -top - 3f * u - i / columns * step);
                 s.Back.sprite = e.Lacks ? _lack : _have;
                 s.Icon.sprite = e.Icon;
                 s.Icon.enabled = e.Icon != null;
@@ -161,7 +188,11 @@ namespace ElvenWatcherTweaks
                 var t = (RectTransform)s.Tick.transform;
                 t.sizeDelta = new Vector2(13f * u, 11f * u);
                 t.anchoredPosition = new Vector2(1f * u, -1f * u);
-                s.Title = e.Title;
+                s.Paw.gameObject.SetActive(paws);
+                s.Paw.sprite = e.Caught ? _paw : _noPaw;
+                s.Paw.rectTransform.sizeDelta = new Vector2(13f * u, 11.56f * u);
+                s.Paw.rectTransform.anchoredPosition = new Vector2(-1f * u, -1f * u);
+                s.Title = paws ? e.Title + (e.Caught ? " - caught" : " - not caught") : e.Title;
             }
         }
 
@@ -202,6 +233,8 @@ namespace ElvenWatcherTweaks
                 for (int i = 0; i < 7; i++) { art.Rect(path[i, 0] - 1, path[i, 1] - 2, 3, 4, shade); }
                 for (int i = 0; i < 7; i++) { art.Rect(path[i, 0], path[i, 1] - 1, 1, 2, green); }
                 _tick = Draw(art);
+                _paw = Draw(Paw(green, shade, false));
+                _noPaw = Draw(Paw(PixelArt.Rgb(0x8C8480), PixelArt.Rgb(0x141010), true));
             }
             var s = new Slot { Root = new GameObject("slot", typeof(RectTransform)) };
             s.Root.layer = _root.layer;
@@ -219,7 +252,27 @@ namespace ElvenWatcherTweaks
             tick.sprite = _tick;
             tick.rectTransform.anchorMin = tick.rectTransform.anchorMax = tick.rectTransform.pivot = new Vector2(1f, 0f);
             s.Tick = tick.gameObject;
+            s.Paw = Picture("paw", r);
+            s.Paw.rectTransform.anchorMin = s.Paw.rectTransform.anchorMax = s.Paw.rectTransform.pivot = Vector2.zero;
             return s;
+        }
+
+        // A paw print; for a monster not caught yet it is grey and crossed out.
+        private static readonly string[] PawDots = { "..#.#..", "#.#.#.#", "#.....#", "..###..", ".#####.", ".##.##." };
+
+        internal static PixelArt Paw(Color32 fill, Color32 edge, bool crossed)
+        {
+            var art = new PixelArt(9, 8);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int y = 0; y < 6; y++) { for (int x = 0; x < 7; x++) { if (PawDots[y][x] == '#') { if (pass == 0) { art.Rect(x, y, 3, 3, edge); } else { art.Dot(x + 1, y + 1, fill); } } } }
+            }
+            if (crossed)
+            {
+                Color32 red = PixelArt.Rgb(0xE0483A);
+                for (int i = 0; i < 8; i++) { art.Dot(i, 7 - i, edge).Dot(i + 1, 7 - i, red); }
+            }
+            return art;
         }
 
         private static Image Picture(string name, RectTransform parent)
