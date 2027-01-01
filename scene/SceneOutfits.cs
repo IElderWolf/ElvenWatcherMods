@@ -5,15 +5,19 @@ using System.Reflection;
 using System.Text;
 using BepInEx;
 using BepInEx.Configuration;
+using HarmonyLib;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.1.0")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.2")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
 public sealed class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
  object plugin;
+ static SceneOutfits instance;
+ Harmony sceneHooks;
+ FieldInfo galleryRenderer;
  FieldInfo outfitField,hairField,shadesField,originalField;
  MethodInfo findHair;
  string root,look;
@@ -23,8 +27,22 @@ public sealed class SceneOutfits : BaseUnityPlugin {
  readonly Dictionary<string,Texture2D> textures=new Dictionary<string,Texture2D>();
  readonly Dictionary<Renderer,Material[]> renderers=new Dictionary<Renderer,Material[]>();
  readonly List<Material> created=new List<Material>();
- sealed class GraphicState { public Texture source,previous; public bool had; }
- readonly Dictionary<SkeletonGraphic,List<GraphicState>> graphics=new Dictionary<SkeletonGraphic,List<GraphicState>>();
+  sealed class GraphicState {
+  public Texture source, previous, replacement;
+  public bool had, single;
+ }
+ sealed class MaterialState {
+  public Material source, previous, replacement;
+  public bool had;
+ }
+ readonly Dictionary<SkeletonRenderer,List<MaterialState>> skeletons =
+  new Dictionary<SkeletonRenderer,List<MaterialState>>();
+ sealed class GraphicBinding {
+  public SkeletonDataAsset asset;
+  public Spine.Skeleton skeleton;
+  public readonly List<GraphicState> states=new List<GraphicState>();
+ }
+ readonly Dictionary<SkeletonGraphic,GraphicBinding> graphics=new Dictionary<SkeletonGraphic,GraphicBinding>();
  void Awake(){
   try{
    root=Path.Combine(Path.GetDirectoryName(Info.Location),"assets");
@@ -42,6 +60,8 @@ public sealed class SceneOutfits : BaseUnityPlugin {
      palettes[name]=table;
     }
    }
+   instance=this;
+   InstallSceneHooks();
   }catch(Exception e){plugin=null;Logger.LogError(e);}
  }
  Texture2D Load(string path){
@@ -61,7 +81,7 @@ public sealed class SceneOutfits : BaseUnityPlugin {
   Texture2D image=null,mask=null;
   try{
    image=Load(imagePath);mask=Load(maskPath);
-   if(image.width!=mask.width||image.height!=mask.height)return null;
+   if(image.width!=mask.width||image.height!=mask.height||image.width!=source.width||image.height!=source.height)return null;
    Color32[] p=image.GetPixels32(),m=mask.GetPixels32();
    object colour=findHair.Invoke(null,new object[]{hair});
    Color32[] to=colour==null?null:(Color32[])shadesField.GetValue(colour);
@@ -85,18 +105,86 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    var result=image;image=null;return result;
   }finally{if(image!=null)Destroy(image);if(mask!=null)Destroy(mask);}
  }
+ void InstallSceneHooks(){
+  sceneHooks=new Harmony("user.elvenwatcher.sceneoutfits.start");
+  Type gallery=AccessTools.TypeByName("SpineToolkit.BaseSpineController");
+  if(gallery!=null){
+   galleryRenderer=AccessTools.Field(gallery,"skeletonRenderer");
+   PatchStart(AccessTools.Method(gallery,"PlayFirstAnimation",Type.EmptyTypes), "BeforeGalleryAnimation", false);
+   PatchStart(AccessTools.Method(gallery,"PlayAnimation",new[]{typeof(int)}), "BeforeGalleryAnimation", false);
+  }
+  PatchStart(AccessTools.Method(typeof(SkeletonRenderer),"Initialize",new[]{typeof(bool),typeof(bool)}),
+   "AfterRendererInitialize", true);
+  var settlement=AccessTools.TypeByName("UI.NekokoUI.BattleSettlement.BattleSettlementControllerSub");
+  if(settlement!=null)PatchStart(AccessTools.Method(settlement,"UpdateSpine"),"AfterGallerySelection",true);
+ }
+ void PatchStart(MethodInfo target,string callback,bool postfix){
+  if(target==null){Logger.LogWarning("Missing scene hook: "+callback);return;}
+  try{
+   var hook=new HarmonyMethod(typeof(SceneOutfits).GetMethod(callback,Flags));
+   if(postfix)sceneHooks.Patch(target,postfix:hook);
+   else sceneHooks.Patch(target,prefix:hook);
+  }catch(Exception e){Logger.LogWarning(callback+": "+e.Message);}
+ }
+ static void BeforeGalleryAnimation(Component __instance){
+  var current=instance;
+  if(current==null||current.plugin==null||__instance==null)return;
+  try{
+   if(current.galleryRenderer!=null)
+    current.ApplyStartingRenderer(current.galleryRenderer.GetValue(__instance) as SkeletonRenderer);
+   foreach(var renderer in __instance.GetComponentsInChildren<SkeletonRenderer>(true))
+    current.ApplyStartingRenderer(renderer);
+   foreach(var graphic in __instance.GetComponentsInChildren<SkeletonGraphic>(true))
+    current.ApplyStartingGraphic(graphic);
+  }catch(Exception e){current.Logger.LogWarning(e);}
+ }
+ static void AfterRendererInitialize(SkeletonRenderer __instance){
+  var current=instance;
+  if(current==null||current.plugin==null)return;
+  try{current.ApplyStartingRenderer(__instance);}catch(Exception e){current.Logger.LogWarning(e);}
+ }
+ static void AfterGallerySelection(object __0){
+  var current=instance;
+  if(current==null||current.plugin==null||__0==null)return;
+  try{
+   object controller=AccessTools.Field(__0.GetType(),"uiSpineController").GetValue(__0);
+   if(controller==null)return;
+   var graphic=AccessTools.Field(controller.GetType(),"skeletonGraphic").GetValue(controller) as SkeletonGraphic;
+   current.ApplyStartingGraphic(graphic);
+  }catch(Exception e){current.Logger.LogWarning(e);}
+ }
+ void ApplyStartingRenderer(SkeletonRenderer renderer){
+  if(renderer==null||!renderer.gameObject.scene.IsValid()||renderer.Skeleton==null)return;
+  string outfit,hair;
+  if(!RefreshLook(out outfit,out hair)||skeletons.ContainsKey(renderer))return;
+  BindSkeleton(renderer,outfit,hair);
+ }
+ void ApplyStartingGraphic(SkeletonGraphic graphic){
+  if(graphic==null||!graphic.gameObject.scene.IsValid()||!graphic.IsValid)return;
+  string outfit,hair;
+  if(!RefreshLook(out outfit,out hair))return;
+  BindGraphic(graphic,outfit,hair);
+ }
+ bool RefreshLook(out string outfit,out string hair){
+  int current=SceneManager.GetActiveScene().handle;
+  outfit=((ConfigEntry<string>)outfitField.GetValue(plugin)).Value??"";
+  hair=((ConfigEntry<string>)hairField.GetValue(plugin)).Value??"";
+  string key=outfit+"\n"+hair;
+  if(sceneHandle!=current||look!=key){Clear();sceneHandle=current;look=key;}
+  return outfit.Length!=0||hair.Length!=0;
+ }
  void Update(){
   if(plugin==null||Time.realtimeSinceStartup<nextScan)return;
-  nextScan=Time.realtimeSinceStartup+1.5f;
+  nextScan=Time.realtimeSinceStartup+0.25f;
   try{
-   int current=SceneManager.GetActiveScene().handle;
-   if(current!=sceneHandle){Clear();sceneHandle=current;}
-   string outfit=((ConfigEntry<string>)outfitField.GetValue(plugin)).Value??"";
-   string hair=((ConfigEntry<string>)hairField.GetValue(plugin)).Value??"";
-   string key=outfit+"\n"+hair;
-   if(look!=key){Clear();look=key;}
-   if(outfit.Length==0&&hair.Length==0)return;
-   foreach(MeshRenderer renderer in Resources.FindObjectsOfTypeAll<MeshRenderer>()){
+   string outfit,hair;
+   if(!RefreshLook(out outfit,out hair))return;
+   foreach(SkeletonRenderer skeleton in UnityEngine.Object.FindObjectsOfType<SkeletonRenderer>()){
+    if(skeleton.isActiveAndEnabled&&!skeletons.ContainsKey(skeleton))
+     BindSkeleton(skeleton,outfit,hair);
+   }
+   foreach(MeshRenderer renderer in UnityEngine.Object.FindObjectsOfType<MeshRenderer>()){
+    if(renderer.GetComponent<SkeletonRenderer>()!=null)continue;
     if(renderer==null||!renderer.gameObject.scene.IsValid()||!renderer.enabled||!renderer.gameObject.activeInHierarchy||renderers.ContainsKey(renderer))continue;
     Material[] old=renderer.sharedMaterials,changed=null;
     for(int i=0;i<old.Length;i++){
@@ -107,31 +195,101 @@ public sealed class SceneOutfits : BaseUnityPlugin {
     }
     if(changed!=null){renderers.Add(renderer,old);renderer.sharedMaterials=changed;}
    }
-   foreach(SkeletonGraphic g in Resources.FindObjectsOfTypeAll<SkeletonGraphic>()){
-    if(g==null||!g.gameObject.scene.IsValid()||!g.isActiveAndEnabled||graphics.ContainsKey(g))continue;
-    Texture first=g.mainTexture;if(first==null||!File.Exists(Path.Combine(root,"masks",first.name+".png")))continue;
-    var states=new List<GraphicState>();
-    string baseName=System.Text.RegularExpressions.Regex.Replace(first.name,@"_2$","");
-    foreach(Texture2D source in Resources.FindObjectsOfTypeAll<Texture2D>()){
-     if(source==null||(source!=first&&source.name!=baseName&&source.name!=baseName+"_2"))continue;
-     Texture replacement=Replacement(source,outfit,hair);if(replacement==null)continue;
-     Texture previous;bool had=g.CustomTextureOverride.TryGetValue(source,out previous);
-     states.Add(new GraphicState{source=source,previous=previous,had=had});g.CustomTextureOverride[source]=replacement;
-    }
-    if(states.Count>0)graphics.Add(g,states);
+   foreach(SkeletonGraphic graphic in UnityEngine.Object.FindObjectsOfType<SkeletonGraphic>()){
+    if(graphic.isActiveAndEnabled&&graphic.IsValid)
+     BindGraphic(graphic,outfit,hair);
    }
   }catch(Exception e){Logger.LogError(e);nextScan=Time.realtimeSinceStartup+10f;}
  }
+ static IEnumerable<Material> AtlasMaterials(SkeletonDataAsset data){
+  if(data==null||data.atlasAssets==null)yield break;
+  var seen=new HashSet<Material>();
+  foreach(var atlas in data.atlasAssets){
+   if(atlas==null)continue;
+   foreach(var material in atlas.Materials)
+    if(material!=null&&seen.Add(material))yield return material;
+  }
+ }
+ void BindSkeleton(SkeletonRenderer skeleton,string outfit,string hair){
+  var states=new List<MaterialState>();
+  foreach(var material in AtlasMaterials(skeleton.skeletonDataAsset)){
+   Material previous;
+   bool had=skeleton.CustomMaterialOverride.TryGetValue(material,out previous);
+   Material basis=previous!=null?previous:material;
+   Texture replacement=Replacement(basis.mainTexture,outfit,hair);
+   if(replacement==null)continue;
+   var clone=new Material(basis){hideFlags=HideFlags.HideAndDontSave};
+   clone.mainTexture=replacement;
+   created.Add(clone);
+   states.Add(new MaterialState{source=material,previous=previous,replacement=clone,had=had});
+   skeleton.CustomMaterialOverride[material]=clone;
+  }
+  if(states.Count>0)skeletons.Add(skeleton,states);
+ }
+ void BindGraphic(SkeletonGraphic graphic,string outfit,string hair){
+  var asset=graphic.SkeletonDataAsset;
+  var skeleton=graphic.Skeleton;
+  GraphicBinding previousBinding;
+  if(graphics.TryGetValue(graphic,out previousBinding)){
+   if(previousBinding.asset==asset&&ReferenceEquals(previousBinding.skeleton,skeleton))return;
+   UnbindGraphic(graphic,previousBinding);
+  }
+  if(asset==null||skeleton==null)return;
+  var binding=new GraphicBinding{asset=asset,skeleton=skeleton};
+  var seen=new HashSet<Texture>();
+  foreach(var material in AtlasMaterials(asset)){
+   Texture source=material.mainTexture;
+   if(source==null||!seen.Add(source))continue;
+   Texture replacement=Replacement(source,outfit,hair);
+   if(!graphic.allowMultipleCanvasRenderers){
+    if(replacement!=null){
+     binding.states.Add(new GraphicState{single=true,previous=graphic.OverrideTexture,replacement=replacement});
+     graphic.OverrideTexture=replacement;
+    }
+    break;
+   }
+   if(replacement==null)continue;
+   Texture previous;
+   bool had=graphic.CustomTextureOverride.TryGetValue(source,out previous);
+   binding.states.Add(new GraphicState{source=source,previous=previous,had=had,replacement=replacement});
+   graphic.CustomTextureOverride[source]=replacement;
+  }
+  graphics.Add(graphic,binding);
+  if(binding.states.Count>0)
+   Logger.LogInfo("CG graphic applied: "+asset.name+" ("+binding.states.Count+" atlas pages)");
+ }
+ void UnbindGraphic(SkeletonGraphic graphic,GraphicBinding binding){
+  if(graphic!=null){
+   foreach(var state in binding.states){
+    if(state.single){
+     if(graphic.OverrideTexture==state.replacement)graphic.OverrideTexture=state.previous;
+     continue;
+    }
+    Texture current;
+    if(!graphic.CustomTextureOverride.TryGetValue(state.source,out current)||current!=state.replacement)continue;
+    if(state.had)graphic.CustomTextureOverride[state.source]=state.previous;
+    else graphic.CustomTextureOverride.Remove(state.source);
+   }
+  }
+  graphics.Remove(graphic);
+ }
  void Clear(){
+  foreach(var item in skeletons){
+   if(item.Key==null)continue;
+   foreach(var state in item.Value){
+    Material current;
+    if(!item.Key.CustomMaterialOverride.TryGetValue(state.source,out current)||current!=state.replacement)continue;
+    if(state.had)item.Key.CustomMaterialOverride[state.source]=state.previous;
+    else item.Key.CustomMaterialOverride.Remove(state.source);
+   }
+  }
+  skeletons.Clear();
   foreach(var item in renderers)if(item.Key!=null)item.Key.sharedMaterials=item.Value;
   renderers.Clear();
-  foreach(var item in graphics){
-   if(item.Key==null)continue;
-   foreach(var s in item.Value)if(s.had)item.Key.CustomTextureOverride[s.source]=s.previous;else item.Key.CustomTextureOverride.Remove(s.source);
-  }
+  foreach(var item in new List<KeyValuePair<SkeletonGraphic,GraphicBinding>>(graphics))UnbindGraphic(item.Key,item.Value);
   graphics.Clear();
   foreach(var m in created)if(m!=null)Destroy(m);created.Clear();
   foreach(var t in textures.Values)if(t!=null)Destroy(t);textures.Clear();
  }
- void OnDestroy(){Clear();}
+ void OnDestroy(){if(instance==this)instance=null;if(sceneHooks!=null)sceneHooks.UnpatchSelf();Clear();}
 }
