@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.35.0.0")]
+[assembly: AssemblyVersion("1.36.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.35.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.36.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -104,6 +104,7 @@ namespace ElvenWatcherTweaks
             Workbenches.Bind(Config);
             Spawns.Bind(Config);
             Calm.Bind(Config);
+            Updates.Bind(Config);
             _painter = gameObject.AddComponent<Painter>();
             _painter.Draw = DrawGui;
             _painter.enabled = false;
@@ -134,7 +135,7 @@ namespace ElvenWatcherTweaks
             typeof(LongArrows), typeof(PointsOnLoad), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
             typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
             typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
-            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
+            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(TitleMenu), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
             typeof(MoreHit), typeof(MoreCrit), typeof(RainAim), typeof(MeteorAim), typeof(LeapAim), typeof(LongChoice), typeof(LevelPrices)
         };
 
@@ -220,7 +221,7 @@ namespace ElvenWatcherTweaks
         {
             get
             {
-                return _open || _editor.Open || ForgeShown || Time.unscaledTime < _toastUntil || PassiveNow
+                return _open || _editor.Open || ForgeShown || Updates.Shown || Time.unscaledTime < _toastUntil || PassiveNow
                     || (ExtraBar.Failed && !_barFailed && ExtraSkills.Enabled.Value && Companions.Battle != null && Companions.Battle.isOpen);
             }
         }
@@ -240,6 +241,7 @@ namespace ElvenWatcherTweaks
                 try { _skills.DrawBar(Screen.width / s, Screen.height / s - 20f, _open && _skillsOpen); }
                 catch (Exception e) { _barFailed = true; Log.LogError("Панель дополнительных навыков отключена: " + e); }
             }
+            if (Updates.Shown) { Updates.Draw(s); }
             if (toast) { GUI.Box(new Rect(Screen.width / s / 2f - 170f, 24f, 340f, 28f), _toast); }
             if (_tab != _nextTab && Event.current.type == EventType.Layout) { _tab = _nextTab; _window.height = 10f; } // not in the middle of an event
             if (_open) { _window = GUILayout.Window(0x45575457, _window, DrawWindow, "Elven Watcher Tweaks"); }
@@ -408,6 +410,8 @@ namespace ElvenWatcherTweaks
                 SpecimenTracker.Enabled.Value = GUILayout.Toggle(SpecimenTracker.Enabled.Value, " Список статуэток во время экспедиции");
                 if (SpecimenTracker.Enabled.Value) { SpecimenTracker.Paws.Value = GUILayout.Toggle(SpecimenTracker.Paws.Value, " В списке: лапка - кто пойман, кто нет"); }
                 Look.Enabled.Value = GUILayout.Toggle(Look.Enabled.Value, " Оформление окон в стиле игры");
+                Updates.Enabled.Value = GUILayout.Toggle(Updates.Enabled.Value, " Сообщать об обновлениях модов в главном меню");
+                if (GUILayout.Button("Проверить обновления (сейчас " + Updates.Installed + ")")) { Updates.Check(true); }
             }
             GUILayout.Space(4f);
             if (GUILayout.Button("Закрыть [" + _menuKey.Value + "]")) { _open = false; }
