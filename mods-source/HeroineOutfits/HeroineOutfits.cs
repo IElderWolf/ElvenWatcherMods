@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -588,7 +588,12 @@ namespace HeroineOutfits
             new HairColour("Синие", "e4f4ff 5aa0f0 2f64bc 1f3f82 14244e"),
             new HairColour("Фиолетовые", "f6e8ff a878ec 7046b8 48287c 281648"),
             new HairColour("Бирюзовые", "e8fff8 58d8c8 2c9a98 1e6470 123a48"),
-            new HairColour("Зелёные", "f4ffe0 8ccc58 4c9440 2c6038 183624")
+            new HairColour("Зелёные", "f4ffe0 8ccc58 4c9440 2c6038 183624"),
+            new HairColour("Северное сияние", "d8fff2 70e9cf 32a8c5 6559aa 30245c"),
+            new HairColour("Опаловый закат", "fff0bc ffa585 e66d9c 9154a1 47275e"),
+            new HairColour("Аметистовый лёд", "f3f6ff b5b1ff 8374d7 4a478e 24204e"),
+            new HairColour("Павлиньи", "e7ffd1 65dca6 188eac 3557a2 252451"),
+            new HairColour("Чёрная вишня", "ffd6df c95b83 8d2459 511942 260f2b"),
         };
 
         internal static HairColour Find(string name) { return All.FirstOrDefault(h => h.Name == name); }

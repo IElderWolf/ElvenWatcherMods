@@ -5,7 +5,7 @@
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.heroineoutfits.cfg",
-    "sha256": "5c400d2e6dac58d98547261ca17d8eee2b0494563ee9702f130b11bf1b8ab1fb"
+    "sha256": "c7e02f621d018619150b6d7f23074a49717fe319f69074b8232d5665939ecc80"
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.swordmouseaim.cfg",
@@ -13,7 +13,7 @@
   },
   {
     "path": "BepInEx/config/user.elvenwatcher.tweaks.cfg",
-    "sha256": "984985be0ad44bc6a65d7b2c4253120c7308317816d4d035fb51cf30edc94e31"
+    "sha256": "c91bd94cda3e6c299f015f918200c0ebe2acb181bef83c593043472a5251346b"
   },
   {
     "path": "BepInEx/core/0Harmony.dll",
@@ -81,7 +81,7 @@
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ElvenWatcherTweaks.dll",
-    "sha256": "44e7594fa0ef2c38a7f9c947027993868c2c2c59c79a2f480797eae1e11421b5"
+    "sha256": "f2d5297a3f1829cc6d9b267a6e87bb79b09c8fac045d5a84f3afd6853d2a9038"
   },
   {
     "path": "BepInEx/plugins/ElvenWatcherTweaks/ExtraSkills.cs",
@@ -133,11 +133,11 @@
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/HeroineOutfits.cs",
-    "sha256": "11034272975258599d1d00a0a82b51086b2507fb5d13557c6a23fa718eac08b1"
+    "sha256": "3c8d62fe787ad28b56c1caea41fcc1049b0b833c67077f079b2be1b9f3d05164"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/HeroineOutfits.dll",
-    "sha256": "d2ff3d50931404998e61fea68ea4d5429bdd3118a4199b7791af58719001e5eb"
+    "sha256": "c1d460e11f4ed55dfa77737ca8d445e386f081edd17707fe70df416e1ecf8dd1"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Аметист/CATCH1.png",
@@ -476,6 +476,174 @@
     "sha256": "b24d65d420d355d68b227e1f06ede98c9620312aa86b5819023de804bc72424e"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/CATCH1.png",
+    "sha256": "611f769bdd37499d7a1665f77ac3e823313598f23efd68351e108d4698bb4494"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/CATCH2.png",
+    "sha256": "78938573e80d0e1740dac2ae1da4b2025365c91361925faf3d5ff94b1dab5507"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/CATCH3.png",
+    "sha256": "3fcab42cce12797eba7af2f9161f7f1c41c1edaf3c45e3f17bb03214fdedc1b8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/Elfgirl_END.png",
+    "sha256": "f9e41503b2f61180ce032508ae705ead7f2c7525763a56aea01b87262401058d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/Elfgirl_int2-2.png",
+    "sha256": "56317c7f981abb56e0e27cfa53b8918e82a3241d51033e9169af0d6e0de6c585"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/Elfgirl_int2.png",
+    "sha256": "7855e7972b9fdff8e16dcfac8f81993cf6cd37220e2ecc7d9baa3d27711dcf8d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/Elfgirl_win4.png",
+    "sha256": "d2592a6f1c6a80d688d5f8452d06c22178f88750cb0f83fd837d7c0a672543c2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/LINA2_UI.png",
+    "sha256": "eef8b7cfff31e2ee487d4e39c397acdbec391e3cb8d49127c4adf01849fcb8a0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/LINA_UI.png",
+    "sha256": "76b29e063ee3c9ba3eec1db52c2b6d1fc87cc455ce61c5a842d6c5a006f683c4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/勝利結算1.png",
+    "sha256": "ee84d4fab9588aa42bc51179b285f3406ecd4c39988798cc7a4914890d90bf14"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/勝利結算2.png",
+    "sha256": "bdfb13cb5de3186e63b9cb747c4885041817970d4dca6053c3621aec5f28bf4b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/勝利結算3.png",
+    "sha256": "48963f74f8ebb3ee49bc12491f60fa456676782a63b1e98a970bf18263fb562d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/勝利結算4.png",
+    "sha256": "efcf65b4baeade34e60d35a2d8a4f488eabb2c0810e2d9c1ac2cc2ab37bd1824"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/受傷4.png",
+    "sha256": "5900c9dded32f0dd4cc0c438a8c5324fbbe760b2bf274fb225054588cc6cb387"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/射手血量25%以下.png",
+    "sha256": "88e8ad29c37332a9d3c949ec8bf070a183150b89e84838ec758ec6bf4301810b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭放傷害技能1.png",
+    "sha256": "a8861401028f2fc9f01b6871c235dd43da6bef40dbe139247a19a5458aaf6a78"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭放傷害技能2.png",
+    "sha256": "a9dc23efefee4264b4f950cb5a8a9c8155f78d612742564ca34c0353acc8752a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭放傷害技能3.png",
+    "sha256": "7fda6d3c755b33a5ec609ab9f6c5a36b12a4420612ef0117af87408cd83c74f5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭放傷害技能4.png",
+    "sha256": "99cdc909c630263e79ce4ddb62f15f846d4c307b5188d6cb4f6ed46908fcdd25"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭集氣1.png",
+    "sha256": "cd70334e5a4fd3184d93ef414e639f7115f69a1e8975992c5d2f6fea8cbd98eb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭集氣2.png",
+    "sha256": "15830eebef38e8ec3f61a5c6c45e8e1c4ee016364f1ea8b9f1b28480b0d8a128"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭集氣3.png",
+    "sha256": "e18f2e8161ea5447d92156e3ac704b43241baadb9f276f9f869d6a1d43810c27"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/弓箭集氣4.png",
+    "sha256": "42f8cddab8c839665ddf73e7dfac14d0361ba60de60de9be55749d5efbe0d50c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士放傷害技能1.png",
+    "sha256": "e64d9f51f6030434009d4b00646ebdff82ff26871c5cad1da57a6c00ed998828"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士放傷害技能2.png",
+    "sha256": "8fc69e474b8f6ab34b1adbe4338431b14e6a64c502e7d10fcf7349bc15521d9c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士放傷害技能3.png",
+    "sha256": "57141e565e5a26f7e60f347247e3e479798f8a07496b0dd3bac5e730936b3680"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士放傷害技能4.png",
+    "sha256": "8de26b4d0e501ddb6499f1d11e05c3e1519c890414fa9df0c4816d9770d5bed7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士血量25%以下.png",
+    "sha256": "f6c23cb4afd5d24974b8614a474542d5922877585e47d62072e60e9fc0bb210e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士集氣1.png",
+    "sha256": "52ba7f65cd7d1690885b6e944cfb8b6071c9b56c9027cc9f8f3c8f36dcae66f2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士集氣2.png",
+    "sha256": "a90ae7a13f64e499cd3177c9687a3e893d198f5f75066df0382069d9f72dcc77"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士集氣3.png",
+    "sha256": "5de9fecca0971efb85f51cf10480fdf56d9440ded7c380e0c5c35b84b9d41b89"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/戰士集氣4.png",
+    "sha256": "8a7d21bfc9ae25763258b7a5614ca9943131324b7473d3912cf8c8e64a890a65"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師放傷害技能1.png",
+    "sha256": "70b5fc98d5e7ffed929de1976d4842987fde4e3545c8f145373f5337301475c7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師放傷害技能2.png",
+    "sha256": "244ac6aede68a8734b31494c80466cfd51d3b94f562e959678c8a9206bcee2ee"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師放傷害技能3.png",
+    "sha256": "62ab25453114e95a5b39cf62abb1ea2a7210e7f1e3c9349acb9610e27611655e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師放傷害技能4.png",
+    "sha256": "316fa280ba7936aae47a9d9ce0bd5538165b99194a4cd3ffb3dee9461d3fad32"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師血量25%.png",
+    "sha256": "511baf5df1ae52264c18edac508f674b86919ba58519dbd0c8c7bb3ab4f4df49"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師集氣1.png",
+    "sha256": "c614a3f40973bf6f5cdf1d5346c74b395b98d292718e5ba03f5c263b0e53079e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師集氣2.png",
+    "sha256": "e3489820b7e6ac3194fba71c52acb2f1f8e3cf041d614ab4b2abe851ff76d206"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師集氣3.png",
+    "sha256": "eff926ed483c3a81e0a4b2ac1e61486706b06e131ed94d7d0138c324de588543"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена/法師集氣4.png",
+    "sha256": "5b96c207682d2bd1890e8375297a2fdd61896de58a70fdd75b59ada13c83d8f0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Бездонная сирена.outfit",
+    "sha256": "4489b92f8418f970d53e29a3a604779279e2f1161e044457fadfe86abce637c5"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Боевая/CATCH1.png",
     "sha256": "37f2a6cdf99f7c25f941b72e3f04d36f02c19d467428c0b8e5781dec39de16c5"
   },
@@ -810,6 +978,510 @@
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Вампир.outfit",
     "sha256": "03c9d06e1ba56d195207c70b125e600c1697a5af29c5d847f95ef2708c25e9e1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/CATCH1.png",
+    "sha256": "38f253f137f74a8e1fc7166b06d65e6bfc10483610e1c2fb413cd12b4c82b4ff"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/CATCH2.png",
+    "sha256": "2b1078a568e4f1425e5f9608de06ca94957dfb728191a5ab1cfcf9d0ff103c47"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/CATCH3.png",
+    "sha256": "a6ce47b0eea2e15047dfbfab6dc705957548d057e1478e642aa722a3ad9e2e18"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/Elfgirl_END.png",
+    "sha256": "ddc5e66e39e94481c51e1f82189637056ce393a2aa9fce8ab2d4af9d6cd8ed14"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/Elfgirl_int2-2.png",
+    "sha256": "ec1b3202f1ad734e912bd7f4b7063abda28e874e3bf61a9c6677208965d5d854"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/Elfgirl_int2.png",
+    "sha256": "5094958905611705c2023a786af2a65a92677723f4af82fcfd0b1d454eda4697"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/Elfgirl_win4.png",
+    "sha256": "e7f1243886ca72956ed88d5ec194d5c563717b55ba15b3f397ffae70b5a97b3f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/LINA2_UI.png",
+    "sha256": "79015d42df36cded8d38e05cd0fb5c398cbd72b3dea00cff6eeedf0ceed358b3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/LINA_UI.png",
+    "sha256": "ad6857b995ac370085286e1a4bcabd96d9c5087d7853f9a164aed67e135c7cd1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/勝利結算1.png",
+    "sha256": "149651d3940c1387123b07b41b57d087e059a8cba266e658d2c16fae3a5046af"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/勝利結算2.png",
+    "sha256": "92f26d667440eb3eb7ace948eedc5568c170f79141d15eac0f28fc3a2b411aaf"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/勝利結算3.png",
+    "sha256": "9960aad35065b7a88848c16cd2c469c123a141005517733ce82e1e0a0e1a21cd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/勝利結算4.png",
+    "sha256": "d9da822febbc4c502cc88c8d207d89efec3e06b9929d370760aa5030324ca6a4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/受傷4.png",
+    "sha256": "603ecd89a0ca479391a66ba5ab9bb2338b3d313460aab65239ce6caee7d65d0f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/射手血量25%以下.png",
+    "sha256": "0fc8bdf6561b47081f96df9a3218928928b4708f0c8db50c37198cddc5676d90"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭放傷害技能1.png",
+    "sha256": "f3d32daaf35e2226ef8d152751fb4ca98545abfbf49c3f244a9869af904df9af"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭放傷害技能2.png",
+    "sha256": "7e068ba6db6b3996612abec05e03eaa8aed6e59cc71b4a7359652e5ea5abcd3e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭放傷害技能3.png",
+    "sha256": "30ec63990a4bb6abcfa28940955d95ba739e02ddb2636c19c490da07327a6e31"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭放傷害技能4.png",
+    "sha256": "36eb24906e47a6c9b69ce802295bb99dcec72ac028f82d0fd7c0e549782df2e2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭集氣1.png",
+    "sha256": "ec3bc4aae277d9d8f959266275e0fcc351ebceaadd205cd7723ab1b2c3fadcd6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭集氣2.png",
+    "sha256": "60e73ac1ae94309baf931232ff63e91782ef04f9411cace95325efa0a4ede0ca"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭集氣3.png",
+    "sha256": "fe1deb9e87e8e2774d60fe0695b7772f929e4facd277c1fbd4d661b0e1b6d749"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/弓箭集氣4.png",
+    "sha256": "6cd1f015117159dca1447a13f1a3d59c14b2b90952c89a1e42d70871985b80d1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士放傷害技能1.png",
+    "sha256": "4e25c74096a586739ffc99578ce13bf95af9314a7f619ff87baa9da3a9a01897"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士放傷害技能2.png",
+    "sha256": "6adc2ed093ef3be4ef6d74570646e2f0ccf8b3b247bff65f21c173f1ac852cc8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士放傷害技能3.png",
+    "sha256": "ff73519320d04f4ea3aca3dbddc5dd5691f69f5ae07c50abbeec1fd2490c9d2b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士放傷害技能4.png",
+    "sha256": "9e0a23ff73919d41fb50405a89cced6855960ca8dd435989eec08d2a5aaf6b6d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士血量25%以下.png",
+    "sha256": "9b3a74e42e9a5405f79bed074cc2964de1e234000ebbedebf4d264c8fb2cffd8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士集氣1.png",
+    "sha256": "4b3998019102f742b5da9e625974a1b101ca39ec63bd1fc79215130158a5e1de"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士集氣2.png",
+    "sha256": "99b42cc712ffb5065a86d1e0e2222d22ef557436a7bc4a9c3c5f164a20c18e16"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士集氣3.png",
+    "sha256": "03831e06d8e8c8c8c0ba164c70c5924d775e75e00de0cc47a45a0dc5e01e2e30"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/戰士集氣4.png",
+    "sha256": "7db99513d50b5b24c19504b9feaf4d4bce622d40dd3a9a88f0741370b208ac00"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師放傷害技能1.png",
+    "sha256": "a091472f836c03cdca4c8e3fad1b528bf61d016ad72df435da2920ada7b8a493"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師放傷害技能2.png",
+    "sha256": "fad88a841e368d51a5bac279e244957deb8e769e607af26d80873bb03c297078"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師放傷害技能3.png",
+    "sha256": "94fcb06f5e214ba39f32eb22f218a56945d083ea904ea61390119d68950bf4ff"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師放傷害技能4.png",
+    "sha256": "4209bf3fd2b1330eb500d32582aa83637150a8d7d6f69d45f03a2fb8cabb6b12"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師血量25%.png",
+    "sha256": "654b72e44e22163c61f4ad486a98436479ce02c238535b5d946aa124465a6cfb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師集氣1.png",
+    "sha256": "7776194040f142c519ec4b3db2d609097abc8dcef914cbadc507106c44d19a10"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師集氣2.png",
+    "sha256": "e6f9ef2d9b0d158007e9d0c70c8ea0db5a65d255cee2588ef69bfdee41463987"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師集氣3.png",
+    "sha256": "e4c070e42b8bbaf2793beef04ec3d6815c41ba0d9d80a2e7281cf2e96aaf1f48"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона/法師集氣4.png",
+    "sha256": "ccd5ae4057b8ee6b584e64a61a49cd1ed89114b07b0f20efd0bbc850316562e8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Гранатовая корона.outfit",
+    "sha256": "f31f8cfb821dcf436e4cb1aef2fee9c8edc2cb3128fb313f66c02644c90a9f08"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/CATCH1.png",
+    "sha256": "87470a546adb2bf4fef6c33bf3e96d89d41274b73c12fda480026781cd25e688"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/CATCH2.png",
+    "sha256": "2c94e1fcc60968ba799636d70f7c1528fd84b81e700926979070a42bfc2849bc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/CATCH3.png",
+    "sha256": "1939915741ddb37ceb7a062e4dd85e188551baaa73bb49cef72db8379737e372"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/Elfgirl_END.png",
+    "sha256": "de3b3d2139a4df42be86d4665382917bb2b62d5f4b3f2ebc3968baabd7191588"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/Elfgirl_int2-2.png",
+    "sha256": "5c85082ba419f6b433c8775da24c876c0f0bef41de6d06a734bcfa0b6a190395"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/Elfgirl_int2.png",
+    "sha256": "28459c03e83ad3278a9d928d90f72c093a54487edbd31491998bc7c0aa2c5cf1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/Elfgirl_win4.png",
+    "sha256": "6d0788e95d7c39290feadae00dbf99204597222fb933a3f3d7ca0bc7fddc4763"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/LINA2_UI.png",
+    "sha256": "4760ac79ef0f8a096c46590d5501a4ddbbf71b284b1cd167de5f3ed9a296704f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/LINA_UI.png",
+    "sha256": "ae8641e74e1000ec5a5cae0d14da87fc0f58c7ceb3bfa631a3d97baa06d0a619"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/勝利結算1.png",
+    "sha256": "3ad524b3833bf6825e9d5f7007b1680bfadb8b672d77b8325970a577fa00dea4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/勝利結算2.png",
+    "sha256": "148d19b8460296f02c4e9a7f14ef42e717a83846c9adb2c06630e880efd7f2cc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/勝利結算3.png",
+    "sha256": "7053f16a7e5c66447324b8b2a402c9da6d01b0c33d0da1c76961e2c9241b6334"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/勝利結算4.png",
+    "sha256": "7d2e57137452820b129a7540de76ef78aaa95dc0ee28e9772a28c382161ac1b8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/受傷4.png",
+    "sha256": "4ee0b8cd8536bbac2ccaec895a9c5b879fc37f3884879189d5fe06a013a28d1b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/射手血量25%以下.png",
+    "sha256": "a8c6a074f1d86cf234ade76b9ee564427bee6849fa1cf2793c4b64937d67de0e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭放傷害技能1.png",
+    "sha256": "828b7341c469d3d845cf7b983f6c3ad55d06af751dc68deb1f8563387abcad64"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭放傷害技能2.png",
+    "sha256": "c731f3ed5cc1cbf3d019b78d9d923251f9d8eb47b291aa3e70d05de890c0127d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭放傷害技能3.png",
+    "sha256": "a77dd8211131437fc5135742a6e10c75881fb38cc0ba034b5825fe6530802e49"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭放傷害技能4.png",
+    "sha256": "dd0ad09fa7792e8d976a9c360189334ba2855b6c56b536c93ed6103ff3294f0e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭集氣1.png",
+    "sha256": "1554ea0eb83828d7f2b17bf1909156af4484456c8a30e2b35e39be1a7e29e712"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭集氣2.png",
+    "sha256": "753aa09b8af2938f1bc323982f796c4cddc361a6bb45af672865631ecdbe384c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭集氣3.png",
+    "sha256": "a67ab44ad32cf7b7b12f3a4db8a77b3c7fa8af6ef23891d8a1b98c03e0d16d0e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/弓箭集氣4.png",
+    "sha256": "7fd18c0b11684b0330740b180b06b8b98e8a93d820523d6194c4267538bf468f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士放傷害技能1.png",
+    "sha256": "abff7033c26d079f483b4cb5b7eb89bc4a5eb21bc13ff184172da3e3a7854813"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士放傷害技能2.png",
+    "sha256": "912251169016456b3d2179a827a83e69690b7478b68d20de0e73e12001fb1e08"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士放傷害技能3.png",
+    "sha256": "3336522c4f19581a8a890263f24af2059bc47203f7fbe5e4a7f10f9c1b540354"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士放傷害技能4.png",
+    "sha256": "080a906d42afb79aba18a69a415a82edb36116c3d924d25c2b003b8a7229325a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士血量25%以下.png",
+    "sha256": "37d8c86dabdf8418674c82e4314f1b1803bbea569f5941f855770232988bf299"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士集氣1.png",
+    "sha256": "1abff97a940888596af3696e3b808f86246ebacf90027eceb963a14d829b614a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士集氣2.png",
+    "sha256": "1369569eeea93ed9442fc9c53ed13a31b2ed72e74760c79271d1f71b8e91a791"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士集氣3.png",
+    "sha256": "d53939b1fe4ff245307bc844a1a2c4f24734081674dde3149b7f5dc0f569cb2d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/戰士集氣4.png",
+    "sha256": "05ca81b6ced6dc0bb8d8b4bb85a5c869b305f1a3d9b3fd5102c7ccfbba68a665"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師放傷害技能1.png",
+    "sha256": "9d97c4298017ced850bd418240471cda1443e850997a3eddf2612f0afd3af5d7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師放傷害技能2.png",
+    "sha256": "270e5642df3d869c885f49d09f98a4f4b63c843cb2a0b4ea61ce6161a2910357"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師放傷害技能3.png",
+    "sha256": "8d7982dee2872f3e0fb92a13a77d4f41f42523e2900d8715c63240246c3d409e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師放傷害技能4.png",
+    "sha256": "4970cc868eae2f31c973332329910a8d9712824fd9d1973fd45ef1d0aa475407"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師血量25%.png",
+    "sha256": "4dae3e07df829a73a8f8b12aaca10d36192446dd6d5b471a9fac5a0e140a46d9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師集氣1.png",
+    "sha256": "e71c14fef548b5ebf532e08196b63425423d50a8c5df9a81ee8eb48f7bc6ed63"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師集氣2.png",
+    "sha256": "c651b17088af8accfbd133410b538b89fa493c2b4b96420843ff2656b3df8c83"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師集氣3.png",
+    "sha256": "06eaa186496fa65197be7cef66f03e50c88a5cbb9e3e55cd86bce6bd806d0e25"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал/法師集氣4.png",
+    "sha256": "de063b04f04324775ae186ca607db3fd480f6731a55a189c76725db98d09d769"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Грозовой опал.outfit",
+    "sha256": "0c842b2c691446cbda6e40ac44b6b412b3a3fabcd0d24a4c5ebad94001c42c6c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/CATCH1.png",
+    "sha256": "7be7e0ea1cc0ce131754fa898bc1f932492f980f4f9fb4c481c3ceaf8bfa1661"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/CATCH2.png",
+    "sha256": "32f538e6fd9d9229995382b0077a5126f0361deb0fbae9941f8eb1c678ac9333"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/CATCH3.png",
+    "sha256": "6b44852c3ff3589e712f13383db5e37c47e9d5ba75f6999a8f535559bfa9eb20"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/Elfgirl_END.png",
+    "sha256": "f9504de428f5bb08983abcb02c221eee66613fcfae7d1749df3a59f78f515daa"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/Elfgirl_int2-2.png",
+    "sha256": "06fa65be93d9c5af3d74712eee416b2dca4b0513c7b43c00c12f5b4a9a47781b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/Elfgirl_int2.png",
+    "sha256": "44e4eaf2e4371bad40148f8359085d267eff69adbc6b2c1e91fee625a0fd036c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/Elfgirl_win4.png",
+    "sha256": "502653eb0de9dc94b1b032763c6dc39f83c4b20942f053e84649e72fd86558f7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/LINA2_UI.png",
+    "sha256": "6210278af1ebe4ecca78067a50782b3dce595c38cd8000a446b490ddb63cca12"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/LINA_UI.png",
+    "sha256": "7a7d8d22b870df69d3597807a5fa83cc42797aae992e8330c2cdddf5b380895f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/勝利結算1.png",
+    "sha256": "e33394e9bae05e43d6521d336a43d846c2825a70366a1033ff5a84deefda846e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/勝利結算2.png",
+    "sha256": "323d620f053e5d8b16ac95b8c0ad8fb47c15434b26f509204703afd7dc49bec0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/勝利結算3.png",
+    "sha256": "e52290b486dfcfe354c8fc1ce094dc8f925df2bd2476af81eccd2d6875ec1027"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/勝利結算4.png",
+    "sha256": "8c5219c86f9926b5aded857b6c88c5a41aac971883911550bef154e6068dae92"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/受傷4.png",
+    "sha256": "845cd5a96381ad5c7bef63e46f5d533f0048d7a2ceb2b314cabda81cbd0a46f9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/射手血量25%以下.png",
+    "sha256": "83ecea4a8308eee42340fcb625cff72f2f97668453ff2cf1d974a32cb22c5c71"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭放傷害技能1.png",
+    "sha256": "99908a252cd56b2d7190907d02506b7773fef08146b8c463d0a3d4f6ad9f2253"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭放傷害技能2.png",
+    "sha256": "2699f375c6d1858533d55b8730babc9784623886dfa6d5a2a56c352a3fa895cb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭放傷害技能3.png",
+    "sha256": "890004822944b6c9dd86c81c7f548e6535a48e6f4648309182cc54a456f87965"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭放傷害技能4.png",
+    "sha256": "5b8c03383f95d39eda39cbbf7e0466c2cb201cebf3789b1208819eae35e356f0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭集氣1.png",
+    "sha256": "7a8b42675b9144822975bd0e7d38577728126d3a4a238fc22769b07497636b3a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭集氣2.png",
+    "sha256": "889babed46a02fd0f33a5ef284e4773445b24349d8fb4a7add0074fae3ac59df"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭集氣3.png",
+    "sha256": "f5afd78d0e56df9d12da4d22e6b0ed88c7bd7fcb21982e4c6ee72ff322e4b4bb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/弓箭集氣4.png",
+    "sha256": "de455c87fd912fbc7459a8c6f27f0d4edfb3ac0f30b7a45c2d7036f2ddc47071"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士放傷害技能1.png",
+    "sha256": "ca343e2b47645690785ff5560b5432df34dc18ec7f0afa61eeabb2ca85dc89d9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士放傷害技能2.png",
+    "sha256": "e7e0a1383f2fad21e96c54ba7518cb21c3dc8845c0093f2e0b9ddb1d0cf0489a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士放傷害技能3.png",
+    "sha256": "dc48f9d743d20e78d086ba4cc701683ab2c7923deca938ae30d1c6987d96a490"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士放傷害技能4.png",
+    "sha256": "78f84648766e23bd85c9136f920f791f21701029a5875698737d25b5b74d3665"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士血量25%以下.png",
+    "sha256": "4cc220ca6bad6890ed335242b6194f3633c0f903d45f1e92bae49eb072f42a5c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士集氣1.png",
+    "sha256": "4b5d688ebb88f7e758221bf9a317b00939bc8e77f77762b6ffda936ee9cd3896"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士集氣2.png",
+    "sha256": "8c314aa20adc0d68867b5f98746a4a051d550f39455f20d69b3d7a2f2c872edc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士集氣3.png",
+    "sha256": "c2e6ff6ca054e641e5699da1c2c6d128a0f5975cc140d2a648a74e3ffebadbd0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/戰士集氣4.png",
+    "sha256": "3379a9e9482de1b199f73719dc9a8ca7c1bc7c44c315c716a246c59a78154c74"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師放傷害技能1.png",
+    "sha256": "ec015a57537bf2a20c17a10b6f03c4223090d23e84f3f753996c373a22be9847"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師放傷害技能2.png",
+    "sha256": "2beef289725dd3c9e5fe39c5071ec4873969ac04e9c9794107577bbb61fd6cd9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師放傷害技能3.png",
+    "sha256": "39f3ca11574cc5a655448f6512bfd5dcb90b11cfce3b24146d0dc35b60c61e49"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師放傷害技能4.png",
+    "sha256": "7c5fb1a20ee18c435ec4992056aa1b0dee28a4040408844f9e9ea869318ccdcd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師血量25%.png",
+    "sha256": "949acc4e39fd0c77573345d043f1da9f8050d014bfea9820e7d70ba9f48e35dc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師集氣1.png",
+    "sha256": "cebe69d61638df964f9bd71054afd4134377d7183c870f9cf2a588fc2b6e042e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師集氣2.png",
+    "sha256": "9033bd5bb130775ac630bd2f62d78e0d28e05a752ebb5d63f62de40e28ede79c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師集氣3.png",
+    "sha256": "1975978d382496f22f39cb5449c40179967a9b1791656a98782af600ccc1379f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна/法師集氣4.png",
+    "sha256": "63455a7ca58bbfa8249fc239997e79415e4fe00cb2177516ce72a68e1a99f289"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Звёздная бездна.outfit",
+    "sha256": "c9c3828271d8cfa255504c1c9e95aeff8dac996494e3ace5b7e396393b4c3eb0"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Золотая/CATCH1.png",
@@ -1484,6 +2156,510 @@
     "sha256": "4d36206d617381db7b4f8c83c1d4fad1c396a0f1fdd524d65ddd0b9b7eb20a15"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/CATCH1.png",
+    "sha256": "f77eed342e5528c03042460439a34f1581bd7951fe5389f2ddd8c0ebd521223a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/CATCH2.png",
+    "sha256": "97e8b08a964a654f4aeb901b1e1c1de65c8f9a6897abfd6f6657cd29312388d5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/CATCH3.png",
+    "sha256": "f5ac1645007a418662fb9000bddad0f49a856e4bde2f61033c7fd3d293dc1da1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/Elfgirl_END.png",
+    "sha256": "a0f47f81a968a0942572b836ab5f03ffbcd5264bd43fda209f5992948dd623b3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/Elfgirl_int2-2.png",
+    "sha256": "3105ec9afe011b17dc92d4ed0210d3c82cfc6300e9efec7d294c582bf300f2e0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/Elfgirl_int2.png",
+    "sha256": "93480cf54635c6e2873f9dc722367011e84d6d63aabe727bf097d51cf2437e9c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/Elfgirl_win4.png",
+    "sha256": "d80aac30bd24e6b2849366b2ffeacd860224abee8f225526f35c9b667766ca1b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/LINA2_UI.png",
+    "sha256": "c0db60b3d695bff126678f749b4418bb03644edb3cd2f5fc10f106acf37a7b89"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/LINA_UI.png",
+    "sha256": "741238b22cc7c23704fe9048019c5f8152273a6f8f00a7b0f52a824ceb278890"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/勝利結算1.png",
+    "sha256": "12f4f39856a7ac77d5bd6e422d6ada1036d6b9107c73ae7d8aa952331a69cef0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/勝利結算2.png",
+    "sha256": "54c5c0b62553d7009d8d02ff3c3e9241b5aa39d27eecac56328b3266da19f72f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/勝利結算3.png",
+    "sha256": "704445420a4bbdcaa464950b02248cf1f8372e54bb0847550fd308222fe0167a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/勝利結算4.png",
+    "sha256": "649e5ee98d467e11dad1d63f84a152921117b9320cdee44658ba8b96a53030b7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/受傷4.png",
+    "sha256": "0bf47509860c7effe7c8594f0cdbb065b463e7b2bb09423d6b737f74757175c7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/射手血量25%以下.png",
+    "sha256": "e6f8dd46786e3e8c6202046151b25c1769ec96b1f9e5b973da02e825f7d2fb44"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭放傷害技能1.png",
+    "sha256": "63128e0a80ae2d1baa6778fdbf77bd0ca61b119a11dacb28797c9a91fc8e6794"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭放傷害技能2.png",
+    "sha256": "0d927dca041be9e374f287052af235e1303271508e86cc1fbde5c7700e40b0ae"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭放傷害技能3.png",
+    "sha256": "1eb40efd4150e645146852e6d3c60cc932f856134ada3090729b8903440e7fcc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭放傷害技能4.png",
+    "sha256": "01b3ac482c0552178127114a72a7d91ad6da06eea5893b8183ff9d218836bfd9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭集氣1.png",
+    "sha256": "23ea7596ed1bf9a13f30d2323072eb9d00978dc5aaad9b68810685f36a460c71"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭集氣2.png",
+    "sha256": "c3369ce0d71f3451d0ae62698f6c6f0dae0823381f3cb1030ef64be2d8231799"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭集氣3.png",
+    "sha256": "33256b18bc26ce22629f0d0fb2ca49ab0538d537f4472191f9a727cfa79a2e58"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/弓箭集氣4.png",
+    "sha256": "e97817ed23a20f8de94d5387fcef103e9a6ff85b45c9eed6b22b1ba80c10f474"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士放傷害技能1.png",
+    "sha256": "26b0b12b0089f1cc54079d0d8674a4cdd2cb95ab7f8472361896e02790aaf216"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士放傷害技能2.png",
+    "sha256": "a1beb473f43bae51dfcfab43493df0c5903c6d3338682294554c027df0c89335"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士放傷害技能3.png",
+    "sha256": "8f20ee606d05b5f7f33e037146b93d24e55c76b96ba83974e80dc73680486508"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士放傷害技能4.png",
+    "sha256": "874c36cd32ad5d8f52d228e0931c0ce8e6c6adea95666d1b5201b9ed2d40c521"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士血量25%以下.png",
+    "sha256": "37ea5bad6e9d0ea4ce2376b5a3dc2b0f2900abc605f74bc660a604221e194777"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士集氣1.png",
+    "sha256": "5836dc08c79e65ceb140c451e0a8f2981363d2f693c276d254d27b6f237f7ec5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士集氣2.png",
+    "sha256": "9f8dd4194c423a5e027d11337c678e270a80179b1421ef64cc1a3db44f380c52"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士集氣3.png",
+    "sha256": "80a333176f80a607b750127d48a5585dc0561b260c37ef12bdb0d3ec38f0b772"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/戰士集氣4.png",
+    "sha256": "acdc7583e521e627f4327e2c4a7c35a30f07179bfca47b7dc1e52183a2692835"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師放傷害技能1.png",
+    "sha256": "53650d19baec622cad96865b436aae2c019af924630f6b745c7087b47e436ff5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師放傷害技能2.png",
+    "sha256": "ef908ee65109397c2bf5a41e8448bbea674462cfa83f59a34444676d41a1f80b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師放傷害技能3.png",
+    "sha256": "dbe6d18dd87b9918d2cf074e3a487edd84e39f7e41960bf61042ca29e35890fd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師放傷害技能4.png",
+    "sha256": "4b5e75946eccb9f476f203a59e4fa789c6257dceb9fa2b8097d502925353bbfe"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師血量25%.png",
+    "sha256": "e1bce52a7a268d8607355461a2cef387442ad197a322a011d48049f7c441c708"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師集氣1.png",
+    "sha256": "778dfbfd9eb478b62a80289d4cf23565662f9d689bac350ff1a2e50904a266df"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師集氣2.png",
+    "sha256": "f101287da110f6c55073d4a93ed73b5edc0f95244423c60e3da6de6128e9f65a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師集氣3.png",
+    "sha256": "82524ed32e18f260cb52f8d7d9e126d1d186bbfe2ab36927161b930a97884eca"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор/法師集氣4.png",
+    "sha256": "4ae531c3a54acd350d4edd1872fc35b5b299620391c001b2f9ef1fc8f5f1e4b5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Лунный фарфор.outfit",
+    "sha256": "4a154aebf58aaf6eece387573a7a9fa15872a26fe5dab55755817b20b2391634"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/CATCH1.png",
+    "sha256": "2160589a7bb98c89a1456128166e94359770d28a75d989d1b5bedfd562271016"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/CATCH2.png",
+    "sha256": "60d4f64451c6d3d0d498c9a615cd9869893ae091e462d9328c65ce9750e2d9ac"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/CATCH3.png",
+    "sha256": "1fe6dac3cf0f0e9387fe6a4d10dda9bc2f6b90a86e54eecd7386563ac25a0a20"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/Elfgirl_END.png",
+    "sha256": "99b9c246aded902ca6c478dc3126e447379efd0e5222f098472319012be6f331"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/Elfgirl_int2-2.png",
+    "sha256": "8452c3ffa2e8ab462e94f23b13d9ae71699b3c6693bb5e59cd91f3cf3dbf37d0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/Elfgirl_int2.png",
+    "sha256": "bc46478d62b9cdd32633bae578cc3ac9d6af8523ad2674887b71187a22d5c4e8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/Elfgirl_win4.png",
+    "sha256": "08e513438493ffb9ed10f09477b06a16ce16757e77cb93824c0e84db341ee696"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/LINA2_UI.png",
+    "sha256": "5b05a4dd16754425159a1aa086308a5342201459011f86816dfaa4e1b3c1a3c9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/LINA_UI.png",
+    "sha256": "4a46d2e4e88591859184649a17f985031a54561117b236c3c74b056d0dbf934c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/勝利結算1.png",
+    "sha256": "470b03eaedf427185bc864604778b5f629a3e29c4e000f99ad3d28c9f5e9beb4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/勝利結算2.png",
+    "sha256": "bf18a7fbd27e8864435fd32915102ad9177c2f7c780226a759cf4807f99f8a65"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/勝利結算3.png",
+    "sha256": "5f12c79955b8e1ea3b1be76a674c629fe045dc91b32a9ea76a73da568cab019d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/勝利結算4.png",
+    "sha256": "488e4ae31bcb31dbb94f9bf194facb018985a0928696eff5597e9786957e912a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/受傷4.png",
+    "sha256": "4993df29edea3b110bc9ea531d1de96bb1b84d941bffc28eff6b832053749ab6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/射手血量25%以下.png",
+    "sha256": "8a8763731f367bc47c5e975d34fe8e7a62d987e78cfbea7999f97b56498027f1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭放傷害技能1.png",
+    "sha256": "8eeaed49eed91e1fbd95238c9ab6578bdf5a66b0e051b090832c30d2409038dc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭放傷害技能2.png",
+    "sha256": "27c95f2cc20149adf94434d566586cbc0b309a91cd0a6c344e4cb54ef36e0f88"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭放傷害技能3.png",
+    "sha256": "8bc21a553422532551a8ebf6c8697a8540295d4562d4a13be9e1420211321f0b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭放傷害技能4.png",
+    "sha256": "95c45e541e9546c5b8a04f7a84b5e106ce777c302114bdc96ce7618b495df46b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭集氣1.png",
+    "sha256": "c51d36f2718bffa42134569174522e2c0ee745e080e3a6931434d8cf2d56d028"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭集氣2.png",
+    "sha256": "e508b0f63f9318fa9ea39de861665bdc7b718e9a5f76736ad557c2fcf8e941bd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭集氣3.png",
+    "sha256": "bc7aee5e0e4e84f2d41dcc2ea8cb9a68df0e0171aae940cb4607b8b58b863710"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/弓箭集氣4.png",
+    "sha256": "1286981dacf2ba52d6c316278b0a6ad20ac30d9aa54a2b0c68c49ad51458e072"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士放傷害技能1.png",
+    "sha256": "51c7e2b0ccefe346ceed1fbe96bdecbe412898bf255da6d4be1afeed4920f0fb"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士放傷害技能2.png",
+    "sha256": "9f41c3d09ac5a9bf4cbad398f1658b3aa570d7733959c029c0f503ba9e3f55e9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士放傷害技能3.png",
+    "sha256": "f891d15cd2e47457940e1be064e93f3073681630c4983c7ea2717fcc60bdbf82"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士放傷害技能4.png",
+    "sha256": "d4c7a8e9e5a523f4d2d2544bce51e92d46ead88a7062de1b6141889c88ad6690"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士血量25%以下.png",
+    "sha256": "a96caa2f5c227565d88833a521c237019c4ffdd866d223ffb38ef5afdf43fbac"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士集氣1.png",
+    "sha256": "0f9643348bf92997f3bc825303add2d3d1f8f8946e3f656da2536483dbf27075"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士集氣2.png",
+    "sha256": "7e1fb985334fdc05eff038c60791aeb1a9e4ef96d3690ea9d0c57632170c2642"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士集氣3.png",
+    "sha256": "f78ec5fa1e2284e0d9dce3f725cb0044cc91e6ca8669c216361588a85de06b59"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/戰士集氣4.png",
+    "sha256": "e1e9b815eed7ff6148c011e3627fd0aebd6ea00f9fe3a1742df7e25369535e9a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師放傷害技能1.png",
+    "sha256": "852cde61bd1406ae44f45a07a6c0263c2f2b9f3c145f16723d613be31088bd94"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師放傷害技能2.png",
+    "sha256": "7de01868709bab9fed4f19be232cd5e524ab45249b8403af83b7f291bb15d012"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師放傷害技能3.png",
+    "sha256": "40e45caab43f305519b50f91ad59ba056e3e804ac877dca85529de444c0f96a8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師放傷害技能4.png",
+    "sha256": "fb44c06870c563dcac6a2f21841ab69ea05347562c391e0df558961c2de473bf"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師血量25%.png",
+    "sha256": "f7efa86319f467ce0b3e9a78c3ff0848025268b93adc6139860d00f17dfdd439"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師集氣1.png",
+    "sha256": "ee6fc3bf68368566627cae68fa94b56960b4ac3312f415d5fb9906bba43a62ad"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師集氣2.png",
+    "sha256": "64e9db1187ebb335be5400d523d64f1dc17cfcc5a7d6c4f20cdf904a9f81fbda"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師集氣3.png",
+    "sha256": "0d8e41951b6f0ff30f65962b473e7a99c7d145799ee1b7c43ddbbb1ab3517ec8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет/法師集氣4.png",
+    "sha256": "ceac39ec5b6eb22a03625f9141385b5ea542141eec9869598c424f9b280813c4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Медный рассвет.outfit",
+    "sha256": "37a67dab0dd9004dd62f3fd4350ce9b6fd54d3c3eded20af7ba14db495a552b0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/CATCH1.png",
+    "sha256": "fbd68798a73757287a87b9bddb63ee33c605b66f0f6d8c5e2d36be136d0c6d2e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/CATCH2.png",
+    "sha256": "92b9c7aa36df88557e5a503b391ff96fa886ba741d3e43802abfb63f277998f5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/CATCH3.png",
+    "sha256": "99fa365f6f08daf111fc2a21028b6f939a2d699db82541276544fb395e1a20b3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/Elfgirl_END.png",
+    "sha256": "a866378a6edaf76231187e0259125e0611cecce9e3976ab5d2fc0d10f7cf9c05"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/Elfgirl_int2-2.png",
+    "sha256": "ac53e7662f3f992666422f1e057e990173a40e7ad5f70ac4ab333dfea8647039"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/Elfgirl_int2.png",
+    "sha256": "c6c6c52123e52de77361cd70bf949f930e48ebb0d197b4455612ad324fc89727"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/Elfgirl_win4.png",
+    "sha256": "05ae5b7f452c53e96b23580d15afa82a461fdc10c47c5bb179c09ca0e5e0b5f3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/LINA2_UI.png",
+    "sha256": "3f47175d4b5818cf3a577e722eafed5fb405d49a63b27a8d9d474186c5aba8e9"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/LINA_UI.png",
+    "sha256": "d66fdd3dd41750063e23b37803d207952d26def8fa92ea29dbe4c2f3bfee4132"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/勝利結算1.png",
+    "sha256": "375d9527356281bc57f211fd656714b71f41d51e92e5187cc4dd69de89920c4a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/勝利結算2.png",
+    "sha256": "d9cae864b75475bdee9e9e48de29a9f310b0b57de76ed9712295f01e7751267a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/勝利結算3.png",
+    "sha256": "cb8ea3bacf22903d7ae56ab6c6063ddbd13a120299290560adf67114684e8b2b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/勝利結算4.png",
+    "sha256": "5061c86ea3867cdc77668082b67f5582691eef448dc316c66b8ee5be212abb78"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/受傷4.png",
+    "sha256": "ae61a3c5bcf2d6f844df8052c43ae36d0ce3446f2824eea0e92e964847eed90a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/射手血量25%以下.png",
+    "sha256": "78ccdde1cfff941d6b64ec4c2ab20014c53eb132720a305fb676765ea5a3d4ae"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭放傷害技能1.png",
+    "sha256": "5f82f216e58643a91dbea07bb382425630041f49c1ba6b514188be647d36bec0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭放傷害技能2.png",
+    "sha256": "c98ef72c330701cc075e16a1f5b00cb0753d1e393cf1f88c96f7b68ba482c20a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭放傷害技能3.png",
+    "sha256": "04cd1db9e595f4dbbd97da0cbf843e1ea98e6eb4a6122db8894b7fae97bc0249"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭放傷害技能4.png",
+    "sha256": "5299742f700eff6d2e9823e928b9d7100888913f27463493bc4da414f3b90659"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭集氣1.png",
+    "sha256": "b936192eea6bc50ba5e356fd9118461437fef70bf38f93ffda53eb112d523db5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭集氣2.png",
+    "sha256": "785610eb3ae349e16c0c82f75c808d3dad38eb98154e625b93f89fc3de807083"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭集氣3.png",
+    "sha256": "e304e5e7f72531ffd88bdc8e7c6928987e31076e921ff19ac5f472782e1db655"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/弓箭集氣4.png",
+    "sha256": "3baa1b70684ef21355356ee5e2ea0e8b27194ea7729bcc352f8423b73a79fe75"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士放傷害技能1.png",
+    "sha256": "f029840a1e4159852d8ba1bba04d71261b4da5b7c29e788360544ae623e7e218"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士放傷害技能2.png",
+    "sha256": "08a4631b0afbb6b19536b3735540f3ffdeb832edf801a31a5499ff4fcb9fae91"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士放傷害技能3.png",
+    "sha256": "27ab0966b5961f28daa9a88fd7e86a8846df5c8a9f3341943218a68320e0684d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士放傷害技能4.png",
+    "sha256": "cc2a166c90eafaf6decd5e96d025317d3f4c379e1e05400f81741b6a50d72014"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士血量25%以下.png",
+    "sha256": "77ca7f01f8bdf2d1009ec9e390810aab30c3f2549eee3402225eac6e05316a7a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士集氣1.png",
+    "sha256": "24470d607e92a9cbed877b1d507462b3c547c87a8b5f730463c5fa4d6f397ab6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士集氣2.png",
+    "sha256": "1df950aedcc867d427f23fb6a2015df1f91ef33b405e3e0b0fdbce0381c8d46c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士集氣3.png",
+    "sha256": "d8f75d2494719e16c5a25db37433bc0c6dabda978b093ced993717ed55e9a80b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/戰士集氣4.png",
+    "sha256": "2e227a3578f6a80b6335ffabeaa2392df1411fc600dd7f4f72d317ec8e88dc09"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師放傷害技能1.png",
+    "sha256": "e0af88a131ba67b309e2a253294a7e83978ef5e51e5d89f64d99b6a1c0d5f325"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師放傷害技能2.png",
+    "sha256": "642a4805ced58c544b578234ec0ebc69810990e70a73ba435a96db575a515721"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師放傷害技能3.png",
+    "sha256": "924cbb8477d518d26d1b20148dff53940ea702bb49fe5b0dcd993a5317ce8f4c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師放傷害技能4.png",
+    "sha256": "735a78c0b3a89197162a9ce7841871e85ff9f66aefa579f4fd87716cb8eda928"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師血量25%.png",
+    "sha256": "b5feaca04701cd99b8ffe3d5f0fe47741e71bbb1cbce8757432ea1fe4d33055a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師集氣1.png",
+    "sha256": "4bb9d2c4d27b9c48662b2abb45e41599df903c71a20e15ebb24923c5cfe0fd78"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師集氣2.png",
+    "sha256": "55b19945b004a19f1519b73366ed65b3084056197e6d981285c41520230247fd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師集氣3.png",
+    "sha256": "16e29b61843ca9ac081fdbe833ca82160bbe54e88d1cfa9d9ede1a40c85a2c4a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража/法師集氣4.png",
+    "sha256": "50b43518df57903b1a74df664b3e3831ca2ac098a500da2d32e8d6d00ce0576d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Нефритовая стража.outfit",
+    "sha256": "142b8a12d62c04d044833db3682c6b80b35c71d561221a1ed3b9a2b7a9dc038f"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Паладин/CATCH1.png",
     "sha256": "5090b91cdedddaa8b4489411e52c9658d10af6b0c1d9eac00d4d7a90cd0b6972"
   },
@@ -1818,6 +2994,342 @@
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Пламя.outfit",
     "sha256": "b86103e0aeacd63a7ed0edaf1e618833902714bc618e47c353e9ca0f1d458994"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/CATCH1.png",
+    "sha256": "0840d6843ba3e94082487a558097b9e012c81f4fdc8ff748b3888835077e2d8d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/CATCH2.png",
+    "sha256": "5469edaec62868feece5d34702d47235ed0ec0f191cb9d189e1c39c2374b9243"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/CATCH3.png",
+    "sha256": "e7f36a313f9fa6a58f753e189e130aa4af27c1d497309029100b501f3a56bb51"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/Elfgirl_END.png",
+    "sha256": "1a38b238cef09c1cbdb923e7c4864512626c41dc92aae3921fd16fa2c0ebfa25"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/Elfgirl_int2-2.png",
+    "sha256": "c67da9787414c5aad5a2468b21d7d322c7646ac520ac98eefc2c4bd40a3c6f25"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/Elfgirl_int2.png",
+    "sha256": "95b0d5dc7a8712f415403d9532f9c649af57113c8336f4dc9765e805b48c004d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/Elfgirl_win4.png",
+    "sha256": "21f9cdb8ecea0bd50bbc8c1d14f38ee5e5729de54556e05aaf4ba2171f2ec6c2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/LINA2_UI.png",
+    "sha256": "819bde1c6da464289204d474ecbac70d6fb18a61ee2e85fbbf93a24b6b6021cf"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/LINA_UI.png",
+    "sha256": "b5b49fb888e3bed9096e15c05c40bffcdeac49b8c99d4170ad085865d0ed2e0b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/勝利結算1.png",
+    "sha256": "cc8f36ade86da742659bc2dc62c9b9922b685f843509afad9c49ce6382c6f954"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/勝利結算2.png",
+    "sha256": "cedf23cb28ec5b915c25fc44ceaca30b395b69c26dcd1027655ed422e5a90303"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/勝利結算3.png",
+    "sha256": "476d9ca04c121e64119e71ef79455701c81a11ee7ecc60d8e9071d2ba6815e24"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/勝利結算4.png",
+    "sha256": "7c66b8e7a070e2319d5f39a87256046763d195e7c943d563500b091462439c29"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/受傷4.png",
+    "sha256": "42b131b3c2d8a7014e1ad3bff86d874dbc315530e53f75042e44cabe51cfe378"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/射手血量25%以下.png",
+    "sha256": "aeffbb538e40195bfc7e0b041750f87d50a1342644d2ccf2a8af3b0f1642631c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭放傷害技能1.png",
+    "sha256": "a94806cff16a7801be6f869849cc429bfc562b74b8d553f5fa185f0758220050"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭放傷害技能2.png",
+    "sha256": "a1cf03ceac7486b1631c1514a029765afe51ba28badb98bf58d5c1f5511f7f27"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭放傷害技能3.png",
+    "sha256": "ce78b6ecc7aeddca30542b3d61fd2afea39f2e7817ce47fc57b43512837e1cb0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭放傷害技能4.png",
+    "sha256": "2c251fbeb7adb709a3bef22eae9144fe267e6a14bac7bb1dc48db6958c650698"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭集氣1.png",
+    "sha256": "15b104dc4fb2ae291e3f4892af0a860a805d44378b04458ad54bce77b54cc453"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭集氣2.png",
+    "sha256": "7481a9ab1b6fad51d59783f9893c45d5bb5ee1af4571399a8d9ef3ad5504c61b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭集氣3.png",
+    "sha256": "7508f5f4724aa122607fbfec4895db84dbb4d67b223d97cef5c40908e63acc6a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/弓箭集氣4.png",
+    "sha256": "e4b176fe86440fe495b1507102583c1045228c82ecd045a5b02c559a16470e04"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士放傷害技能1.png",
+    "sha256": "3c322654d05a9e8bc7d4c9d8a0c0786da5c138ed16a5145be84755e114a82cde"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士放傷害技能2.png",
+    "sha256": "a2a8e773e8fe4e14aa2364c7614b9360045d70a8b401554f92781b003c560975"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士放傷害技能3.png",
+    "sha256": "549bfb0e42fdf2a6457bc7895d2f9e5377cc214c05581a5fbcf44711ebf9aa5f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士放傷害技能4.png",
+    "sha256": "ed7ae266058a960d98159044b2c7cf3576c42b543720adfa5340ca5c992cd541"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士血量25%以下.png",
+    "sha256": "5d9d324d2af7b392960efed84ffccfb52a5ff7a0b79a29f9e0ab50cab560bfb2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士集氣1.png",
+    "sha256": "07c5f4edf313ad6269e92f5b03f40219551f377b458b19df30fdd745265ed5b6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士集氣2.png",
+    "sha256": "01a652a33e3150c748160ddf9f50efebf52e670faa6ab0f59ef9be1c836d02ed"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士集氣3.png",
+    "sha256": "ce01d1a6a441bcce23346c6a84484bfafa6b90e594da98a2608f04d43d3af128"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/戰士集氣4.png",
+    "sha256": "1db730f43032e0201c31a8d331b0b8f9e8462ee2c2caa184d96f25d822f66aa0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師放傷害技能1.png",
+    "sha256": "0bc53bae2f63109330c31a64be63da380f236bd56c5b722d29ae2fccd8335ad2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師放傷害技能2.png",
+    "sha256": "0eb2ffd8f0e882a4d29dd16b3520c47de15e5871db71da63cb8379704e64badc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師放傷害技能3.png",
+    "sha256": "cb733ebd522255bc069de688d06abb18f8c72cfb312aa7bcc679c999d73981f5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師放傷害技能4.png",
+    "sha256": "4e4083e23e51d367717188442d36dcc21ccd63be60eae1ed2441c92b23dadfe7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師血量25%.png",
+    "sha256": "d022c8af747d554f264594ef7a1cd34edf41a0e62f530d5806c6b79cfdb435fc"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師集氣1.png",
+    "sha256": "9ab22facb70205c84158fece1421385e8badb23df223dde3ac0e8e1fda00a2b3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師集氣2.png",
+    "sha256": "e524164b7eb4a7eb38d84bdac39680b0164c96fa08b385879fe3332ab8ff7b90"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師集氣3.png",
+    "sha256": "ec17cd2295925f00037802e03017d48a2e1e22a2f59822b31d0838a0f9ad4b98"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив/法師集氣4.png",
+    "sha256": "6fc1f3fc1803eeca8bff6b12a852182fd65c4cc43282ff915e4aaadcab8f852c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Полуночный прилив.outfit",
+    "sha256": "68a5e5bdaeaf6c497870970162eee6acab9ccb28e54ef2962954bb7778029a0e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/CATCH1.png",
+    "sha256": "ea4fa55edc6d75ffa4d7691b32ec60c698f512001e3f9b25ffeb008159daff58"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/CATCH2.png",
+    "sha256": "54e7c7ee634b9b1edb2569085957a2a4ed49aaebcd9eea60fd0d58289069e2c3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/CATCH3.png",
+    "sha256": "f77be91fc6e38eacc254aab6234b0543ca9906b8d52c0d0356ad179e10fdb2b4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/Elfgirl_END.png",
+    "sha256": "4c7799ebd116187808cbd2132ed231b2304bf808ae8e2f6151cf0160b89b1991"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/Elfgirl_int2-2.png",
+    "sha256": "27fb57e9b890d10bcd16d5c90e51b75b9cc51b194dd43543088f2799a106927e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/Elfgirl_int2.png",
+    "sha256": "ee7f859b71dbc7542711d7041c432214d756ae5f3cfe8b72c1e52ff19ca9b17e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/Elfgirl_win4.png",
+    "sha256": "8286ab1ded0f349a1f973b415bdb46cf3fbda30086a2028327decf2185e64d0e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/LINA2_UI.png",
+    "sha256": "8df1ff949b6baf752bc9262ceccb80033c599afc195044367119335611528c5d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/LINA_UI.png",
+    "sha256": "18918118a087e93ca9fc2775af72f32500ec40e21c2ecc9ca1e838da15abb217"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/勝利結算1.png",
+    "sha256": "11468c49dcb6213e4cc84d65b13388831cb3f9798f6ff5a8d3eab0fd3d19a209"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/勝利結算2.png",
+    "sha256": "5d9e7a2718bdd320d43bac88c46ff2b15a383b41dabf7f5e2e17ec121f65e838"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/勝利結算3.png",
+    "sha256": "117e9e4d336ebe44fd3e9b2d97f109afe7752c6b9d8225403bed5745e630d154"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/勝利結算4.png",
+    "sha256": "f825037d749df62a6bb972636dfc758a68a80a5b9a8b962f721c61b7d8b86d34"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/受傷4.png",
+    "sha256": "99c70090089e52cb8daffe2486d02e039c44239323b72ef4c604db5e0903349a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/射手血量25%以下.png",
+    "sha256": "f7bb90f687043935f5d133fb4de1a67262740799d355000837e56229ab0eded3"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭放傷害技能1.png",
+    "sha256": "ff5713a8bc733e5829269a78a9d8a771b8154a07e389c93972820e5d5e22ebe1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭放傷害技能2.png",
+    "sha256": "3f6789fd12295b4da278619d120a63fb8ef0f019635da79377698eb89b43a234"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭放傷害技能3.png",
+    "sha256": "b9a8799e7645405ddca06a0a405948ddafff58ae41df7415742b7a0ea18596ef"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭放傷害技能4.png",
+    "sha256": "1217554ffd39b5fbafb9db8dfd165c9826714a461205885999fbc1c1f7f82114"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭集氣1.png",
+    "sha256": "a9cd876d83df019c9a67dabf8267027a547c18e09d2bc7f2dd3113211ddd7d36"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭集氣2.png",
+    "sha256": "8e8e2ae612a0a393f84898bdfb1e7942b5b89c88eb7d69bfe94eef128748fc36"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭集氣3.png",
+    "sha256": "53deea4c135a5578533f1d12935083dc342cb6433fa06013c02095529fbead1a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/弓箭集氣4.png",
+    "sha256": "207eb7832ad24b7daaead4c549a0a2ca7e36217f6e125271122f19dcccd50f34"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士放傷害技能1.png",
+    "sha256": "adddb5be782de3f3175f332099152d77c2dd28e271955b5da180cdf58cef95ad"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士放傷害技能2.png",
+    "sha256": "c225b510fea09cb8868bb6be55bc9efa620b86c6fbd9f0ea2fb9d5eaa5a88e9b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士放傷害技能3.png",
+    "sha256": "d8999b978b9e188cfce3a47570c2990cb02f993b244bb93f62eb20ecccc49310"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士放傷害技能4.png",
+    "sha256": "9c50713fee9dec95940e471184d8827322a32305173ecc713a9249dc07e9fde0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士血量25%以下.png",
+    "sha256": "a12e74d41438df5fbdfb7f9e9d514fd92c8bf8ca57d8bd486a074064ecd61c21"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士集氣1.png",
+    "sha256": "9b078bdaed07e93e791a194c54077baff44ed8bb88ca8efde1689989d75b44be"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士集氣2.png",
+    "sha256": "6c00fd3ac0fb9ddf5f6ab348b238e77872c1e04dfe9b4182ab72b0d167338459"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士集氣3.png",
+    "sha256": "ed0760558619db7c36454b59da2d43aad04e378dd0c40f579aee98bf18ef737c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/戰士集氣4.png",
+    "sha256": "fd74d9784c4cc6d4d5a361d913f76d141a1fcdf3436635ce6c1e3f28506a8d32"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師放傷害技能1.png",
+    "sha256": "59ae0912b56c71f0d5e3af6563881d4fd4205f54f5d3a216cff70836201ca9d8"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師放傷害技能2.png",
+    "sha256": "ad6f501810da9aecfae6e0b74d15860ff13024a5368155e5b57f7dbc8b130e2a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師放傷害技能3.png",
+    "sha256": "def5a412b9bc6c2308d132e24a76b80627280e60a3be1d51dbd2420154fab0af"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師放傷害技能4.png",
+    "sha256": "169e5441c121da4b370644c14319ce87e68aa4ba9cd8a3ddffd323791e4a2bcd"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師血量25%.png",
+    "sha256": "4ac108a97989f8163d15956774a644f1ec5ba24a2850682a3425caba0520f99b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師集氣1.png",
+    "sha256": "efabd41081f471bd9a8a774209fc8f361b70ad5b268692f5aa0691d066dbcbf5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師集氣2.png",
+    "sha256": "3b2b7ba7bc00190823dd112dea318bf969341c861a99cb5f0d4c698f78f7a20b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師集氣3.png",
+    "sha256": "c4f4914e6ecd898a8333c4ad5cbb986bb19ea1530f26658027a6ff7569e8ea5f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос/法師集氣4.png",
+    "sha256": "4838c9f8606a3d451f998c06ccc4c33b26f2e94c6f3de366e4908524084d8368"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Призрачный лотос.outfit",
+    "sha256": "7738f7e297a903cf0811cbaf55be59d5702646e529b3fb3df559734460425139"
   },
   {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Сакура/CATCH1.png",
@@ -2156,6 +3668,174 @@
     "sha256": "6e0bc03c3b424ff6e36fed24d14c647ad44be2c8a89211a282864c456ed3d2e5"
   },
   {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/CATCH1.png",
+    "sha256": "d46a0d5c462f7d8049c7ab1aa297c2727aada99c52f1425d0afbdde74d085f3d"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/CATCH2.png",
+    "sha256": "2ca325c0536f9b09b26fa05d2bd0bc930b98115784696b567757b0058cba358f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/CATCH3.png",
+    "sha256": "93c9de1b7e810ed57cdd2c33dc1d1037f863176a506a343515480692ed3f2a2a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/Elfgirl_END.png",
+    "sha256": "110b775adaeef372a638bf3cf51b4ad1f74c7b6035ca01cc0f666034bc604243"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/Elfgirl_int2-2.png",
+    "sha256": "9906a200384132e64f713f4a288b1412d71c08991c398b36818aea08235144d5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/Elfgirl_int2.png",
+    "sha256": "5b58601644e8cb3bd4c7e08e67af2e7d29b8eba93f337ab78bc04cb36de42305"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/Elfgirl_win4.png",
+    "sha256": "7c0a09d35152f02c7915c435abd35ee02e54b199d2683c421befad2ffdbced27"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/LINA2_UI.png",
+    "sha256": "30fe36aa2e7ad173ba8c841d2afad1c19624f55cfe679d86c213e3f86a2b7dc1"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/LINA_UI.png",
+    "sha256": "6930d6b064cb46f53396fb0b99ce9d5d762146ee42e18215c936b23521efd0d2"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/勝利結算1.png",
+    "sha256": "7da45aaf37a030a1062ca656e1edad0e02d7b29c6582de6880934606dbb448c4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/勝利結算2.png",
+    "sha256": "ac85ac8a1f192e87b2aba2d0297962f70a4c7510f32e1f30b2c50d7c0209ef15"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/勝利結算3.png",
+    "sha256": "0b89d86be9e992b3cf4307fd2dddbd43ea63b5e327325abb23759d3607cb2a38"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/勝利結算4.png",
+    "sha256": "b1e24acce4c73f89e37471e1e7a3e2fd82868054fda01c16258ef095607a39d7"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/受傷4.png",
+    "sha256": "8b94eb123f727e7ea2b86fa37c7406b9ddbc51a5d2075f03f4bd00ff092fa464"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/射手血量25%以下.png",
+    "sha256": "902aa5d38c34a89e8a58bc102a119ff332947784b7a91856bd223a2efafae893"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭放傷害技能1.png",
+    "sha256": "454648a62fef2504641cc961824b049651e8b4362a427a8d48d13ff0eae87d7a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭放傷害技能2.png",
+    "sha256": "a6470f01a630dd5638b28c9b63210b722cd2139a42367f6762dd51f040e396c6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭放傷害技能3.png",
+    "sha256": "13d23d4f24a4d4ff7683a28076a2aa0a4551a881870ea242b31b2a845dd0a84f"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭放傷害技能4.png",
+    "sha256": "d4c33632c2d82407bc0ca6eaaae7ffd214cf9d56626218f32dda1dd86bb1bf10"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭集氣1.png",
+    "sha256": "b323aa1a699b4f32eb9b79673867b0ab3e9f5f8c8b0c968df94ca8cd1481943b"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭集氣2.png",
+    "sha256": "9ef01d9a0b1cb807c94ce1a6eff0936357615705c526da6c9c2a5b3efed1d998"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭集氣3.png",
+    "sha256": "35e6924e4daf0f547215109b01950cfeb8511d200cd039cf843736fcd45b2dc6"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/弓箭集氣4.png",
+    "sha256": "83fbde7d23b4b8b62a266762f0c92c74c2f838cec130b409242bda246d1bfd26"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士放傷害技能1.png",
+    "sha256": "f7521d4340c7037dc17a1bdd06975a0a4be233b28c48a6ec02b596190b3b3628"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士放傷害技能2.png",
+    "sha256": "abc77fe5ea8a2f5663d35efb473f38c4ac4e94e6d67ae7eaaf76d726dd407b44"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士放傷害技能3.png",
+    "sha256": "9329e6eeaadc502a746410109e22da82108c318ce26588b755a0dce4c8c81bd5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士放傷害技能4.png",
+    "sha256": "477dbf49943e6244eb0a0a7aef7d845df7f1ee230e89754e553578ae1647b0b5"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士血量25%以下.png",
+    "sha256": "06184b72de1a0b44e4e413c0c87c0a6d80bef93df03b4afb072fd2a27a53fd7e"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士集氣1.png",
+    "sha256": "b1b65c9fa43c71ca96eedc738c350989cd362b72c34f3d559bf4eed96b24ee73"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士集氣2.png",
+    "sha256": "3fb4ee1d1dc9267d35beecc7bb4a349c210ba990fac8748ad19d6cd8ba15342c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士集氣3.png",
+    "sha256": "db7f5ca6af1a46e9fdea2934eeac5fe546b3894be152b005e71ec0d86c23a91a"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/戰士集氣4.png",
+    "sha256": "13a067f7305dd5c610ad397cee75fbd9831424ef67c0576b78c43360c874afdf"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師放傷害技能1.png",
+    "sha256": "8357f204dece0f9549cc91bb0f28c9075eb0a832baab3730aed72b39fefc0fea"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師放傷害技能2.png",
+    "sha256": "02d717213ced48c791b75c48f4f1cface71352f92a613486378988d84c5d0db4"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師放傷害技能3.png",
+    "sha256": "c292461a9b25af6866cb75cefb99a917054d463a77be825bdafa2b244b293389"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師放傷害技能4.png",
+    "sha256": "eacb01820f62887c27ff574004517c4c81123ff947dbd9c1e3cd427efaedfc10"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師血量25%.png",
+    "sha256": "197a12501ae4b8565aae1e8109d8f68ecacabcb514be282950b1bd5eab9571ce"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師集氣1.png",
+    "sha256": "c02c3bdef8f2e65ec9a20fde16edccc0fd8f967ef6b25a742f1f9a4c2a40f3a0"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師集氣2.png",
+    "sha256": "e9af88dc878ee0e6bb4721f93cf64340dd3be3fd2417490f7ffbc090a9d900ba"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師集氣3.png",
+    "sha256": "a2812dd5eaee85c30faeb6bbb4aba0af9c1db5f40b10d3e8749def41809be687"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс/法師集氣4.png",
+    "sha256": "700ef22635480ed3c549ec6b3aac08517f4e5b1da82317d4ed4cadba9c9cd68c"
+  },
+  {
+    "path": "BepInEx/plugins/HeroineOutfits/outfits/Солнечный феникс.outfit",
+    "sha256": "2a0ae6f2da7d770de37b4d3700daa1ab67a338f378d32c8c5096647f87349e79"
+  },
+  {
     "path": "BepInEx/plugins/HeroineOutfits/outfits/Тень/CATCH1.png",
     "sha256": "056fc22f7059a5da612858fbd2dd6ff41beb22d46d37736c75c23d8a65d7813a"
   },
@@ -2492,6 +4172,10 @@
     "sha256": "5ae5676fe27ed4c289729ab90ab73df4e5fa2dffd89bfd0860432f01f522e264"
   },
   {
+    "path": "BepInEx/plugins/MenuHeroine/MenuHeroine.dll",
+    "sha256": "9e8895f28edf3565d5a963b1a9e317cc70fa79da00eb84a2e0ed5e5451709773"
+  },
+  {
     "path": "BepInEx/plugins/PortraitHairFix/H001.png",
     "sha256": "0e3db0db1702b5e5a41810cee869e779ce737f83103ed629179d0eb749c8a8a5"
   },
@@ -2513,7 +4197,7 @@
   },
   {
     "path": "BepInEx/plugins/SceneOutfits/assets/clothlut.bin",
-    "sha256": "8e8017a483839df916f8836628c497cd4f55ab650014919239fc02535ecc5a75"
+    "sha256": "0dbf860c17b2695b84b85ef32e8a3ee5d11e8f93af538c1b7ae1c541f84809de"
   },
   {
     "path": "BepInEx/plugins/SceneOutfits/assets/masks/CG02.png",
