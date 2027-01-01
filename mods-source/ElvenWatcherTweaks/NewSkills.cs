@@ -41,7 +41,7 @@ namespace ElvenWatcherTweaks
     {
         private const int Paralysis = 42, SlowDown = 23, GuardianShield = 125, BloodBuff = 105;
         private const int LifeBuff = 990200, CryBuff = 990210;
-        private static readonly int[] Price = { 3, 5, 7 };
+        internal static readonly int[] Price = { 3, 5, 7 };
 
         internal static ConfigEntry<bool> Enabled;
         internal static bool Ready; // the definitions are in place in this session
@@ -325,6 +325,7 @@ namespace ElvenWatcherTweaks
             _modifiers = new Dictionary<int, ModifierDefinition>(modifiers);
             MakeModifiers();
             SecondWind.MakeModifiers(_modifiers);
+            Surge.MakeModifiers(_modifiers);
             foreach (NewSkill skill in All)
             {
                 for (int i = 0; i < 3; i++)

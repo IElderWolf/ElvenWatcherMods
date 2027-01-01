@@ -116,7 +116,7 @@ namespace ElvenWatcherTweaks
 
         internal static NewSkill[] Staff()
         {
-            float[] nova = { 1.4f, 1.8f, 2.2f }, swarm = { 0.8f, 0.9f, 1f }, ball = { 0.55f, 0.7f, 0.85f }, meteor = { 4f, 5.5f, 7f }, ground = { 0.15f, 0.2f, 0.25f };
+            float[] nova = { 1.4f, 1.8f, 2.2f }, swarm = { 0.8f, 0.9f, 1f }, ball = { 0.55f, 0.7f, 0.85f }, meteor = { 4f, 5.5f, 7f }, ground = { 0.15f, 0.2f, 0.25f }, chain = { 1.5f, 1.9f, 2.3f }, shard = { 0.35f, 0.45f, 0.55f }, ice = { 0.5f, 0.65f, 0.8f }, reap = { 1.4f, 1.8f, 2.2f }, drain = { 0.15f, 0.2f, 0.25f };
             int[] stun = { 6, 8, 10 }, birds = { 6, 8, 10 }, burn = { 3, 4, 5 };
             return new[]
             {
@@ -147,6 +147,60 @@ namespace ElvenWatcherTweaks
                     Cooldown = new[] { 18f, 17f, 16f }, Sp = new[] { 40, 42, 44 }, Title = "Meteor",
                     Text = Each(i => "Call down a meteor at the cursor, up to " + Num(MeteorFar + " tiles") + " away. It deals DMG equal to " + Pct(meteor[i]) + " of " + Atk + ", inflicts " + Num("6 stacks") + " of " + NewSkills.Bad("Burn") + " and leaves " + NewSkills.Word("burning ground") + " for " + Num("5s") + ", dealing DMG equal to " + Pct(ground[i]) + " of " + Atk + " every " + Num("0.3s") + "."),
                     Change = (a, i) => MakeMeteor(a, meteor[i], ground[i])
+                },
+                new NewSkill
+                {
+                    Key = "EW_ChainLightning", Job = 3, Node = "魔法風暴", Picture = "能量引爆", Hue = 0.1f, Id = Chain.Id, Base = new[] { 465, 466, 467 },
+                    Cooldown = new[] { 8f, 7f, 6f }, Sp = new[] { 18, 20, 22 }, Title = "Chain Lightning",
+                    Text = Each(i => "A bolt deals DMG equal to " + Pct(chain[i]) + " of " + Atk + " and inflicts " + Num("3 stacks") + " of " + NewSkills.Bad("Paralysis") + ", then the lightning leaps to the nearest other enemy within " + Num(Chain.Far + " tiles") + ", up to " + Num(Chain.Leaps[i] + " times") + "."),
+                    Change = (a, i) => MakeChain(a, i, chain[i])
+                },
+                new NewSkill
+                {
+                    Key = "EW_FrozenOrb", Job = 3, Node = "魔法風暴", Picture = "冰凍導彈", Hue = 0.05f, Id = 990176, Base = new[] { 465, 466, 467 },
+                    Cooldown = new[] { 16f, 15f, 14f }, Sp = new[] { 34, 36, 38 }, Title = "Frozen Orb",
+                    Text = Each(i => "Send out a slow orb of ice that scatters " + Num(MoreArrows.Shards.ToString()) + " shards on its way; they seek out enemies. Each shard deals DMG equal to " + Pct(shard[i]) + " of " + Atk + " and inflicts " + Num("12 stacks") + " of " + NewSkills.Bad("Freeze") + ". At the end the orb bursts with the same force."),
+                    Change = (a, i) => { MakeBall(a); NewSkills.Nodes<InstantiateProjectileNode>(a).Single().ammoName = MoreArrows.IceOrb; NewSkills.Hit(a, shard[i]); NewSkills.AfterDamage(a, NewSkills.Donor(501, Freeze), 12, 0f); }
+                },
+                new NewSkill
+                {
+                    Key = "EW_Blizzard", Job = 3, Node = "魔法風暴", Picture = "魔法風暴PLUS", Hue = 0.9f, Id = 990179, Base = new[] { 465, 466, 467 },
+                    Cooldown = new[] { 20f, 19f, 18f }, Sp = new[] { 42, 44, 46 }, Title = "Blizzard",
+                    Text = Each(i => "Ice falls around the cursor for " + Num("4s") + ", up to " + Num(MeteorFar + " tiles") + " away: " + Num(MoreArrows.Flakes + " blasts") + ", each dealing DMG equal to " + Pct(ice[i]) + " of " + Atk + " and inflicting " + Num("10 stacks") + " of " + NewSkills.Bad("Freeze") + "."),
+                    Change = (a, i) => { MakeBlizzard(a); NewSkills.Hit(a, ice[i]); NewSkills.AfterDamage(a, NewSkills.Donor(501, Freeze), 10, 0f); }
+                },
+                new NewSkill
+                {
+                    Key = "EW_SoulReap", Job = 3, Node = "魔法風暴", Picture = "血祭", Hue = 0.8f, Id = 990182, Base = new[] { 465, 466, 467 },
+                    Cooldown = new[] { 12f, 11f, 10f }, Sp = new[] { 22, 24, 26 }, Title = "Soul Reap",
+                    Text = Each(i => "A wave passes through enemies, deals DMG equal to " + Pct(reap[i]) + " of " + Atk + " and heals you for " + Pct(drain[i]) + " of the damage dealt."),
+                    Change = (a, i) =>
+                    {
+                        Quicken(Cast(a).behaviourNodes, 1.5f);
+                        OnHit(a).behaviourNodes.OfType<AppendStrickenMoveRequestNode>().Single().fDist = 1f;
+                        NewSkills.Hit(a, reap[i]);
+                        foreach (SendDamageNode d in NewSkills.Nodes<SendDamageNode>(a))
+                        {
+                            d.openVampireCount = true;
+                            d.vampireSpellTarget = SpellGladiatorTarget.Owner;
+                            d.vampireAdjustment = AdjustmentFactor.Percent;
+                            d.vampirePercentValue = new SingleSpellArgument(drain[i]);
+                        }
+                    }
+                },
+                new NewSkill
+                {
+                    Key = Surge.Key, Job = 3, Node = "魔法風暴", Picture = "靈魂鏈接", Hue = 0.25f, Id = Surge.Id, Base = new[] { 468, 469, 470 },
+                    Cooldown = new[] { 30f, 28f, 26f }, Sp = new[] { 30, 30, 30 }, Title = "Arcane Surge",
+                    Text = Each(i => "Increases " + Atk + " by " + Pct(Surge.Attack[i]) + " and " + NewSkills.Word("ATK SPD") + " by " + Pct(Surge.Speed[i]) + ". Lasts " + Num(Surge.Lasts[i] + "s") + "."),
+                    Change = (a, i) => Surge.Change(a, i)
+                },
+                new NewSkill
+                {
+                    Key = ArcaneFlow.Key, Job = 3, Node = "魔法風暴", Picture = "吸精術", Hue = 0.3f, Id = ArcaneFlow.Id, Base = new[] { 468, 469, 470 }, Passive = true,
+                    Cooldown = new float[3], Sp = new int[3], Title = "Arcane Flow",
+                    Text = Each(i => Passive + "Every enemy slain by your hits restores " + Pct(ArcaneFlow.Gain[i]) + " of max " + NewSkills.Word("SP") + "."),
+                    Change = (a, i) => FrostShot.MakePassive(a)
                 },
                 new NewSkill
                 {
@@ -341,6 +395,39 @@ namespace ElvenWatcherTweaks
             a.sensorDefinitions.Add(fire);
         }
 
+        // The first hit is the bolt's own; every next one is a strike with a number one higher, so that the chain knows its length.
+        private static void MakeChain(AbilityDefinition a, int level, float hit)
+        {
+            List<BaseSpellAssemblyNode> nodes = Cast(a).behaviourNodes;
+            Quicken(nodes, 2f);
+            InstantiateProjectileNode bolt = nodes.OfType<InstantiateProjectileNode>().Single();
+            bolt.ammoName = MoreArrows.Bolt;
+            bolt.scale = 1.1f;
+            AbilitySensorDefinition first = OnHit(a);
+            first.behaviourNodes.RemoveAll(n => n is AppendStrickenMoveRequestNode);
+            NewSkills.Hit(a, hit);
+            NewSkills.AfterDamage(a, NewSkills.Donor(352, Paralysis), 3, 0f);
+            for (int i = 0; i < Chain.Leaps[level]; i++)
+            {
+                AbilitySensorDefinition next = NewSkills.Copy(first);
+                ((OnThisProjectileHitToEntityEventCondition)next.eventCondition).layer = i + 2;
+                a.sensorDefinitions.Add(next);
+            }
+        }
+
+        private static void MakeBlizzard(AbilityDefinition a)
+        {
+            List<BaseSpellAssemblyNode> nodes = Cast(a).behaviourNodes;
+            Quicken(nodes, 1.5f);
+            nodes.RemoveAll(n => n is AppendMoveRequestNode);
+            InstantiateProjectileNode cloud = nodes.OfType<InstantiateProjectileNode>().Single();
+            cloud.ammoName = MoreArrows.Cloud;
+            cloud.layer = 0;
+            cloud.scale = 0.01f; // only a place where the ice comes from
+            cloud.targetDist = MeteorFar;
+            OnHit(a).behaviourNodes.RemoveAll(n => n is AppendStrickenMoveRequestNode);
+        }
+
         // --- the cursor ---
 
         // From the heroine's hand to the cursor; with a gamepad, the aimed direction at a middle distance.
@@ -357,8 +444,8 @@ namespace ElvenWatcherTweaks
     // Projectiles of these skills: copies of the game's own with another way to fly.
     internal static class MoreArrows
     {
-        internal const int Crystal = 990302, Meteor = 990303, Falling = 990304, Landing = 990305, Orb = 990306, Discharges = 8;
-        private static readonly Dictionary<int, int> Plain = new Dictionary<int, int> { { Crystal, 185 }, { Meteor, 297 }, { Falling, 184 }, { Orb, 210 } };
+        internal const int Crystal = 990302, Meteor = 990303, Falling = 990304, Landing = 990305, Orb = 990306, Bolt = 990307, Strike = 990308, IceOrb = 990309, Cloud = 990310, Discharges = 8, Shards = 16, Flakes = 20;
+        private static readonly Dictionary<int, int> Plain = new Dictionary<int, int> { { Crystal, 185 }, { Meteor, 297 }, { Falling, 184 }, { Orb, 210 }, { Bolt, 208 }, { Strike, 247 }, { IceOrb, 210 }, { Cloud, 210 } };
 
         // After the arrows got their longer way.
         internal static void Make(Dictionary<int, ProjectileDefinition> all)
@@ -405,6 +492,41 @@ namespace ElvenWatcherTweaks
             steps.Add(new ProjectileWaitNode { duration = 0.1f });
             orb.sensorDefinitions.behaviourNodes = steps;
 
+            ProjectileDefinition bolt = made[Bolt];
+            bolt.isTriggerDisappear = true;
+            Nodes(bolt).RemoveAll(n => n is ProjectileInstantiateProjectileNode);
+            AppendProjectileMoveNode dart = Nodes(bolt).OfType<AppendProjectileMoveNode>().Single();
+            dart.fDist = 13f;
+            dart.duration = 0.5f;
+            Nodes(bolt).OfType<ProjectileWaitNode>().Single().duration = 0.5f;
+            made[Strike].maxHitCount = 1;
+
+            ProjectileDefinition ice = made[IceOrb];
+            ice.triggerSwitch = false;
+            AppendProjectileMoveNode drift = Nodes(ice).OfType<AppendProjectileMoveNode>().Single();
+            drift.useAniCurve = false;
+            drift.fDist = 9f;
+            drift.duration = Shards * 0.18f;
+            var turn = new List<BaseSpellAssemblyNode> { drift };
+            for (int i = 0; i < Shards; i++)
+            {
+                turn.Add(new ProjectileWaitNode { duration = 0.18f });
+                turn.Add(Around(child, 234, 0.9f, i * 137.5f % 360f, 0.3f, false));
+            }
+            turn.Add(Child(child, 354, 2.2f));
+            ice.sensorDefinitions.behaviourNodes = turn;
+
+            ProjectileDefinition cloud = made[Cloud];
+            cloud.triggerSwitch = false;
+            var fall = new List<BaseSpellAssemblyNode>();
+            for (int i = 0; i < Flakes; i++)
+            {
+                // spread evenly over the circle, in no visible order
+                fall.Add(Around(child, 354, 1.3f, i * 137.5f % 360f, 3.2f * Mathf.Sqrt((i * 7 % Flakes + 0.5f) / Flakes), true));
+                fall.Add(new ProjectileWaitNode { duration = 4f / Flakes });
+            }
+            cloud.sensorDefinitions.behaviourNodes = fall;
+
             foreach (KeyValuePair<int, ProjectileDefinition> p in made) { all[p.Key] = p.Value; }
         }
 
@@ -417,6 +539,16 @@ namespace ElvenWatcherTweaks
             n.layer = 1;
             n.scale = scale;
             n.cancelRotation = true;
+            return n;
+        }
+
+        private static ProjectileInstantiateProjectileNode Around(ProjectileInstantiateProjectileNode like, int ammo, float scale, float angle, float far, bool straight)
+        {
+            ProjectileInstantiateProjectileNode n = Child(like, ammo, scale);
+            n.targetProjectileRotateDirection = ProjectileRotateProjectileDirection.LocalRotation;
+            n.targetFireAngle = angle;
+            n.targetDist = far;
+            n.cancelRotation = straight;
             return n;
         }
 
@@ -456,7 +588,7 @@ namespace ElvenWatcherTweaks
     {
         private static void Prefix(InstantiateProjectileNode __instance, SpellSensorRunData nodeData)
         {
-            if (__instance.ammoName != MoreArrows.Meteor || nodeData.owner == null || Camera.main == null || nodeData._controlDashboard == null) { return; }
+            if ((__instance.ammoName != MoreArrows.Meteor && __instance.ammoName != MoreArrows.Cloud) || nodeData.owner == null || Camera.main == null || nodeData._controlDashboard == null) { return; }
             __instance.targetDist = MoreSkills.ToCursor(nodeData, MoreSkills.MeteorFar).magnitude;
         }
     }

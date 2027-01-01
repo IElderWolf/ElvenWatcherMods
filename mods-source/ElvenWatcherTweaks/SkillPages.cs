@@ -32,6 +32,8 @@ namespace ElvenWatcherTweaks
             internal Transform Box;
             internal GameObject Card;
             internal List<GameObject> Own = new List<GameObject>(), Names = new List<GameObject>();
+            internal List<NewSkill> Skills = new List<NewSkill>();
+            internal List<TextMeshProUGUI> Words = new List<TextMeshProUGUI>();
             internal int Pages { get { return 1 + (Own.Count + PerPage - 1) / PerPage; } }
         }
 
@@ -95,7 +97,8 @@ namespace ElvenWatcherTweaks
                 ((RectTransform)own[i].transform).anchoredPosition = place + new Vector2(0f, IconUp);
                 NewSkill skill = NewSkills.All.First(s => s.Key == own[i].abilityKey);
                 GameObject name = Text(_panel.remainPointText, pad.Box, skill.Key + "_name", 20f);
-                name.GetComponent<TextMeshProUGUI>().text = skill.Title + (skill.Passive ? "\n<size=75%>Passive</size>" : "");
+                pad.Skills.Add(skill);
+                pad.Words.Add(name.GetComponent<TextMeshProUGUI>());
                 var r = (RectTransform)name.transform;
                 r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
                 r.sizeDelta = new Vector2(StepX - 8f, 56f);
@@ -216,13 +219,31 @@ namespace ElvenWatcherTweaks
                 if (pad == null) { return; }
                 Wheel(pad);
                 int page = Mathf.Min(_page, pad.Pages - 1);
-                if (page > 0) { Locked(); }
+                if (page > 0) { Locked(); Prices(pad, page); }
                 if (page == _shownPage && _shownJob == _panel.skillTreePadIndex) { return; }
                 _shownPage = _page = page;
                 _shownJob = _panel.skillTreePadIndex;
                 Show(pad, page);
             }
             catch (Exception e) { Fail(e); }
+        }
+
+        // Under every icon: what the next level costs.
+        private static void Prices(Pad pad, int page)
+        {
+            for (int i = (page - 1) * PerPage; i < pad.Skills.Count && i < page * PerPage; i++)
+            {
+                NewSkill skill = pad.Skills[i];
+                SkillNodeContext node = pad.Handle.skillNodeContexts.Find(n => n.skillName == skill.Key);
+                string text = Label(skill, node == null ? 0 : node.level);
+                if (pad.Words[i].text != text) { pad.Words[i].text = text; }
+            }
+        }
+
+        internal static string Label(NewSkill skill, int level)
+        {
+            string price = level >= NewSkills.Price.Length ? "Max level" : "Cost: " + NewSkills.Price[level];
+            return skill.Title + "\n<size=75%>" + (skill.Passive ? "Passive  " : "") + "<color=#9BD46A>" + price + "</color></size>";
         }
 
         private static void Wheel(Pad pad)
@@ -319,6 +340,34 @@ namespace ElvenWatcherTweaks
             if (best == 0) { return false; }
             most = new Color((bestKey >> 16) / 255f, (bestKey >> 8 & 255) / 255f, (bestKey & 255) / 255f, 1f);
             return true;
+        }
+    }
+
+    // The game tells the price of a level only in a hint over the icon. Here it stands beside every level, for the game's skills too.
+    [HarmonyPatch(typeof(UpdateSkillTreePanelAppearanceSub), "UpdateSkillTreeAppearance")]
+    internal static class LevelPrices
+    {
+        private static bool _failed;
+
+        private static void Postfix(InventoryHandle handle)
+        {
+            if (_failed) { return; }
+            try
+            {
+                SkillTreeInventoryPanelHandle panel = handle.skillTreeInventoryPanelHandle;
+                PlayerProfileCmpt profile = NewSkillProgress.Profile;
+                if (profile == null || panel.informationHandle == null || string.IsNullOrEmpty(panel.informationContext.skillName)) { return; }
+                Dictionary<string, AbilityProgressionDefinition> defs = ExtraSkills.Defs(profile, panel.skillTreePadIndex);
+                AbilityProgressionDefinition def;
+                if (defs == null || !defs.TryGetValue(panel.informationContext.skillName, out def)) { return; }
+                List<SkillDescribeHandle> levels = panel.informationHandle.skillsDescribeHandles;
+                for (int i = 0; i < levels.Count && i < def.MaxLevel; i++)
+                {
+                    int price = def.GetUpgradeCostAtLevel(i + 1);
+                    if (levels[i] != null && levels[i].cost != null && price > 0 && levels[i].cost.text.StartsWith("CD:")) { levels[i].cost.text = "<color=#9BD46A>Cost:" + price + "</color> " + levels[i].cost.text; }
+                }
+            }
+            catch (Exception e) { _failed = true; Plugin.Log.LogWarning("Цены уровней не показаны: " + e.Message); }
         }
     }
 

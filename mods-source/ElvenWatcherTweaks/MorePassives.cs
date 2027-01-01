@@ -3,10 +3,13 @@ using System.Linq;
 using Battlefield;
 using Battlefield.AI.Node;
 using Battlefield.Appearance;
+using Battlefield.Movement;
+using Definition;
 using DriftMessage;
 using HarmonyLib;
 using Nekoko;
 using SpellSystem;
+using SpellSystem.Condition;
 using SpellSystem.Definition;
 using SpellSystem.Node;
 using UnityEngine;
@@ -119,6 +122,98 @@ namespace ElvenWatcherTweaks
         internal static bool Suffers(SpellContextContainerCmpt on) { return on != null && on.modifierContexts != null && on.modifierContexts.Any(c => Elements.Contains(c.spellNumber)); }
     }
 
+    // Staff: kills give SP back.
+    internal static class ArcaneFlow
+    {
+        internal const string Key = "EW_ArcaneFlow";
+        internal const int Id = 990188;
+        internal static readonly float[] Gain = { 0.04f, 0.06f, 0.08f };
+    }
+
+    // Staff: for a while, harder and faster.
+    internal static class Surge
+    {
+        internal const string Key = "EW_ArcaneSurge";
+        internal const int Id = 990185, Buff = 990270;
+        private const int Frenzy = 105;
+        internal static readonly float[] Attack = { 0.25f, 0.35f, 0.45f }, Speed = { 0.1f, 0.15f, 0.2f }, Lasts = { 10f, 12f, 14f };
+
+        internal static void MakeModifiers(Dictionary<int, ModifierDefinition> modifiers)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                ModifierDefinition m = NewSkills.Copy(modifiers[Frenzy]);
+                m.modifierNumber = Buff + i;
+                m.modifierTitle = "Arcane Surge " + (i + 1);
+                m.modifierDuration = Lasts[i];
+                ModifyStablePropertyNode speed = NewSkills.Property(m, StablePropertyKey.AttackSpeed), drain = NewSkills.Property(m, StablePropertyKey.StealHealth);
+                NewSkills.SetShare((SingleSpellArgument)speed.spellArgument, Speed[i]);
+                foreach (ModifierSensorDefinition s in m.sensorDefinitions) { s.behaviourNodes.Remove(drain); }
+                NewSkills.InsertAfter(m, speed, NewSkills.AttackShare(modifiers, Attack[i]));
+                modifiers[m.modifierNumber] = m;
+            }
+        }
+
+        // The gesture of Particle Burst, with this strength in place of its barrier.
+        internal static void Change(AbilityDefinition a, int i)
+        {
+            NewSkills.Nodes<ModifierCustomResetSecondCooldownNode>(a).Single().duration = 1f;
+            foreach (AbilitySensorDefinition s in a.sensorDefinitions) { s.behaviourNodes.RemoveAll(n => n is InstantiateProjectileNode); }
+            a.sensorDefinitions.RemoveAll(s => s.behaviourNodes.Any(n => n is SendDamageNode));
+            AddModifierNode gift = NewSkills.Nodes<AddModifierNode>(a).Single();
+            gift.modifierNumber = Buff + i;
+            gift.useCustomizeDuration = true;
+            gift.duration = Lasts[i];
+        }
+    }
+
+    // Staff: after a hit the lightning strikes the nearest enemy that it has not struck yet.
+    internal static class Chain
+    {
+        internal const int Id = 990173;
+        internal const float Far = 5f;
+        internal static readonly int[] Leaps = { 3, 4, 5 };
+        private static readonly HashSet<GladiatorCmpt> Struck = new HashSet<GladiatorCmpt>();
+
+        internal static void After(SpellSensorRunData data, GladiatorCmpt from, GladiatorCmpt to)
+        {
+            int level = data.spellContext == null ? -1 : data.spellContext.spellNumber - Id;
+            if (level < 0 || level > 2 || data.spellrequest == null) { return; }
+            int step = data.spellrequest.layer;
+            if (step == 1) { Struck.Clear(); }
+            Struck.Add(to);
+            if (step < 1 || step > Leaps[level]) { return; }
+            Vector3 here = to.GetCmpt<GolemAppearanceCmpt>().pivot.position;
+            List<GladiatorCmpt> all = SpellUtility.GetGladiatorByFactionFilter(from, data.battlefieldTransfer, FactionFilter.Enemy);
+            GladiatorCmpt next = null;
+            Vector2 way = Vector2.zero;
+            float best = Far;
+            try
+            {
+                foreach (GladiatorCmpt g in all)
+                {
+                    if (g == null || g.entity == null || g.faction == 2 || Struck.Contains(g) || !g.entity.gameObject.activeInHierarchy) { continue; }
+                    PropertyContainerCmpt p = g.GetCmpt<PropertyContainerCmpt>();
+                    GolemAppearanceCmpt look = g.GetCmpt<GolemAppearanceCmpt>();
+                    if (p == null || look == null || (p.gladiatorFlag & (GladiatorFlag.INVISIBLE | GladiatorFlag.Dead)) != 0 || p.currentUnstableProperty[UnstablePropertyKey.Health] <= 0f) { continue; }
+                    Vector2 d = look.pivot.position - here;
+                    if (d.magnitude >= best) { continue; }
+                    best = d.magnitude;
+                    next = g;
+                    way = d;
+                }
+            }
+            finally { GladiatorCmptListPool.Release(all); }
+            if (next == null) { return; }
+            new InstantiateProjectileNode
+            {
+                ammoName = MoreArrows.Strike, layer = step + 1, scale = 0.7f, stickOnTarget = false, locationReferType = LocationReferType.Target, spellTarget = SpellGladiatorTarget.Recipients,
+                targetCreateEffectLocationLocalType = CreateEffectLocationLocalType.VfxPoint, targetEffectOnGladiatorPoint = EffectOnGladiatorPoint.Center, targetXYPosition = new ProtoVector2 { x = way.x, y = way.y },
+                targetProjectileRotateDirection = ProjectileRotateDirection.LocalRotation, cancelRotation = true
+            }.Run(data);
+        }
+    }
+
     internal static class MoreRules
     {
         internal struct Hit
@@ -155,6 +250,17 @@ namespace ElvenWatcherTweaks
             if (mastery > 0 && Mastery.Suffers(to.GetCmpt<SpellContextContainerCmpt>())) { value *= 1f + Mastery.Bonus[mastery - 1]; }
         }
 
+        private static void Flow(SpellSensorRunData data, GladiatorCmpt her)
+        {
+            int level = FrostShot.Level(her.GetCmpt<SpellContextContainerCmpt>(), ArcaneFlow.Id);
+            if (level == 0) { return; }
+            PropertyContainerCmpt p = her.GetCmpt<PropertyContainerCmpt>();
+            float most = p.currentStableProperty[StablePropertyKey.MaxSkillPoint], now = p.currentUnstableProperty[UnstablePropertyKey.SkillPoint], gain = Mathf.Min(most - now, Mathf.Round(most * ArcaneFlow.Gain[level - 1]));
+            if (gain < 1f) { return; }
+            p.currentUnstableProperty[UnstablePropertyKey.SkillPoint] = now + gain;
+            SpellUtility.ShowDriftText(data, her, DriftMessageType.SkillPoint, gain);
+        }
+
         internal static void After(SpellSensorRunData data, PropertyContainerCmpt target, Hit hit)
         {
             if (!NewSkills.Ready || data == null || data.owner == null || target == null || target.entity == null) { return; }
@@ -162,6 +268,10 @@ namespace ElvenWatcherTweaks
             if (to == null) { return; }
             float health = target.currentUnstableProperty[UnstablePropertyKey.Health];
             if (to.isPlayer) { SecondWind.After(data, target, to, health); return; }
+            GladiatorCmpt from = data.owner.GetCmpt<GladiatorCmpt>();
+            if (from == null || !from.isPlayer) { return; }
+            Chain.After(data, from, to);
+            if (hit.Health > 0f && health <= 0f && OpenWounds.CanBleed(target)) { Flow(data, from); }
             if (hit.Kill == 0 || hit.Health <= 0f || health > 0f) { return; }
             PropertyContainerCmpt her = data.owner.GetCmpt<PropertyContainerCmpt>();
             float most = her.currentStableProperty[StablePropertyKey.MaxHealth], now = her.currentUnstableProperty[UnstablePropertyKey.Health], heal = Mathf.Min(most - now, Mathf.Round(most * Executioner.Heal[hit.Kill - 1]));

@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.31.1.0")]
+[assembly: AssemblyVersion("1.32.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.31.1")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.32.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -131,7 +131,7 @@ namespace ElvenWatcherTweaks
             typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
             typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
             typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
-            typeof(MoreHit), typeof(MoreCrit), typeof(RainAim), typeof(MeteorAim), typeof(LeapAim), typeof(LongChoice)
+            typeof(MoreHit), typeof(MoreCrit), typeof(RainAim), typeof(MeteorAim), typeof(LeapAim), typeof(LongChoice), typeof(LevelPrices)
         };
 
         internal static float ExpFactor { get { return ExpEnabled.Value ? ExpMultiplier.Value : 1f; } }
