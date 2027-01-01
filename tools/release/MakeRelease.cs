@@ -7,83 +7,118 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-// Builds ElvenWatcherMods-Installer.zip for the launcher. SHA256SUMS.txt inside base.zip lists every file of the release; small files
-// come from base.zip, the large pictures from the game folder, and each one has to match its checksum.
-static class MakeRelease
+// Builds the files of a release from the installed mods, in the form the launcher 1.2 understands:
+// the whole set, and a small package with what has changed since the release before.
+internal static class MakeRelease
 {
-    const string Root = "ElvenWatcherMods/", Manual = "manual/", Name = "ElvenWatcherMods-Installer.zip";
-
-    static string Hex(byte[] h) { return BitConverter.ToString(h).Replace("-", "").ToLowerInvariant(); }
+    const string Tag = "v1.5.0", From = "v1.4.0", Root = "ElvenWatcherMods/", Manual = "manual/", Name = "ElvenWatcherMods-Installer.zip", Delta = "ElvenWatcherMods-from-" + From + ".zip";
 
     static int Main(string[] args)
     {
         try { Console.OutputEncoding = Encoding.UTF8; } catch { }
         bool quiet = args.Length > 0;
         int code = 1;
-        try { code = Run(quiet ? args[0] : Path.GetDirectoryName(Path.GetDirectoryName(typeof(MakeRelease).Assembly.Location)), !quiet); }
+        string here = Path.GetDirectoryName(typeof(MakeRelease).Assembly.Location);
+        try { code = Run(here, quiet ? args[0] : Path.GetDirectoryName(here), !quiet); }
         catch (Exception e) { Console.WriteLine("Ошибка: " + e.Message); }
         if (!quiet) { Console.WriteLine("Нажмите Enter, чтобы закрыть окно."); Console.ReadLine(); }
         return code;
     }
 
-    static int Run(string game, bool open)
+    static string Hex(byte[] b) { return BitConverter.ToString(b).Replace("-", "").ToLowerInvariant(); }
+    static bool Config(string p) { return p.StartsWith("BepInEx/config/", StringComparison.OrdinalIgnoreCase); }
+    static string Quote(string s)
     {
-        string here = Path.GetDirectoryName(typeof(MakeRelease).Assembly.Location), dir = Path.Combine(here, "v1.4.0");
+        var b = new StringBuilder("\"");
+        foreach (char c in s) { if (c == '"' || c == '\\') { b.Append('\\').Append(c); } else if (c < ' ') { b.AppendFormat("\\u{0:x4}", (int)c); } else { b.Append(c); } }
+        return b.Append('"').ToString();
+    }
+
+    static string Pack(ZipArchive to, string name, Stream from, bool squeeze)
+    {
+        using (from)
+        using (Stream into = to.CreateEntry(name, squeeze ? CompressionLevel.Optimal : CompressionLevel.NoCompression).Open())
+        using (var h = SHA256.Create())
+        {
+            var b = new byte[1 << 20];
+            int n;
+            while ((n = from.Read(b, 0, b.Length)) > 0) { h.TransformBlock(b, 0, n, null, 0); into.Write(b, 0, n); }
+            h.TransformFinalBlock(b, 0, 0);
+            return Hex(h.Hash);
+        }
+    }
+
+    static Stream Text(string s) { return new MemoryStream(new UTF8Encoding(false).GetBytes(s)); }
+
+    static void Sum(string file)
+    {
+        using (var h = SHA256.Create())
+        using (var f = File.OpenRead(file)) { File.WriteAllText(file + ".sha256", Hex(h.ComputeHash(f)) + "  " + Path.GetFileName(file) + "\n", new UTF8Encoding(false)); }
+    }
+
+    static int Run(string here, string game, bool open)
+    {
         if (!File.Exists(Path.Combine(game, "Elven Watcher.exe"))) { throw new Exception("Папка ElvenWatcherMods-release должна лежать в папке игры."); }
+        string dir = Path.Combine(here, Tag);
         Directory.CreateDirectory(dir);
-        string zip = Path.Combine(dir, Name), part = zip + ".part";
-        var bad = new List<string>();
+        string zip = Path.Combine(dir, Name), small = Path.Combine(dir, Delta), plan = Path.Combine(dir, "ElvenWatcherMods-delta.json");
+        foreach (string f in new[] { zip, small, plan, zip + ".sha256", small + ".sha256" }) { if (File.Exists(f)) { File.Delete(f); } }
+        var sums = new List<KeyValuePair<string, string>>();
+        var changed = new List<string>();
+        var same = new List<KeyValuePair<string, string>>();
+        var before = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        string partZip = zip + ".part", partSmall = small + ".part";
         using (var data = ZipFile.OpenRead(Path.Combine(here, "base.zip")))
         {
-            var sums = new List<KeyValuePair<string, string>>();
-            using (var r = new StreamReader(data.GetEntry("SHA256SUMS.txt").Open(), Encoding.UTF8))
+            using (var r = new StreamReader(data.GetEntry("before.txt").Open(), Encoding.UTF8))
             {
                 string line;
-                while ((line = r.ReadLine()) != null) { if (line.Length > 66) { sums.Add(new KeyValuePair<string, string>(line.Substring(66), line.Substring(0, 64))); } }
+                while ((line = r.ReadLine()) != null) { if (line.Length > 66) { before[line.Substring(66)] = line.Substring(0, 64); } }
             }
-            using (var outer = new ZipArchive(File.Create(part), ZipArchiveMode.Create))
+            var list = new SortedSet<string>(before.Keys, StringComparer.Ordinal);
+            string own = Path.Combine(game, "BepInEx", "plugins", "ElvenWatcherTweaks");
+            foreach (string f in Directory.GetFiles(own)) { if (f.EndsWith(".cs") || f.EndsWith(".dll")) { list.Add("BepInEx/plugins/ElvenWatcherTweaks/" + Path.GetFileName(f)); } }
+            using (var full = new ZipArchive(File.Create(partZip), ZipArchiveMode.Create))
+            using (var less = new ZipArchive(File.Create(partSmall), ZipArchiveMode.Create))
             {
-                int done = 0;
-                foreach (var item in sums)
+                foreach (ZipArchiveEntry e in data.Entries)
                 {
-                    ZipArchiveEntry small = data.GetEntry(item.Key);
-                    string file = small != null || !item.Key.StartsWith(Manual, StringComparison.Ordinal) ? null : Path.Combine(game, item.Key.Substring(Manual.Length).Replace('/', Path.DirectorySeparatorChar));
-                    if (small == null && (file == null || !File.Exists(file))) { bad.Add(item.Key + " — нет файла"); continue; }
-                    ZipArchiveEntry to = outer.CreateEntry(Root + item.Key, small != null ? CompressionLevel.Optimal : CompressionLevel.NoCompression);
-                    using (Stream from = small != null ? small.Open() : File.OpenRead(file))
-                    using (Stream into = to.Open())
-                    using (var h = SHA256.Create())
-                    {
-                        var b = new byte[1 << 20];
-                        int n;
-                        while ((n = from.Read(b, 0, b.Length)) > 0) { h.TransformBlock(b, 0, n, null, 0); into.Write(b, 0, n); }
-                        h.TransformFinalBlock(b, 0, 0);
-                        if (Hex(h.Hash) != item.Value) { bad.Add(item.Key + " — файл изменён"); }
-                    }
-                    if (++done % 100 == 0) { Console.WriteLine(done + " из " + sums.Count); }
+                    if (e.FullName != "before.txt") { sums.Add(new KeyValuePair<string, string>(e.FullName, Pack(full, Root + e.FullName, e.Open(), true))); }
                 }
-                using (Stream from = data.GetEntry("SHA256SUMS.txt").Open())
-                using (Stream into = outer.CreateEntry(Root + "SHA256SUMS.txt").Open()) { from.CopyTo(into); }
+                int done = 0;
+                foreach (string path in list)
+                {
+                    if (Config(path)) { continue; } // settings of a new player come from base.zip, not from this computer
+                    string file = Path.Combine(game, path.Replace('/', Path.DirectorySeparatorChar));
+                    if (!File.Exists(file))
+                    {
+                        if (path.EndsWith(".cs") || path.EndsWith(".before")) { continue; }
+                        throw new Exception("нет файла " + path);
+                    }
+                    string hash = Pack(full, Root + Manual + path, File.OpenRead(file), path.EndsWith(".cs") || path.EndsWith(".dll")), old;
+                    sums.Add(new KeyValuePair<string, string>(Manual + path, hash));
+                    if (!before.TryGetValue(path, out old) || old != hash) { changed.Add(path); Pack(less, Root + Manual + path, File.OpenRead(file), true); }
+                    else if (!path.EndsWith(".cs") && !path.EndsWith(".before")) { same.Add(new KeyValuePair<string, string>(path, hash)); }
+                    if (++done % 200 == 0) { Console.WriteLine(done + " из " + list.Count); }
+                }
+                if (changed.Count == 0) { throw new Exception("ничего не изменилось после " + From); }
+                string snap = "[\n" + string.Join(",\n", sums.Where(s => s.Key.StartsWith(Manual)).Select(s => "  {\n    \"path\": " + Quote(s.Key.Substring(Manual.Length)) + ",\n    \"sha256\": \"" + s.Value + "\"\n  }").ToArray()) + "\n]\n";
+                sums.Add(new KeyValuePair<string, string>("MODS-SNAPSHOT.json", Pack(full, Root + "MODS-SNAPSHOT.json", Text(snap), true)));
+                Pack(full, Root + "SHA256SUMS.txt", Text(string.Concat(sums.Select(s => s.Value + "  " + s.Key + "\n").ToArray())), true);
             }
         }
-        if (bad.Count > 0)
-        {
-            File.Delete(part);
-            Console.WriteLine("Не совпали файлы (" + bad.Count + "), установщик не собран:");
-            foreach (string s in bad.Take(30)) { Console.WriteLine("  " + s); }
-            return 2;
-        }
-        if (File.Exists(zip)) { File.Delete(zip); }
-        File.Move(part, zip);
-        string sum;
-        using (var h = SHA256.Create()) using (var f = File.OpenRead(zip)) { sum = Hex(h.ComputeHash(f)); }
-        File.WriteAllText(zip + ".sha256", sum + "  " + Name + "\n", new UTF8Encoding(false));
+        File.Move(partZip, zip);
+        File.Move(partSmall, small);
+        Sum(zip);
+        Sum(small);
+        File.WriteAllText(plan, "{\"baseTag\": \"" + From + "\", \"targetTag\": \"" + Tag + "\", \"archive\": \"" + Delta + "\", \"unchanged\": {" + string.Join(", ", same.Select(s => Quote(s.Key) + ": \"" + s.Value + "\"").ToArray()) + "}}", new UTF8Encoding(false));
         File.Copy(Path.Combine(here, "ElvenWatcherLauncher.exe"), Path.Combine(dir, "ElvenWatcherLauncher.exe"), true);
+        Console.WriteLine("Изменилось после " + From + ": " + changed.Count + " файлов, пакет обновления " + (new FileInfo(small).Length / 1048576.0).ToString("0.0") + " МБ.");
         Console.WriteLine("Готово: " + dir);
-        Console.WriteLine("Перетащите три файла из этой папки на открывшуюся страницу GitHub, дождитесь загрузки и нажмите Publish release.");
+        Console.WriteLine("Перетащите все шесть файлов из этой папки на открывшуюся страницу GitHub, дождитесь загрузки и нажмите Publish release.");
         if (open)
         {
-            try { Process.Start(new ProcessStartInfo("https://github.com/IElderWolf/ElvenWatcherMods/releases/new?tag=v1.4.0&target=tweaks-1.29-sprites&title=" + Uri.EscapeDataString("Elven Watcher Mods v1.4.0")) { UseShellExecute = true }); } catch { }
+            try { Process.Start(new ProcessStartInfo("https://github.com/IElderWolf/ElvenWatcherMods/releases/new?tag=" + Tag + "&target=tweaks-1.29-sprites&title=" + Uri.EscapeDataString("Elven Watcher Mods " + Tag)) { UseShellExecute = true }); } catch { }
             try { Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true }); } catch { }
         }
         return 0;
