@@ -71,10 +71,18 @@ namespace ElvenWatcherTweaks
             return arrow ? Level(data.owner.GetCmpt<SpellContextContainerCmpt>(), first) : 0;
         }
 
+        // Asked for every hit in a battle, so without making garbage.
+        internal static bool Has(SpellContextContainerCmpt on, HashSet<int> any)
+        {
+            if (on == null || on.modifierContexts == null) { return false; }
+            foreach (SpellContext c in on.modifierContexts) { if (any.Contains(c.spellNumber)) { return true; } }
+            return false;
+        }
+
         internal static bool IsSlowed(PropertyContainerCmpt target)
         {
             SpellContextContainerCmpt on = target == null ? null : target.GetCmpt<SpellContextContainerCmpt>();
-            return on != null && on.modifierContexts != null && on.modifierContexts.Any(c => Slowed.Contains(c.spellNumber));
+            return Has(on, Slowed);
         }
 
         private static readonly Dictionary<int, AddModifierNode> Nodes = new Dictionary<int, AddModifierNode>();

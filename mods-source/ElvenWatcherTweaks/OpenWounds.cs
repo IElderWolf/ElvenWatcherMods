@@ -70,7 +70,12 @@ namespace ElvenWatcherTweaks
         private static readonly AddModifierNode One = Node(Bleed, 1, true, SpellGladiatorTarget.Recipients), All = Node(Bleed, Full, false, SpellGladiatorTarget.Recipients);
         private static readonly AddModifierNode[] Gift = { Node(Might, 1, false, SpellGladiatorTarget.Owner), Node(Might + 1, 1, false, SpellGladiatorTarget.Owner), Node(Might + 2, 1, false, SpellGladiatorTarget.Owner) };
 
-        internal static SpellContext On(SpellContextContainerCmpt who, int number) { return who == null || who.modifierContexts == null ? null : who.modifierContexts.FirstOrDefault(c => c.spellNumber == number); }
+        internal static SpellContext On(SpellContextContainerCmpt who, int number)
+        {
+            if (who == null || who.modifierContexts == null) { return null; }
+            foreach (SpellContext c in who.modifierContexts) { if (c.spellNumber == number) { return c; } }
+            return null;
+        }
 
         // Trees, ore and other things that only yield materials do not bleed.
         internal static bool CanBleed(PropertyContainerCmpt target)

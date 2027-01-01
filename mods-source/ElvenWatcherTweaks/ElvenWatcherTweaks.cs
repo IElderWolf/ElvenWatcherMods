@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.32.0.0")]
+[assembly: AssemblyVersion("1.33.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.32.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.33.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -103,6 +103,10 @@ namespace ElvenWatcherTweaks
             SpecimenLuck.Bind(Config);
             Workbenches.Bind(Config);
             Spawns.Bind(Config);
+            Calm.Bind(Config);
+            _painter = gameObject.AddComponent<Painter>();
+            _painter.Draw = DrawGui;
+            _painter.enabled = false;
             _editor = new PartnerEditor(Toast);
             _apText = _apValue.Value.ToString();
             _capText = PartnerCap.Value.ToString();
@@ -140,8 +144,11 @@ namespace ElvenWatcherTweaks
 
         internal static int LootFactor { get { return LootEnabled.Value ? LootMultiplier.Value : 1; } }
 
+        private Painter _painter;
+
         private void Update()
         {
+            Calm.Tick();
             SkillLook.Tick();
             SkillPages.Tick();
             IInputSystem input = UnityInput.Current;
@@ -164,6 +171,8 @@ namespace ElvenWatcherTweaks
                 FreezeTimer.Value = !FreezeTimer.Value;
                 Toast(FreezeTimer.Value ? "Таймер экспедиции остановлен" : "Таймер экспедиции идёт");
             }
+            bool seen = Seen;
+            if (_painter.enabled != seen) { _painter.enabled = seen; }
         }
 
         private void SetPassive(bool passive)
@@ -204,12 +213,22 @@ namespace ElvenWatcherTweaks
 
         public static float GameScale() { return UiScale; }
 
-        private void OnGUI()
+        private static bool PassiveNow { get { return Companions.Passive && Companions.Battle != null && Companions.Battle.isOpen; } }
+
+        // Whether there is anything to draw. The old strip of skills is drawn here only when the one in the game's own panel failed.
+        private bool Seen
+        {
+            get
+            {
+                return _open || _editor.Open || ForgeShown || Time.unscaledTime < _toastUntil || PassiveNow
+                    || (ExtraBar.Failed && !_barFailed && ExtraSkills.Enabled.Value && Companions.Battle != null && Companions.Battle.isOpen);
+            }
+        }
+
+        private void DrawGui()
         {
             bool toast = Time.unscaledTime < _toastUntil;
-            bool passive = Companions.Passive && Companions.Battle != null && Companions.Battle.isOpen;
-            bool map = ExtraSkills.Enabled.Value && Companions.Battle != null && Companions.Battle.isOpen;
-            if (!_open && !toast && !_editor.Open && !passive && !map && !ForgeShown) { return; }
+            bool passive = PassiveNow;
             float s = UiScale;
             Matrix4x4 old = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));

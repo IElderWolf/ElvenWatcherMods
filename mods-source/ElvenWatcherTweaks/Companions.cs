@@ -19,12 +19,17 @@ namespace ElvenWatcherTweaks
 
         private static BattlefieldTransferCmpt _battle;
         private static bool _armed;
+        private static float _nextSearch;
 
         internal static BattlefieldTransferCmpt Battle
         {
             get
             {
-                if (_battle == null) { _battle = Object.FindObjectOfType<BattlefieldTransferCmpt>(true); }
+                if (_battle == null && Time.unscaledTime >= _nextSearch)
+                {
+                    _nextSearch = Time.unscaledTime + 1f; // the search goes through the whole scene
+                    _battle = Object.FindObjectOfType<BattlefieldTransferCmpt>(true);
+                }
                 return _battle;
             }
         }

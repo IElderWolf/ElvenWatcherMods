@@ -45,6 +45,9 @@ namespace ElvenWatcherTweaks
         private static Sprite _have, _lack, _tick, _paw, _noPaw;
         private static float _nextLook, _unit;
         private static string _shown;
+        private static int _settle; // how many more times the letters are laid out anew while the panel unfolds
+        private static Canvas _canvas;
+        private static Vector3 _mouse;
         private static Slot _hintOf;
 
         internal static void Bind(ConfigFile config)
@@ -60,10 +63,10 @@ namespace ElvenWatcherTweaks
                 && (progress.state == ExpeditionStateId.Battle || progress.state == ExpeditionStateId.BattleIntroCinematic);
             if (!on) { if (_root != null && _root.activeSelf) { _root.SetActive(false); } return; }
             if (_root == null || _panel != panel) { Build(panel); }
-            if (!_root.activeSelf) { _root.SetActive(true); _nextLook = 0f; }
+            if (!_root.activeSelf) { _root.SetActive(true); _nextLook = 0f; _settle = 8; }
             if (Time.unscaledTime >= _nextLook)
             {
-                _nextLook = Time.unscaledTime + 0.5f;
+                _nextLook = Time.unscaledTime + (_settle > 0 ? 0.5f : 1f);
                 Place(panel);
                 Fill(List(table, progress, defs));
             }
@@ -147,9 +150,11 @@ namespace ElvenWatcherTweaks
         private static void Fill(List<Entry> list)
         {
             string now = string.Join(",", list.Select(e => e.Number + (e.Lacks ? "-" : "+") + (e.Caught ? "c" : "") + (e.Icon != null ? "i" : "") + e.Title).ToArray()) + Paws.Value;
-            if (now == _shown && _header.gameObject.activeInHierarchy) { _header.ForceMeshUpdate(true); if (_second.gameObject.activeSelf) { _second.ForceMeshUpdate(true); } }
+            if (now == _shown && _settle > 0 && _header.gameObject.activeInHierarchy) { _settle--; _header.ForceMeshUpdate(true); if (_second.gameObject.activeSelf) { _second.ForceMeshUpdate(true); } }
             if (now == _shown || _unit <= 0f) { return; }
             _shown = now;
+            _settle = 8;
+            _canvas = null;
             float u = _unit, size = 30f * u, step = 33f * u, line = 17f * u;
             int lacks = list.Count(e => e.Lacks);
             _header.gameObject.SetActive(list.Count > 0);
@@ -199,10 +204,12 @@ namespace ElvenWatcherTweaks
         // The name of the monster under the cursor, to the left of its picture.
         private static void Hint()
         {
+            if (_canvas != null && Input.mousePosition == _mouse) { return; }
+            _mouse = Input.mousePosition;
             Slot over = null;
-            Canvas canvas = _root.GetComponentInParent<Canvas>();
+            Canvas canvas = _canvas = _canvas != null ? _canvas : _root.GetComponentInParent<Canvas>();
             Camera eye = canvas == null || canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
-            foreach (Slot s in Slots) { if (s.Title != null && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)s.Root.transform, Input.mousePosition, eye)) { over = s; break; } }
+            foreach (Slot s in Slots) { if (s.Title != null && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)s.Root.transform, _mouse, eye)) { over = s; break; } }
             bool visible = over != null && !string.IsNullOrEmpty(over.Title);
             if (_hint.gameObject.activeSelf != visible) { _hint.gameObject.SetActive(visible); }
             if (!visible) { _hintOf = null; return; }

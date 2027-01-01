@@ -42,7 +42,7 @@ namespace ElvenWatcherTweaks
         private static GameObject _pager, _title;
         private static TextMeshProUGUI _number, _titleText;
         private static int _page, _shownPage = -1, _shownJob = -1;
-        private static float _turned;
+        private static float _turned, _nextWords;
         private static bool _failed;
 
         internal static void Build(InventoryHandle bag)
@@ -54,6 +54,7 @@ namespace ElvenWatcherTweaks
                 _panel = bag.skillTreeInventoryPanelHandle;
                 _page = 0;
                 _shownPage = _shownJob = -1;
+                _groups = null;
                 Pads.Clear();
                 Transform window = _panel.advancedTierGateCg.transform.parent;
                 Color paper;
@@ -214,13 +215,15 @@ namespace ElvenWatcherTweaks
             if (_failed || _panel == null || _pager == null) { return; }
             try
             {
+                if (!Open) { return; }
                 Pad pad = Now;
                 if (_pager.activeSelf != (pad != null)) { _pager.SetActive(pad != null); }
                 if (pad == null) { return; }
                 Wheel(pad);
                 int page = Mathf.Min(_page, pad.Pages - 1);
-                if (page > 0) { Locked(); Prices(pad, page); }
+                if (page > 0 && Time.unscaledTime >= _nextWords) { _nextWords = Time.unscaledTime + 0.1f; Locked(); Prices(pad, page); }
                 if (page == _shownPage && _shownJob == _panel.skillTreePadIndex) { return; }
+                _nextWords = 0f;
                 _shownPage = _page = page;
                 _shownJob = _panel.skillTreePadIndex;
                 Show(pad, page);
@@ -244,6 +247,20 @@ namespace ElvenWatcherTweaks
         {
             string price = level >= NewSkills.Price.Length ? "Max level" : "Cost: " + NewSkills.Price[level];
             return skill.Title + "\n<size=75%>" + (skill.Passive ? "Passive  " : "") + "<color=#9BD46A>" + price + "</color></size>";
+        }
+
+        // The window is never switched off, it only turns transparent.
+        private static CanvasGroup[] _groups;
+
+        private static bool Open
+        {
+            get
+            {
+                if (!_pager.transform.parent.gameObject.activeInHierarchy) { return false; }
+                if (_groups == null || _groups.Length == 0 || _groups[0] == null) { _groups = _pager.transform.parent.GetComponentsInParent<CanvasGroup>(true); }
+                foreach (CanvasGroup g in _groups) { if (g != null && g.alpha < 0.01f) { return false; } }
+                return true;
+            }
         }
 
         private static void Wheel(Pad pad)

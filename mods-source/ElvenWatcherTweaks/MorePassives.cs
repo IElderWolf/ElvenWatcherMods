@@ -119,7 +119,7 @@ namespace ElvenWatcherTweaks
         internal static readonly float[] Bonus = { 0.15f, 0.2f, 0.3f };
         private static readonly HashSet<int> Elements = new HashSet<int> { 1, 2, 11, 23, 42, 43, 52, 88, 269, 270, FrostShot.Frost };
 
-        internal static bool Suffers(SpellContextContainerCmpt on) { return on != null && on.modifierContexts != null && on.modifierContexts.Any(c => Elements.Contains(c.spellNumber)); }
+        internal static bool Suffers(SpellContextContainerCmpt on) { return FrostShot.Has(on, Elements); }
     }
 
     // Staff: kills give SP back.

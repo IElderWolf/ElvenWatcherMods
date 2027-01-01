@@ -39,6 +39,7 @@ namespace ElvenWatcherTweaks
             internal readonly SpellGuiContext Context = new SpellGuiContext { extraAbilityNumbers = new List<int>() };
             internal Color Plain;
             internal string Named;
+            internal KeyCode Code;
         }
 
         private static GameObject _root;
@@ -68,7 +69,7 @@ namespace ElvenWatcherTweaks
             Place();
 
             SpellContextContainerCmpt spells = player == null ? null : player.GetCmpt<SpellContextContainerCmpt>();
-            if (Time.unscaledTime >= _next) { _next = Time.unscaledTime + 0.5f; FindWaiting(battle); }
+            if (Time.unscaledTime >= _next) { _next = Time.unscaledTime + 1f; FindWaiting(battle); }
             for (int i = 0; i < Cells.Count; i++)
             {
                 Cell c = Cells[i];
@@ -90,8 +91,8 @@ namespace ElvenWatcherTweaks
                 if (c.Handle.icon.color != colour) { c.Handle.icon.color = colour; }
                 bool visible = spell != null || pale != null;
                 if (c.Handle.icon.gameObject.activeSelf != visible) { c.Handle.icon.gameObject.SetActive(visible); }
-                string key = ExtraSkillsWindow.KeyName(ExtraSkills.Keys[i].Value);
-                if (c.Key != null && c.Named != key) { c.Key.text = c.Named = key; }
+                KeyCode key = ExtraSkills.Keys[i].Value;
+                if (c.Key != null && (c.Named == null || c.Code != key)) { c.Code = key; c.Key.text = c.Named = ExtraSkillsWindow.KeyName(key); }
             }
         }
 
