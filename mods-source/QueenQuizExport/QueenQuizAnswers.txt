@@ -1,0 +1,901 @@
+﻿Вопросов: 100. Языки в таблицах: 狀況/位置, TW, CH, EN, JP, KO, RU, 類型, CG流程, 備註, 氣氛備註, 說話的人, , 應用階段
+
+QA12 [EN] S[C]C[15]What does the Queen hate doing most after waking up？
+  >>> Opening the bed curtains
+      Brushing her hair
+      Wiping her face
+QA12 [RU] QA15
+  >>> QA16
+      QA17
+      QA18
+
+QA22 [EN] S[C]C[15]What does the Queen hate encountering most when she wakes up？
+      Cold water
+      Messy hair in the mirror
+  >>> Having to put on her own shoes
+QA22 [RU] QA25
+      QA26
+      QA27
+  >>> QA28
+
+QA32 [EN] S[C]C[15]What does the Queen want someone to do for her before she falls asleep？
+      Soothe her to sleep
+  >>> Tuck a blanket over her
+      Play the guqin to lull her to sleep
+QA32 [RU] QA35
+      QA36
+  >>> QA37
+      QA38
+
+QA42 [EN] S[C]C[15]How does the Queen want to eat breakfast？
+      Slowly eat by herself with a spoon
+      Sit and eat, but feed herself
+  >>> Be fed by someone
+QA42 [RU] QA45
+      QA46
+      QA47
+  >>> QA48
+
+QA52 [EN] S[C]C[15]What does the Queen value most in hand care？
+      The scent
+  >>> Being attended to by someone else
+      How shiny they are
+QA52 [RU] QA55
+      QA56
+  >>> QA57
+      QA58
+
+QA62 [EN] S[C]C[15]What does the Queen most wish would be “done automatically” after waking up？
+  >>> Drawing the curtains
+      Brewing tea
+      Choosing earrings
+QA62 [RU] QA65
+  >>> QA66
+      QA67
+      QA68
+
+QA72 [EN] S[C]C[15]Why does the Queen want a C[1]manservantC[E] to read poetry to her？
+  >>> To be lulled to sleep
+      Because poetry is important to her
+      To keep dreams from causing trouble
+QA72 [RU] QA75
+  >>> QA76
+      QA77
+      QA78
+
+QA82 [EN] S[C]C[15]What does the Queen want most right now？
+      A foot soak
+  >>> To be carried to the bathhouse by a manservant
+      Ride there on horseback
+QA82 [RU] QA85
+      QA86
+  >>> QA87
+      QA88
+
+QA92 [EN] S[C]C[15]What is the Queen's ideal morning like？
+  >>> Quiet, gentle, and comfortable
+      Lively and energetic
+      Someone singing to wake her up
+QA92 [RU] QA95
+  >>> QA96
+      QA97
+      QA98
+
+QA102 [EN] S[C]C[15]Whom does the Queen most want to serve her？
+      Lina
+  >>> manservant
+      Have her stretch and move on her own
+QA102 [RU] QA105
+      QA106
+  >>> QA107
+      QA108
+
+QA112 [EN] S[C]C[15]What kind of massage does the Queen like？
+      Fast, fierce, and precise—like striking an enemy
+      Gentle, slow kneading, with a soothing touch
+  >>> Start lightly, then gradually increase the pressure
+QA112 [RU] QA115
+      QA116
+      QA117
+  >>> QA118
+
+QA122 [EN] S[C]C[15]What kind of attitude does the Queen like best from a C[1]manservantC[E]？
+      Shy obedience
+  >>> Calm and silent
+      Silver-tongued and quick-witted
+QA122 [RU] QA125
+      QA126
+  >>> QA127
+      QA128
+
+QA132 [EN] S[C]C[15]What does the Queen really think of that kind of reaction？
+      Inexcusable—far too presumptuous
+  >>> Not bad—he knows how to read the mood
+      I feel nothing—it's too ordinary for me
+QA132 [RU] QA135
+      QA136
+  >>> QA137
+      QA138
+
+QA142 [EN] S[C]C[15]What ability does the Queen value most in a C[1]manservantC[E]？
+  >>> Reading the room
+      Cooking skill
+      Carrying heavy things
+QA142 [RU] QA145
+  >>> QA146
+      QA147
+      QA148
+
+QA152 [EN] S[C]C[15]Why does the Queen specifically call for a C[1]manservantC[E]？
+  >>> Because his touch feels better
+      Because she wants to punish him for sweating less than she did
+      Because he has more free time
+QA152 [RU] QA155
+  >>> QA156
+      QA157
+      QA158
+
+QA162 [EN] S[C]C[15]How does the Queen evaluate the scent of a C[1]manservantC[E]？
+      A little too heavy, like a beastman
+      Light and clean, like the scent of books
+  >>> Rich and unexpectedly seductive
+QA162 [RU] QA165
+      QA166
+      QA167
+  >>> QA168
+
+QA172 [EN] S[C]C[15]How would the Queen reward an obedient C[1]manservantC[E]？
+      Give him a raise
+      Give him a cloak
+  >>> Let him nap while leaning against her
+QA172 [RU] QA175
+      QA176
+      QA177
+  >>> QA178
+
+QA182 [EN] S[C]C[15]What kind of voice does the Queen like from a C[1]manservantC[E]？
+      High and passionate
+  >>> Low and steady
+      Weak and lifeless
+QA182 [RU] QA185
+      QA186
+  >>> QA187
+      QA188
+
+QA192 [EN] S[C]C[15]How is the Queen most likely to handle this sort of “accident”？
+      Punish him severely
+  >>> Smile and say nothing, then watch how things unfold
+      Tease him right back on the spot
+QA192 [RU] QA195
+      QA196
+  >>> QA197
+      QA198
+
+QA202 [EN] S[C]C[15]How does the Queen feel about that cup of cocoa？
+  >>> Gentle and thoughtful
+      Too spineless
+      Like tricking candy out of a child
+QA202 [RU] QA205
+  >>> QA206
+      QA207
+      QA208
+
+QA212 [EN] S[C]C[15]Which bathing situation can the Queen absolutely not accept？
+  >>> No flower petals
+      The water is slightly cool
+      The scent is too sweet
+QA212 [RU] QA215
+  >>> QA216
+      QA217
+      QA218
+
+QA222 [EN] S[C]C[15]What kind of scented balm does the Queen like？
+      Cool mint type
+      Sweet peach type
+  >>> Floral-woody blend
+QA222 [RU] QA225
+      QA226
+      QA227
+  >>> QA228
+
+QA232 [EN] S[C]C[15]What does the Queen most want after bathing？
+  >>> To be fully attended to and dried off
+      Wipe herself, but with a hot towel
+      Air-dry to keep the natural scent
+QA232 [RU] QA235
+  >>> QA236
+      QA237
+      QA238
+
+QA242 [EN] S[C]C[15]What kind of bathrobe texture does the Queen want most？
+      Rough and natural
+  >>> Smooth and delicate
+      Thin, sheer, and cool
+QA242 [RU] QA245
+      QA246
+  >>> QA247
+      QA248
+
+QA252 [EN] S[C]C[15]What kind of atmosphere does the Queen want when bathing？
+      Lively laughter
+      Rich fragrance
+  >>> Quiet and intimate
+QA252 [RU] QA255
+      QA256
+      QA257
+  >>> QA258
+
+QA262 [EN] S[C]C[15]What does the Queen want added to her bath？
+  >>> Essential oil
+      Salt and herbs
+      Pollen and fruit pulp
+QA262 [RU] QA265
+  >>> QA266
+      QA267
+      QA268
+
+QA272 [EN] S[C]C[15]What is the Queen's intention in saying this？
+      She wants to punish the manservant
+  >>> She is looking for an excuse to get closer
+      She is jealous of the perfume he uses
+QA272 [RU] QA275
+      QA276
+  >>> QA277
+      QA278
+
+QA282 [EN] S[C]C[15]Who is most suited to be this “back-wiping specialist”？
+      Lina
+  >>> manservant
+      Random rotation
+QA282 [RU] QA285
+      QA286
+  >>> QA287
+      QA288
+
+QA292 [EN] S[C]C[15]Which reaction is closest to how the Queen feels about that remark？
+      Surprised and scolding
+  >>> Secretly pleased, but says nothing
+      Seriously writes it down
+QA292 [RU] QA295
+      QA296
+  >>> QA297
+      QA298
+
+QA302 [EN] S[C]C[15]What does the Queen truly care about？
+      Safety
+      The bath design
+  >>> The feeling of being caught
+QA302 [RU] QA305
+      QA306
+      QA307
+  >>> QA308
+
+QA312 [EN] S[C]C[15]What does the Queen require from a pillow？
+  >>> So soft she can sink into it
+      Has a pleasant scent
+      Does not leave hair marks
+QA312 [RU] QA315
+  >>> QA316
+      QA317
+      QA318
+
+QA322 [EN] S[C]C[15]What kind of “warmth” does the Queen want？
+      Firelight from the hearth
+  >>> The warmth of someone's body
+      The lingering warmth of hot wine
+QA322 [RU] QA325
+      QA326
+  >>> QA327
+      QA328
+
+QA332 [EN] S[C]C[15]What does the Queen require from bedsheets？
+  >>> Smooth and close to the skin
+      A touch of floral scent
+      Slightly fuzzy
+QA332 [RU] QA335
+  >>> QA336
+      QA337
+      QA338
+
+QA342 [EN] S[C]C[15]What kind of sleeping image does the Queen care about most？
+      Dignified and proper
+  >>> Naturally elegant
+      Not moving at all
+QA342 [RU] QA345
+      QA346
+  >>> QA347
+      QA348
+
+QA352 [EN] S[C]C[15]What kind of bed situation does the Queen fear most？
+      Too hard
+  >>> Too cold
+      Too fragrant
+QA352 [RU] QA355
+      QA356
+  >>> QA357
+      QA358
+
+QA362 [EN] S[C]C[15]What is the real reason the Queen did not stop the C[1]manservantC[E]？
+  >>> It felt comfortable
+      She didn't want to ruin the mood
+      She was afraid of waking herself up
+QA362 [RU] QA365
+  >>> QA366
+      QA367
+      QA368
+
+QA372 [EN] S[C]C[15]What kind of companionship does the Queen need more？
+      Chatting and telling stories
+  >>> Lying quietly beside her
+      Reading memorials to her
+QA372 [RU] QA375
+      QA376
+  >>> QA377
+      QA378
+
+QA382 [EN] S[C]C[15]What would the Queen have the C[1]manservantC[E] wear while making the bed？
+      Formal attire
+      Maid outfit
+  >>> Half-naked apron
+QA382 [RU] QA385
+      QA386
+      QA387
+  >>> QA388
+
+QA392 [EN] S[C]C[15]What does the Queen require from bedside decorations？
+  >>> Practical and unobtrusive
+      Looks luxurious
+      Can hide small items
+QA392 [RU] QA395
+  >>> QA396
+      QA397
+      QA398
+
+QA402 [EN] S[C]C[15]What emotion did the Queen feel in the dream？
+      Shy resistance
+      No impression
+  >>> Reluctant to let go
+QA402 [RU] QA405
+      QA406
+      QA407
+  >>> QA408
+
+QA412 [EN] S[C]C[15]How does the Queen view the C[1]manservantC[E]'s reaction？
+      Too unprofessional
+  >>> Quite amusing
+      Needs more training
+QA412 [RU] QA415
+      QA416
+  >>> QA417
+      QA418
+
+QA422 [EN] S[C]C[15]What did the Queen feel at that moment？
+      Ticklish
+      Bored
+  >>> A little tempted and restless
+QA422 [RU] QA425
+      QA426
+      QA427
+  >>> QA428
+
+QA432 [EN] S[C]C[15]What was the Queen thinking at the time？
+      Amusing
+  >>> Come on, don't you dare move？
+      Should replace him
+QA432 [RU] QA435
+      QA436
+  >>> QA437
+      QA438
+
+QA442 [EN] S[C]C[15]How does the Queen respond？
+  >>> Slightly spread her legs and let him look his fill
+      Tell him to wipe farther back
+      Step on his hand on purpose
+QA442 [RU] QA445
+  >>> QA446
+      QA447
+      QA448
+
+QA452 [EN] S[C]C[15]What was the Queen's reaction at that moment？
+      Draw a sword to scare him
+      Pretend she didn't notice
+  >>> Turn around on purpose and move closer
+QA452 [RU] QA455
+      QA456
+      QA457
+  >>> QA458
+
+QA462 [EN] S[C]C[15]What did the Queen think the C[1]manservantC[E]'s back patting was like？
+  >>> A flirtatious rhythm
+      Whack-a-mole
+      A knight's drumbeat
+QA462 [RU] QA465
+  >>> QA466
+      QA467
+      QA468
+
+QA472 [EN] S[C]C[15]Why did the Queen drink it anyway？
+  >>> She wanted to know the taste
+      Too lazy to care
+      She was just thirsty
+QA472 [RU] QA475
+  >>> QA476
+      QA477
+      QA478
+
+QA482 [EN] S[C]C[15]What did the Queen say at the time？
+  >>> You've gotten bold, haven't you？
+      Am I heavy？
+      Move that hand any lower and it breaks
+QA482 [RU] QA485
+  >>> QA486
+      QA487
+      QA488
+
+QA492 [EN] S[C]C[15]What was the C[1]manservantC[E] probably thinking at that moment？
+      What to eat for dinner
+  >>> The Queen's lips
+      How to read the poem
+QA492 [RU] QA495
+      QA496
+  >>> QA497
+      QA498
+
+QA502 [EN] S[C]C[15]What does the Queen do with that nightgown？
+      Return it
+  >>> Wear it and show him for a moment
+      Make him wear it himself
+QA502 [RU] QA505
+      QA506
+  >>> QA507
+      QA508
+
+QA512 [EN] S[C]C[15]What does the Queen hate most in her food？
+      Herbs
+  >>> Sweaty taste
+      Meat that is too soft
+QA512 [RU] QA515
+      QA516
+  >>> QA517
+      QA518
+
+QA522 [EN] S[C]C[15]What would the Queen do with bread like that？
+  >>> Throw it to the manservant to eat
+      Soak it in tea herself until it softens
+      Save it for the pigeons
+QA522 [RU] QA525
+  >>> QA526
+      QA527
+      QA528
+
+QA532 [EN] S[C]C[15]What kind of eggs does the Queen like？
+      Raw
+      Boiled
+  >>> Soft-boiled and runny
+QA532 [RU] QA535
+      QA536
+      QA537
+  >>> QA538
+
+QA542 [EN] S[C]C[15]What would the Queen do if she couldn't eat tough meat？
+      Slowly gnaw it down with her teeth
+  >>> Stuff it into the manservant's mouth and make him swallow
+      Use it as a face mask
+QA542 [RU] QA545
+      QA546
+  >>> QA547
+      QA548
+
+QA552 [EN] S[C]C[15]What kind of dessert does the Queen prefer？
+  >>> Chocolate
+      Berry jelly
+      Pudding
+QA552 [RU] QA555
+  >>> QA556
+      QA557
+      QA558
+
+QA562 [EN] S[C]C[15]What quality does the Queen value most in wine？
+      Vintage
+  >>> Aftertaste
+      Color
+QA562 [RU] QA565
+      QA566
+  >>> QA567
+      QA568
+
+QA572 [EN] S[C]C[15]What kind of fruit does the Queen like？
+  >>> Grapes
+      Banana
+      Apple
+QA572 [RU] QA575
+  >>> QA576
+      QA577
+      QA578
+
+QA582 [EN] S[C]C[15]What does the Queen think is the most unnecessary thing in a dish？
+      Onion
+      Carrot
+  >>> Decorative leaves
+QA582 [RU] QA585
+      QA586
+      QA587
+  >>> QA588
+
+QA592 [EN] S[C]C[15]If the Queen really let a C[1]manservantC[E] feed her, what would she do？
+  >>> Bite his finger on purpose
+      Pretend to cough
+      Swallow in one bite and ignore him
+QA592 [RU] QA595
+  >>> QA596
+      QA597
+      QA598
+
+QA602 [EN] S[C]C[15]What is the Queen's aesthetic when it comes to food？
+      It must be expensive
+  >>> It must be alluring
+      It must be simple
+QA602 [RU] QA605
+      QA606
+  >>> QA607
+      QA608
+
+QA612 [EN] S[C]C[15]Which part of clothing does the Queen care about most？
+  >>> Whether it is wrinkled
+      Whether it is long enough
+      Whether it is thick enough
+QA612 [RU] QA615
+  >>> QA616
+      QA617
+      QA618
+
+QA622 [EN] S[C]C[15]What standard does the Queen use when choosing clothes？
+  >>> Whether it can seduce
+      Easy to walk in
+      Looks gentle
+QA622 [RU] QA625
+  >>> QA626
+      QA627
+      QA628
+
+QA632 [EN] S[C]C[15]What does the Queen care about most when choosing shoes？
+      Height
+  >>> Comfort
+      Color
+QA632 [RU] QA635
+      QA636
+  >>> QA637
+      QA638
+
+QA642 [EN] S[C]C[15]What does the Queen require from a brooch？
+      Rare material
+      Long history
+  >>> Eye-catching enough
+QA642 [RU] QA645
+      QA646
+      QA647
+  >>> QA648
+
+QA652 [EN] S[C]C[15]What does the Queen require from intimate clothing？
+      Sexiness
+  >>> Freedom and comfort
+      Cheapness
+QA652 [RU] QA655
+      QA656
+  >>> QA657
+      QA658
+
+QA662 [EN] S[C]C[15]What style of hair ornament does the Queen like？
+  >>> Bold and gorgeous
+      Natural and cute
+      Simple and petite
+QA662 [RU] QA665
+  >>> QA666
+      QA667
+      QA668
+
+QA672 [EN] S[C]C[15]What does the Queen prefer in a cloak？
+      A heavy presence
+  >>> Loose around the collar
+      Cool texture
+QA672 [RU] QA675
+      QA676
+  >>> QA677
+      QA678
+
+QA682 [EN] S[C]C[15]What kind of scent does the Queen prefer？
+  >>> Seductive
+      Fresh herbal
+      Neutral woody
+QA682 [RU] QA685
+  >>> QA686
+      QA687
+      QA688
+
+QA692 [EN] S[C]C[15]What can the Queen absolutely not accept when wearing stockings？
+      Too tight
+  >>> Having holes
+      Wrong color
+QA692 [RU] QA695
+      QA696
+  >>> QA697
+      QA698
+
+QA702 [EN] S[C]C[15]What is the Queen's focus when choosing a belt？
+  >>> Flattering the figure
+      Firm enough
+      Noble material
+QA702 [RU] QA705
+  >>> QA706
+      QA707
+      QA708
+
+QA712 [EN] S[C]C[15]What does the Queen hate being told the most？
+  >>> You should go on a diet
+      You should go to sleep
+      You should take a bath
+QA712 [RU] QA715
+  >>> QA716
+      QA717
+      QA718
+
+QA722 [EN] S[C]C[15]What does the Queen most often order C[1]LinaC[E] to do？
+      Deliver letters
+  >>> Massage
+      Cook soup
+QA722 [RU] QA725
+      QA726
+  >>> QA727
+      QA728
+
+QA732 [EN] S[C]C[15]Which attitude does the Queen value most in a C[1]manservantC[E]？
+      Efficiency
+      Silence
+  >>> Respect
+QA732 [RU] QA735
+      QA736
+      QA737
+  >>> QA738
+
+QA742 [EN] S[C]C[15]What can the Queen least tolerate？
+  >>> Being late
+      Being loud
+      Being ugly
+QA742 [RU] QA745
+  >>> QA746
+      QA747
+      QA748
+
+QA752 [EN] S[C]C[15]What is the Queen's reason for drinking？
+      Health
+      Amusement
+  >>> Venting
+QA752 [RU] QA755
+      QA756
+      QA757
+  >>> QA758
+
+QA762 [EN] S[C]C[15]Which area does the Queen insist must be clean？
+      The ceiling
+      The throne
+  >>> By her feet
+QA762 [RU] QA765
+      QA766
+      QA767
+  >>> QA768
+
+QA772 [EN] S[C]C[15]What does the Queen require from documents？
+  >>> The writing must be beautiful
+      Fast speed
+      Accurate content
+QA772 [RU] QA775
+  >>> QA776
+      QA777
+      QA778
+
+QA782 [EN] S[C]C[15]When is the Queen willing to give head pats？
+      When she is happy
+  >>> When she wants to reward you
+      When she is drunk
+QA782 [RU] QA785
+      QA786
+  >>> QA787
+      QA788
+
+QA792 [EN] S[C]C[15]What is the Queen's most basic requirement for bedding？
+      Strong fragrance
+  >>> Good texture
+      Bright color
+QA792 [RU] QA795
+      QA796
+  >>> QA797
+      QA798
+
+QA802 [EN] S[C]C[15]What is the Queen's standard when drinking tea？
+  >>> The temperature is just right
+      Rich tea aroma
+      A gorgeous cup
+QA802 [RU] QA805
+  >>> QA806
+      QA807
+      QA808
+
+QA812 [EN] S[C]C[15]What does the Queen prefer when applying lip balm？
+      Vanilla flavor
+      Apply it with a cotton swab
+  >>> Have someone else apply it for her
+QA812 [RU] QA815
+      QA816
+      QA817
+  >>> QA818
+
+QA822 [EN] S[C]C[15]What is the Queen's highest principle for nail care？
+  >>> She must be attended to
+      The length must be even
+      Change the style every week
+QA822 [RU] QA825
+  >>> QA826
+      QA827
+      QA828
+
+QA832 [EN] S[C]C[15]What does the Queen care about most when applying body oil？
+      Long-lasting scent
+      Not greasy
+  >>> Even technique
+QA832 [RU] QA835
+      QA836
+      QA837
+  >>> QA838
+
+QA842 [EN] S[C]C[15]What does the Queen like most when she feels sore？
+      Warm compress
+  >>> Massage
+      Herbal bath
+QA842 [RU] QA845
+      QA846
+  >>> QA847
+      QA848
+
+QA852 [EN] S[C]C[15]What does the Queen fear most for her skin？
+  >>> Sun exposure
+      Lack of moisture
+      Winter wind
+QA852 [RU] QA855
+  >>> QA856
+      QA857
+      QA858
+
+QA862 [EN] S[C]C[15]What is the main cause of the Queen's cracked mouth corners？
+      The weather is too dry
+  >>> No one attended to her
+      She drank too little tea
+QA862 [RU] QA865
+      QA866
+  >>> QA867
+      QA868
+
+QA872 [EN] S[C]C[15]What does the Queen value most about her hair？
+      Length
+  >>> Cleanliness
+      Hair ornaments
+QA872 [RU] QA875
+      QA876
+  >>> QA877
+      QA878
+
+QA882 [EN] S[C]C[15]What does the Queen care about most before sleeping？
+      Whether she is hungry
+  >>> Whether her waistline changed
+      Whether she washed her face
+QA882 [RU] QA885
+      QA886
+  >>> QA887
+      QA888
+
+QA892 [EN] S[C]C[15]What does the Queen require from the fit of clothing？
+  >>> Tight, but not constricting
+      Loose and comfortable
+      Leaves no marks
+QA892 [RU] QA895
+  >>> QA896
+      QA897
+      QA898
+
+QA902 [EN] S[C]C[15]What is the key to the Queen's foot care？
+      Soaking in medicine
+  >>> Elevating and resting them
+      Wearing thick socks
+QA902 [RU] QA905
+      QA906
+  >>> QA907
+      QA908
+
+QA912 [EN] S[C]C[15]What does the Queen hate most from someone wiping her back？
+      Chatting
+      Moving too fast
+  >>> Blushing
+QA912 [RU] QA915
+      QA916
+      QA917
+  >>> QA918
+
+QA922 [EN] S[C]C[15]What is the Queen's greatest requirement when trying on clothes？
+  >>> Only one person may accompany her in the room
+      There is music while trying it on
+      Change outfits one by one slowly
+QA922 [RU] QA925
+  >>> QA926
+      QA927
+      QA928
+
+QA932 [EN] S[C]C[15]What does the Queen care about most when bathing？
+      Fragrance
+      Rich foam
+  >>> The water temperature is just right
+QA932 [RU] QA935
+      QA936
+      QA937
+  >>> QA938
+
+QA942 [EN] S[C]C[15]What can the Queen least tolerate during a massage？
+      Too little pressure
+  >>> Touching the wrong place
+      Rhythm too fast
+QA942 [RU] QA945
+      QA946
+  >>> QA947
+      QA948
+
+QA952 [EN] S[C]C[15]What does the Queen care about most when hiding intimate garments？
+      Must not fade
+  >>> Concealed location
+      The scent must last
+QA952 [RU] QA955
+      QA956
+  >>> QA957
+      QA958
+
+QA962 [EN] S[C]C[15]What accident does the Queen fear most at a banquet？
+  >>> Wardrobe exposure
+      Messy hairstyle
+      Broken heel
+QA962 [RU] QA965
+  >>> QA966
+      QA967
+      QA968
+
+QA972 [EN] S[C]C[15]What does the Queen value most in a nightgown？
+  >>> The fabric must be light and soft
+      Elegant color
+      Tie design
+QA972 [RU] QA975
+  >>> QA976
+      QA977
+      QA978
+
+QA982 [EN] S[C]C[15]What desire does the scene in the Queen's dream reveal？
+      Glory
+  >>> Service
+      Peaceful sleep
+QA982 [RU] QA985
+      QA986
+  >>> QA987
+      QA988
+
+QA992 [EN] S[C]C[15]What is the Queen's highest requirement for bath towels？
+      Absorbency
+      Fragrance
+  >>> Smooth texture
+QA992 [RU] QA995
+      QA996
+      QA997
+  >>> QA998
+
+QA1002 [EN] S[C]C[15]What does the Queen care about most regarding comments on her sleeping posture？
+      Her aura must be elegant
+      She must not roll over
+  >>> Others must not look
+QA1002 [RU] QA1005
+      QA1006
+      QA1007
+  >>> QA1008
