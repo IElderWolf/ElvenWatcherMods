@@ -14,7 +14,7 @@ namespace MenuHeroine
 {
     // The heroine of the main menu in the chosen outfit and hair colour. Scene Outfits already puts a new picture in place of the
     // game's one there and takes it away again; this mod only draws that picture: every piece of clothing with its own colours.
-    [BepInPlugin("user.elvenwatcher.menuheroine", "Elven Watcher Menu Heroine", "1.1.0")]
+    [BepInPlugin("user.elvenwatcher.menuheroine", "Elven Watcher Menu Heroine", "1.2.0")]
     [BepInDependency("user.elvenwatcher.sceneoutfits", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("user.elvenwatcher.heroineoutfits", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
@@ -97,6 +97,14 @@ namespace MenuHeroine
             MethodInfo read = AccessTools.Method(type, "Read", new[] { typeof(string), typeof(string) });
             if (read == null || read.ReturnType != typeof(Dictionary<string, byte[]>)) { throw new MissingMethodException("в Heroine Outfits нет Read"); }
             new Harmony("user.elvenwatcher.menuheroine.redrawn").Patch(read, null, new HarmonyMethod(typeof(Redrawn).GetMethod("After", BindingFlags.NonPublic | BindingFlags.Static)));
+            // where the hair is on the redrawn sheets
+            string masks = Path.Combine(dir, "hair.masks");
+            PropertyInfo known = AccessTools.Property(type, "Masks");
+            if (File.Exists(masks) && known != null)
+            {
+                var all = known.GetValue(info.Instance, null) as Dictionary<string, byte[]>;
+                if (all != null) { Plugin.Log.LogInfo("Масок волос: " + Take(masks, null, all)); }
+            }
             // the outfit worn since the last time has been read before this mod came up
             var sheets = AccessTools.Field(type, "_sheets").GetValue(info.Instance) as Dictionary<string, byte[]>;
             string root = AccessTools.Field(type, "_root").GetValue(info.Instance) as string;
@@ -117,7 +125,11 @@ namespace MenuHeroine
 
         internal static int Merge(string dir, string loose, string outfit, Dictionary<string, byte[]> sheets)
         {
-            string file = Path.Combine(dir, outfit + ".outfit");
+            return Take(Path.Combine(dir, outfit + ".outfit"), loose, sheets) + Take(Path.Combine(dir, outfit + ".attacks"), loose, sheets);
+        }
+
+        internal static int Take(string file, string loose, Dictionary<string, byte[]> sheets)
+        {
             if (!File.Exists(file)) { return 0; }
             DateTime drawn = File.GetLastWriteTimeUtc(file);
             int done = 0;
@@ -128,8 +140,8 @@ namespace MenuHeroine
                 {
                     string name = Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
                     byte[] png = r.ReadBytes(r.ReadInt32());
-                    string own = Path.Combine(loose, name + ".png");
-                    if (File.Exists(own) && File.GetLastWriteTimeUtc(own) > drawn) { continue; }
+                    string own = loose != null ? Path.Combine(loose, name + ".png") : null;
+                    if (own != null && File.Exists(own) && File.GetLastWriteTimeUtc(own) > drawn) { continue; }
                     sheets[name] = png;
                     done++;
                 }
