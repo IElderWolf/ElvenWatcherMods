@@ -92,8 +92,17 @@ namespace ElvenWatcherTweaks
     [HarmonyPatch(typeof(NekokoNodeFunction), "SetProjectileAppearance")]
     internal static class FlurryArrowLook
     {
-        private static void Prefix(GolemHandle handle) { FlurryArrow.Restore(handle); }
+        private static void Prefix(GolemHandle handle)
+        {
+            FlurryArrow.Restore(handle);
+            IceTrail.Off(handle);
+        }
 
-        private static void Postfix(GolemAppearanceCmpt appearance, ProjectileDefinition ammoDef, GolemHandle handle) { if (ammoDef.number == FlurryArrow.Number) { FlurryArrow.Dress(appearance, handle); } }
+        private static void Postfix(GolemAppearanceCmpt appearance, ProjectileDefinition ammoDef, GolemHandle handle)
+        {
+            if (ammoDef.number != FlurryArrow.Number) { return; }
+            FlurryArrow.Dress(appearance, handle);
+            IceTrail.Put(handle);
+        }
     }
 }
