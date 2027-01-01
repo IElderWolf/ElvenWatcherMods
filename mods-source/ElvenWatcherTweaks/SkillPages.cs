@@ -19,8 +19,12 @@ namespace ElvenWatcherTweaks
     {
         private const int Columns = 4, Rows = 3, PerPage = Columns * Rows;
         // In the coordinates of the window, from its centre.
-        private static readonly Vector2 Centre = new Vector2(447f, -27f), Size = new Vector2(764f, 626f), Pager = new Vector2(737f, -381f);
-        private const float StepX = 184f, StepY = 192f, IconUp = 24f;
+        private static readonly Vector2 Centre = new Vector2(439f, -45f), Size = new Vector2(832f, 754f), Grid = new Vector2(439f, -32f), Pager = new Vector2(737f, -381f);
+        private const float StepX = 198f, StepY = 192f, IconUp = 24f;
+
+        // The orange ribbon over the middle column and the paper of that column, as they lie in the drawing of the window.
+        private static readonly Rect Ribbon = new Rect(204f, 332f, 469f, 32f), Middle = new Rect(230f, -300f, 420f, 560f);
+        private const float RibbonEnd = 24f;
 
         private class Pad
         {
@@ -50,8 +54,10 @@ namespace ElvenWatcherTweaks
                 _shownPage = _shownJob = -1;
                 Pads.Clear();
                 Transform window = _panel.advancedTierGateCg.transform.parent;
-                Color paper = Paper(window);
-                foreach (SkillTreePadHandle handle in _panel.skillTreePadHandles) { Add(handle, window, paper); }
+                Color paper;
+                Sprite ribbon;
+                Drawing(window, out paper, out ribbon);
+                foreach (SkillTreePadHandle handle in _panel.skillTreePadHandles) { Add(handle, window, paper, ribbon); }
                 _title = Text(_panel.advancedTierText, window, "EW_PageTitle", 0f);
                 _titleText = _title.GetComponent<TextMeshProUGUI>();
                 var at = (RectTransform)_title.transform;
@@ -68,19 +74,24 @@ namespace ElvenWatcherTweaks
             Plugin.Log.LogError("Страницы навыков не работают: " + e);
         }
 
-        private static void Add(SkillTreePadHandle handle, Transform window, Color paper)
+        private static void Add(SkillTreePadHandle handle, Transform window, Color paper, Sprite ribbon)
         {
             List<AbilityNodeHandle> own = NewSkills.All.Where(s => s.Job == handle.skillTreeType).Select(s => handle.skillHandles.Find(h => h != null && h.abilityKey == s.Key)).Where(h => h != null).ToList();
             if (own.Count == 0) { return; }
             var pad = new Pad { Handle = handle, Box = own[0].transform.parent };
             // The nodes lie in a box with a corner of its own; both places are measured from the same window.
             Vector2 corner = pad.Box.InverseTransformPoint(window.TransformPoint(Vector3.zero));
-            pad.Card = Plate("EW_Page", pad.Box, Centre + corner, Size, Darker(paper, 0.55f));
-            Plate("Paper", pad.Card.transform, Vector2.zero, Size - new Vector2(8f, 8f), paper);
+            pad.Card = Plate("EW_Page", pad.Box, Centre + corner, Size, paper); // the whole width of the three columns
+            if (ribbon != null)
+            {
+                Image across = Plate("Ribbon", pad.Card.transform, new Vector2(0f, Ribbon.center.y - Centre.y), new Vector2(Size.x + 2f, Ribbon.height), Color.white).GetComponent<Image>();
+                across.sprite = ribbon;
+                across.type = Image.Type.Sliced;
+            }
             pad.Card.transform.SetAsFirstSibling(); // over the lines of the tree, under the icons
             for (int i = 0; i < own.Count; i++)
             {
-                Vector2 place = Centre + corner + Cell(i % PerPage);
+                Vector2 place = Grid + corner + Cell(i % PerPage);
                 ((RectTransform)own[i].transform).anchoredPosition = place + new Vector2(0f, IconUp);
                 NewSkill skill = NewSkills.All.First(s => s.Key == own[i].abilityKey);
                 GameObject name = Text(_panel.remainPointText, pad.Box, skill.Key + "_name", 20f);
@@ -251,25 +262,40 @@ namespace ElvenWatcherTweaks
 
         // --- the colour of the paper under the tree ---
 
-        private static Color Darker(Color c, float k) { return new Color(c.r * k, c.g * k, c.b * k, 1f); }
-
-        private static Color Paper(Transform window)
+        private static void Drawing(Transform window, out Color paper, out Sprite ribbon)
         {
-            Color paper = new Color32(166, 126, 92, 255);
+            paper = new Color32(84, 57, 31, 255);
+            ribbon = null;
             try
             {
                 Transform back = window.Find("大底框");
                 Image image = back == null ? null : back.GetComponent<Image>();
-                if (image == null || image.sprite == null) { return paper; }
+                if (image == null || image.sprite == null) { return; }
                 Color[] pixels;
                 int w, h;
                 NewSkills.Read(image.sprite, out pixels, out w, out h);
-                Vector2 size = image.sprite.rect.size, cut = image.sprite.packed ? image.sprite.textureRectOffset : Vector2.zero, from = Centre - Size / 2f + new Vector2(960f, 540f);
+                Vector2 size = image.sprite.rect.size, cut = image.sprite.packed ? image.sprite.textureRectOffset : Vector2.zero;
+                RectInt at = Pixels(Middle, size, cut);
                 Color found;
-                if (Most(pixels, w, h, Mathf.RoundToInt(from.x / 1920f * size.x - cut.x), Mathf.RoundToInt(from.y / 1080f * size.y - cut.y), Mathf.RoundToInt(Size.x / 1920f * size.x), Mathf.RoundToInt(Size.y / 1080f * size.y), out found)) { paper = found * image.color; paper.a = 1f; }
+                if (Most(pixels, w, h, at.x, at.y, at.width, at.height, out found)) { paper = found * image.color; paper.a = 1f; }
+                at = Pixels(Ribbon, size, cut);
+                if (at.x < 0 || at.y < 0 || at.xMax > w || at.yMax > h) { return; }
+                var part = new Color[at.width * at.height];
+                for (int y = 0; y < at.height; y++) { Array.Copy(pixels, (at.y + y) * w + at.x, part, y * at.width, at.width); }
+                float k = size.x / 1920f;
+                var t = new Texture2D(at.width, at.height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = "EW_Ribbon", hideFlags = HideFlags.DontUnloadUnusedAsset };
+                t.SetPixels(part);
+                t.Apply(false, false);
+                ribbon = Sprite.Create(t, new Rect(0f, 0f, at.width, at.height), new Vector2(0.5f, 0.5f), 100f * k, 0, SpriteMeshType.FullRect, new Vector4(RibbonEnd * k, 0f, RibbonEnd * k, 0f));
+                ribbon.hideFlags = HideFlags.DontUnloadUnusedAsset;
             }
-            catch (Exception e) { Plugin.Log.LogWarning("Цвет страницы навыков взят запасной: " + e.Message); }
-            return paper;
+            catch (Exception e) { Plugin.Log.LogWarning("Рисунок страницы навыков взят запасной: " + e.Message); }
+        }
+
+        // From the coordinates of the window to those of its drawing.
+        internal static RectInt Pixels(Rect r, Vector2 size, Vector2 cut)
+        {
+            return new RectInt(Mathf.RoundToInt((r.x + 960f) / 1920f * size.x - cut.x), Mathf.RoundToInt((r.y + 540f) / 1080f * size.y - cut.y), Mathf.RoundToInt(r.width / 1920f * size.x), Mathf.RoundToInt(r.height / 1080f * size.y));
         }
 
         // The commonest colour of a part of the picture.

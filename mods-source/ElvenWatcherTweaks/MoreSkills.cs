@@ -106,7 +106,7 @@ namespace ElvenWatcherTweaks
                 },
                 new NewSkill
                 {
-                    Key = EagleEye.Key, Job = 2, Node = "穿透矢", Picture = "狂風之怒", Hue = 0.6f, Id = EagleEye.Id, Base = new[] { 404, 405, 406 }, Passive = true,
+                    Key = EagleEye.Key, Job = 2, Node = "穿透矢", Picture = "麻痺陷阱", Hue = 0.6f, Id = EagleEye.Id, Base = new[] { 404, 405, 406 }, Passive = true,
                     Cooldown = new float[3], Sp = new int[3], Title = "Eagle Eye",
                     Text = Each(i => Passive + "The farther the enemy, the harder your arrows hit: " + Num("+" + NewSkills.Pct(EagleEye.PerTile[i])) + " " + Atk + " for every tile beyond " + Num(EagleEye.From) + ", up to " + Num("+" + NewSkills.Pct(EagleEye.Most[i])) + "."),
                     Change = (a, i) => FrostShot.MakePassive(a)
