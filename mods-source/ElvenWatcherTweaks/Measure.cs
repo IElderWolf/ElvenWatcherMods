@@ -32,6 +32,43 @@ namespace ElvenWatcherTweaks
         private static int _monsters, _shots, _cleanings, _cleaned;
         private static float _cleanTime;
 
+        // the long frames one by one, with what took the time in them
+        private const float Slow = 30f;
+        private static readonly List<string> Hitches = new List<string>();
+        private static readonly List<KeyValuePair<string, double>> This = new List<KeyValuePair<string, double>>();
+        private static double _thisSystems, _thisToEnd;
+        private static float _started;
+
+        // parts of the engine's side of a frame, timed by hooks
+        private static readonly Dictionary<MethodBase, string> Parts = new Dictionary<MethodBase, string>();
+
+        private static void Part(string type, string method, Type[] args, string name)
+        {
+            Type t = Type.GetType(type);
+            MethodInfo m = t == null ? null : args == null ? AccessTools.DeclaredMethod(t, method) : AccessTools.DeclaredMethod(t, method, args);
+            if (m == null) { return; }
+            Parts[m] = name;
+            _harmony.Patch(m, new HarmonyMethod(typeof(Measure).GetMethod("PartBegins", Any)), new HarmonyMethod(typeof(Measure).GetMethod("PartEnds", Any)));
+        }
+
+        private static void PartBegins(out long __state) { __state = Stopwatch.GetTimestamp(); }
+
+        private static void PartEnds(long __state, MethodBase __originalMethod)
+        {
+            string name;
+            if (Parts.TryGetValue(__originalMethod, out name)) { Count(name, Ms(Stopwatch.GetTimestamp() - __state)); }
+        }
+
+        // Something that is not a system of the game.
+        internal static void Count(string name, double ms)
+        {
+            if (!_running) { return; }
+            Add(name, ms, 0L);
+            if (ms > 2.0) { This.Add(new KeyValuePair<string, double>(name, ms)); }
+        }
+
+        internal static void Since(string name, long since) { if (since != 0L) { Count(name, Ms(Stopwatch.GetTimestamp() - since)); } }
+
         internal static bool Running { get { return _running; } }
 
         private static double Ms(long ticks) { return ticks * 1000.0 / Stopwatch.Frequency; }
@@ -50,9 +87,9 @@ namespace ElvenWatcherTweaks
                 yield return null;
                 while (Time.realtimeSinceStartup < until)
                 {
-                    Frame();
                     yield return end;
-                    _toEnd += Ms(Stopwatch.GetTimestamp() - _frameStart);
+                    _thisToEnd = Ms(Stopwatch.GetTimestamp() - _frameStart);
+                    _toEnd += _thisToEnd;
                     yield return null;
                 }
             }
@@ -87,6 +124,18 @@ namespace ElvenWatcherTweaks
                 MethodInfo end = typeof(LoadHitchProbe).GetMethod("End", Any), set = typeof(LoadHitchProbe).GetProperty("Enabled", Any).GetSetMethod(true);
                 _harmony = new Harmony("user.elvenwatcher.tweaks.measure");
                 _harmony.Patch(end, new HarmonyMethod(typeof(Measure).GetMethod("Ended", Any)));
+                MethodInfo loop = AccessTools.DeclaredMethod(typeof(Ecs.EcsWorld), "Update");
+                if (loop == null) { return "главный цикл игры не найден"; }
+                _harmony.Patch(loop, new HarmonyMethod(typeof(Measure).GetMethod("Frame", Any)) { priority = Priority.First });
+                _frameStart = Stopwatch.GetTimestamp();
+                Parts.Clear();
+                Part("UnityEngine.UI.CanvasUpdateRegistry, UnityEngine.UI", "PerformUpdate", null, "[интерфейс: пересборка]");
+                Part("Spine.Unity.SkeletonGraphic, spine-unity", "Initialize", new[] { typeof(bool) }, "[рисунок Spine: создание]");
+                Part("Spine.Unity.SkeletonGraphic, spine-unity", "LateUpdate", null, "[рисунки Spine: кадр]");
+                Hitches.Clear();
+                This.Clear();
+                _thisSystems = _thisToEnd = 0.0;
+                _started = Time.realtimeSinceStartup;
                 _was = LoadHitchProbe.Enabled;
                 set.Invoke(null, new object[] { true });
                 return null;
@@ -111,7 +160,16 @@ namespace ElvenWatcherTweaks
         private static void Frame()
         {
             _frameStart = Stopwatch.GetTimestamp();
-            Frames.Add(Time.unscaledDeltaTime * 1000f);
+            float last = Time.unscaledDeltaTime * 1000f;
+            bool cleaned = GC.CollectionCount(0) != _cleanings;
+            if (Frames.Count > 0 && last > Slow && Hitches.Count < 60)
+            {
+                Hitches.Add((Time.realtimeSinceStartup - _started).ToString("00.0") + " с: " + last.ToString("0") + " мс; системы " + _thisSystems.ToString("0") + ", прочее " + Math.Max(0.0, _thisToEnd - _thisSystems).ToString("0") + ", вне кадра " + Math.Max(0.0, last - _thisToEnd).ToString("0")
+                    + (cleaned ? ", уборка памяти" : "") + (This.Count == 0 ? "" : "; " + string.Join(", ", This.OrderByDescending(x => x.Value).Take(7).Select(x => x.Key + " " + x.Value.ToString("0")).ToArray())));
+            }
+            This.Clear();
+            _thisSystems = _thisToEnd = 0.0;
+            Frames.Add(last);
             int cleanings = GC.CollectionCount(0);
             if (cleanings != _cleanings) { _cleaned += cleanings - _cleanings; _cleanings = cleanings; _cleanTime += Time.unscaledDeltaTime * 1000f; }
             Battlefield.BattlefieldTransferCmpt field = Companions.Battle;
@@ -132,6 +190,8 @@ namespace ElvenWatcherTweaks
             if (!Names.TryGetValue(t, out names)) { Names[t] = names = new[] { t.Name, t.Name + ":Late", t.Name + ":Radio" }; }
             Add(names[suffix == null ? 0 : suffix == ":Late" ? 1 : 2], ms, more);
             _systems += ms;
+            _thisSystems += ms;
+            if (ms > 2.0) { This.Add(new KeyValuePair<string, double>(names[suffix == null ? 0 : suffix == ":Late" ? 1 : 2], ms)); }
             _garbage += more;
             return false;
         }
@@ -165,6 +225,8 @@ namespace ElvenWatcherTweaks
             foreach (Share s in Shares.Values.OrderByDescending(x => x.Garbage).Take(10)) { b.AppendLine("  " + F(s.Garbage / 1024.0 / n) + "  " + s.Name); }
             b.AppendLine("Самые долгие разовые (мс):");
             foreach (Share s in Shares.Values.OrderByDescending(x => x.Worst).Take(8)) { b.AppendLine("  " + F(s.Worst) + "  " + s.Name); }
+            b.AppendLine("Кадры дольше " + Slow.ToString("0") + " мс:" + (Hitches.Count == 0 ? " не было" : ""));
+            foreach (string h in Hitches) { b.AppendLine("  " + h); }
             return b.ToString().TrimEnd();
         }
 

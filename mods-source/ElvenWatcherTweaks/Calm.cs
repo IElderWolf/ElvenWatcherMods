@@ -120,8 +120,15 @@ namespace ElvenWatcherTweaks
             if (Hook())
             {
                 Neighbour portrait = Take("user.elvenwatcher.portraithairfix"), scene = Take("user.elvenwatcher.sceneoutfits");
-                if (portrait != null) { Scenes.Add(portrait); _portraitMod = portrait.Mod; _portrait = portrait.Mod.GetType().GetField("replacement", Any); }
-                if (scene != null) { Scenes.Add(scene); Masks.Install(scene.Mod); }
+                if (portrait != null) { _hairOnly = portrait; Scenes.Add(portrait); _portraitMod = portrait.Mod; _portrait = portrait.Mod.GetType().GetField("replacement", Any); }
+                if (scene != null)
+                {
+                    Scenes.Add(scene);
+                    Masks.Install(scene.Mod);
+                    _sceneMod = scene.Mod;
+                    _dressGraphic = Dresser(scene.Mod, "ApplyStartingGraphic");
+                    _dressRenderer = Dresser(scene.Mod, "ApplyStartingRenderer");
+                }
             }
             SceneManager.sceneLoaded += (s, m) => Look();
             foreach (string id in new[] { "user.elvenwatcher.heroineoutfits", "user.elvenwatcher.swordmouseaim" })
@@ -214,11 +221,64 @@ namespace ElvenWatcherTweaks
             return true;
         }
 
+        // Opening a house in the town shows and hides many drawings at once. To let the neighbours search the whole scene for them, as
+        // they do by themselves, costs the very frames in which the window opens; so they are handed only the drawings that are new.
+        private static Neighbour _hairOnly;
+        private static BaseUnityPlugin _sceneMod;
+        private static MethodInfo _dressGraphic, _dressRenderer;
+        private static readonly Dictionary<int, float> Fresh = new Dictionary<int, float>(); // when a new drawing was first seen on the screen
+        private static readonly HashSet<int> Served = new HashSet<int>();
+        private static readonly object[] One = new object[1];
+
+        private static MethodInfo Dresser(BaseUnityPlugin mod, string name)
+        {
+            MethodInfo m = mod.GetType().GetMethod(name, Any);
+            return m != null && !m.IsStatic && m.GetParameters().Length == 1 ? m : null;
+        }
+
+        private static bool Direct { get { return _sceneMod == null || (_dressGraphic != null && _dressRenderer != null); } }
+
+        // For a little over a second, because a drawing may get its picture some frames after it appears.
+        private static void Serve(float now)
+        {
+            bool portrait = false;
+            for (int i = Drawn.Count - 1; i >= 0; i--)
+            {
+                Behaviour d = Drawn[i];
+                if (d == null) { Drawn.RemoveAt(i); continue; }
+                int id = d.GetInstanceID();
+                if (Served.Contains(id) || !d.isActiveAndEnabled) { continue; }
+                float since;
+                if (!Fresh.TryGetValue(id, out since)) { Fresh[id] = since = now; }
+                if (now - since > 1.2f) { Fresh.Remove(id); Served.Add(id); }
+                var graphic = d as UnityEngine.UI.Graphic;
+                if (_sceneMod != null)
+                {
+                    One[0] = d;
+                    try { (graphic != null ? _dressGraphic : _dressRenderer).Invoke(_sceneMod, One); }
+                    catch (TargetInvocationException e)
+                    {
+                        Served.Add(id);
+                        Plugin.Log.LogWarning("Рисунок " + d.name + " остался как был: " + e.InnerException.Message);
+                    }
+                    One[0] = null;
+                }
+                if (graphic != null && !portrait)
+                {
+                    Texture t = graphic.mainTexture;
+                    portrait = t != null && t.name == "H001";
+                }
+            }
+            if (portrait && _hairOnly != null) { _hairOnly.Wake(); Slim(); }
+        }
+
         private static void Born(Behaviour __instance)
         {
             if (__instance == null) { return; }
             if (Known.Add(__instance.GetInstanceID())) { Drawn.Add(__instance); }
             _born = true;
+            Served.Remove(__instance.GetInstanceID());
+            Fresh.Remove(__instance.GetInstanceID());
         }
 
         private static void Drawings(float now)
@@ -226,6 +286,22 @@ namespace ElvenWatcherTweaks
             bool look = _lookDrawings;
             _lookDrawings = false;
             if (Scenes.Count == 0) { return; }
+            if (Direct)
+            {
+                if (look) { _wakeUntil = now + 1.2f; Served.Clear(); Fresh.Clear(); }
+                // the whole search only after another scene, outfit or hair colour, and once in a minute for what has slipped through
+                if (now <= _wakeUntil || (now - _lastWake > 60f && !Fighting))
+                {
+                    if (now < _nextWake) { return; }
+                    _lastWake = now;
+                    _nextWake = now + 0.5f;
+                    foreach (Neighbour n in Scenes) { n.Wake(); }
+                    Slim();
+                    return;
+                }
+                Serve(now);
+                return;
+            }
             int marks = 17;
             for (int i = Drawn.Count - 1; i >= 0; i--)
             {
