@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.6")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.7")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
 public sealed partial class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
@@ -96,6 +96,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    short[] fabric;
    Color32[] detailMask=null;
    bool updatedPalette=fabricPalettes.TryGetValue(outfit,out fabric);
+   bool smoothClothes=updatedPalette&&outfit!="Звёздная бездна";
    bool preserveClothing=name=="HCG_08"||name=="HCG_08_2";
    if(preserveClothing)lut=null;
    if(updatedPalette&&!preserveClothing){
@@ -112,7 +113,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
      if(to==null)continue;
      Color32 a=from[shade-1],b=to[shade-1];
      c.r=Clamp(c.r+(b.r-a.r)*alpha/255);c.g=Clamp(c.g+(b.g-a.g)*alpha/255);c.b=Clamp(c.b+(b.b-a.b)*alpha/255);
-    }else if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,updatedPalette);
+    }else if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,smoothClothes);
     else if(detailMask!=null&&detailMask[i].r!=0)c=PaintCloth(c,fabric,detailMask[i].r,true);
     p[i]=c;
    }
