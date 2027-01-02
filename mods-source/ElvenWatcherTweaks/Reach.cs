@@ -197,40 +197,27 @@ namespace ElvenWatcherTweaks
         }
     }
 
-    // --- attribute points: 5 per level instead of 4 ---
+    // --- attribute points: a multiple of the game's 4 per level ---
     // The game derives the number from the level every time, so the points of past levels appear as soon as a save is loaded,
-    // also one that never saw the mod. Without the mod it goes back to its own count; points already spent stay.
+    // also one that never saw the mod. What happens to points already spent when the multiple is lowered is in Points.
 
     internal static class LevelPoints
     {
         internal const int Game = 4;
-        internal static ConfigEntry<bool> Enabled;
+        internal static ConfigEntry<float> Rate;
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Experience", "ExtraAttributePoint", true, "На одно очко характеристик больше за каждый уровень, в том числе за уже полученные.");
+            // before there was a multiple, a switch gave five points instead of four
+            bool five = config.Bind("Experience", "ExtraAttributePoint", true, "Больше не используется, см. AttributePointMultiplier.").Value;
+            Rate = config.Bind("Experience", "AttributePointMultiplier", five ? 1.25f : 1f, new ConfigDescription("Очки характеристик: во сколько раз больше, чем в игре (4 за уровень), в том числе за уже полученные уровни. Меняйте в меню F8: при уменьшении лишние очки отзываются.", new AcceptableValueRange<float>(1f, 10f)));
         }
 
-        internal static int Extra { get { return Enabled.Value ? 1 : 0; } }
+        internal static int Scale(int points) { return Points.Times(points, Rate.Value); }
 
-        internal static int Total(int level) { return Mathf.Max(0, (level - 1) * (Game + Extra)); }
-    }
+        internal static int Total(int level, float rate) { return Points.Times(Mathf.Max(0, (level - 1) * Game), rate); }
 
-    [HarmonyPatch(typeof(SaveLoadControllerSub), "ReconcileUnspentStatPointsAfterLoad")]
-    internal static class PointsOnLoad
-    {
-        private const string Unspent = "Player.Ability.UnspentStatPoints";
-        private static readonly StablePropertyKey[] Keys = { StablePropertyKey.StrengthPoint, StablePropertyKey.VitalityPoint, StablePropertyKey.DexterityPoint, StablePropertyKey.IntelligencePoint, StablePropertyKey.DomesticationPoint };
-
-        private static void Postfix(PlayerProfileCmpt ____playerProfile, GlobalParameterCmpt ____globalParameter)
-        {
-            if (LevelPoints.Extra == 0 || ____playerProfile == null || ____playerProfile.playerProperty == null || ____globalParameter == null) { return; }
-            List<PropertyDefinition> p = ____playerProfile.playerProperty;
-            int level = Mathf.RoundToInt(p.GetStableValue(StablePropertyKey.Level)), spent = Keys.Sum(k => Mathf.RoundToInt(p.GetStableValue(k)));
-            int free = Mathf.Max(0, LevelPoints.Total(level) - spent);
-            ____globalParameter.SetInt(Unspent, free);
-            Plugin.Log.LogInfo("Очки характеристик: уровень " + level + ", распределено " + spent + ", свободно " + free);
-        }
+        internal static int Total(int level) { return Total(level, Rate.Value); }
     }
 
     [HarmonyPatch]
@@ -257,7 +244,7 @@ namespace ElvenWatcherTweaks
 
         private static void Postfix(PlayscriptNodeData data, int __state)
         {
-            int extra = (Level(data) - __state) * LevelPoints.Extra;
+            int now = Level(data), extra = LevelPoints.Total(now) - LevelPoints.Total(__state) - (now - __state) * LevelPoints.Game;
             if (extra > 0) { data._globalParameter.SetInt(Unspent, data._globalParameter.GetInt(Unspent) + extra); }
         }
     }
@@ -265,6 +252,6 @@ namespace ElvenWatcherTweaks
     [HarmonyPatch(typeof(BattleExpPerformanceApi), "GetDisplayStatPoints")]
     internal static class PointsShown
     {
-        private static void Postfix(int realUnspent, ref int __result) { __result += (__result - realUnspent) / LevelPoints.Game * LevelPoints.Extra; }
+        private static void Postfix(int realUnspent, ref int __result) { __result = realUnspent + LevelPoints.Scale(__result - realUnspent); }
     }
 }

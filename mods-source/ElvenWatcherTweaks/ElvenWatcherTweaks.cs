@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.39.0.0")]
+[assembly: AssemblyVersion("1.40.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.39.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.40.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -133,7 +133,7 @@ namespace ElvenWatcherTweaks
             typeof(ExtraSkillBinding), typeof(ExtraSkillButton), typeof(ExtraSkillOldPaths),
             typeof(ForgePage), typeof(NewSkillDefinitions), typeof(NewSkillProgress), typeof(NewSkillNodes), typeof(NewSkillTexts),
             typeof(PassiveTauntBinding), typeof(EnglishKeyNames), typeof(ExpeditionPage), typeof(ExpeditionCorner), typeof(KillGold),
-            typeof(LongArrows), typeof(PointsOnLoad), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
+            typeof(LongArrows), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
             typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
             typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
             typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(TitleMenu), typeof(BonusPointsOnLoad), typeof(TalentPointEarned), typeof(SkillPointsByLevel), typeof(SkillPageFound), typeof(SkillPointsShown),
@@ -375,7 +375,6 @@ namespace ElvenWatcherTweaks
                 float sword = Mathf.Round(GUILayout.HorizontalSlider(Reach.Sword.Value, 1f, 2f) * 20f) / 20f;
                 if (Mathf.Abs(sword - Reach.Sword.Value) > 0.001f) { Reach.Sword.Value = sword; }
                 if (Reach.Pending) { GUILayout.Label("Дальность и время навыков изменятся после перезапуска"); }
-                LevelPoints.Enabled.Value = GUILayout.Toggle(LevelPoints.Enabled.Value, " 5 очков характеристик за уровень вместо 4 (при загрузке сейва)");
             }
             else if (_tab == 2)
             {

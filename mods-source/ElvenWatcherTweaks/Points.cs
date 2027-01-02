@@ -14,9 +14,9 @@ using UnityEngine;
 
 namespace ElvenWatcherTweaks
 {
-    // Skill points and talent points in a multiple of the game's own number.
+    // Attribute, skill and talent points in a multiple of the game's own number.
     //
-    // Skill points the game counts from the level every time, so a multiple of that count is at once true for all past levels, in any
+    // Attribute and skill points the game counts from the level every time, so a multiple of that count is at once true for all past levels, in any
     // save. Talent points it only keeps as a number that grows; there the save itself remembers how many of them came from here
     // (BonusKey). What the game has given = everything owned, free and spent, less that bonus. So the bonus can be made right again at
     // any time: for points earned without the mod, and back down when the multiple is lowered.
@@ -78,6 +78,52 @@ namespace ElvenWatcherTweaks
                 try { AccessTools.Method(typeof(InventoryControllerSub), step, new[] { typeof(int) }).Invoke(Page, new object[] { job }); }
                 catch (Exception e) { Plugin.Log.LogInfo("Страница навыков обновится при открытии (" + step + "): " + (e.InnerException ?? e).Message); }
             }
+        }
+
+        // --- attributes ---
+
+        internal const string FreeKey = "Player.Ability.UnspentStatPoints", AttributeKey = "ElvenWatcherTweaks.AttributeRatePercent";
+        // Command decides how many partners fit into a party, so it is the last to lose its points
+        private static readonly StablePropertyKey[] Stats = { StablePropertyKey.StrengthPoint, StablePropertyKey.VitalityPoint, StablePropertyKey.DexterityPoint, StablePropertyKey.IntelligencePoint };
+
+        private static int Of(PlayerProfileCmpt p, StablePropertyKey k) { return Mathf.RoundToInt(p.playerProperty.GetStableValue(k)); }
+
+        internal static int AttributeSpent(PlayerProfileCmpt p) { return Stats.Sum(k => Of(p, k)) + Of(p, StablePropertyKey.DomesticationPoint); }
+
+        internal static int AttributeTotal(PlayerProfileCmpt p, float rate) { return LevelPoints.Total(Of(p, StablePropertyKey.Level), rate); }
+
+        // Returns what was reset.
+        private static string SetAttributes(PlayerProfileCmpt p, GlobalParameterCmpt g)
+        {
+            string reset = "";
+            int now = Mathf.RoundToInt(LevelPoints.Rate.Value * 100f), total = AttributeTotal(p, LevelPoints.Rate.Value), spent = AttributeSpent(p);
+            if (spent > total && now < g.GetInt(AttributeKey, 125)) // 125: saves from before the slider had five points for four
+            {
+                foreach (StablePropertyKey k in Stats) { p.playerProperty.SetStableValue(k, 0f); }
+                int command = Of(p, StablePropertyKey.DomesticationPoint);
+                reset = command > total ? "характеристики" : "характеристики (кроме Command)";
+                if (command > total) { p.playerProperty.SetStableValue(StablePropertyKey.DomesticationPoint, total); }
+                spent = AttributeSpent(p);
+            }
+            g.SetInt(AttributeKey, now);
+            g.SetInt(FreeKey, Mathf.Max(0, total - spent));
+            Plugin.Log.LogInfo("Очки характеристик: x" + LevelPoints.Rate.Value.ToString("0.##") + ", всего " + total + ", распределено " + spent + ", свободно " + Mathf.Max(0, total - spent) + (reset.Length > 0 ? ", сброшены" : ""));
+            return reset;
+        }
+
+        // In the running game the figures that follow from the attributes and the page have to be made anew; after loading the game does it.
+        private static void ShowAttributes(PlayerProfileCmpt p)
+        {
+            try
+            {
+                var defs = UnityEngine.Object.FindObjectOfType<GlobalDefinitionContainerCmpt>(true);
+                if (defs != null) { NekokoGameFormula.ReCountUsingBaseTemplateAndFivePointsInPlace(p.playerProperty, defs); }
+                var handle = UnityEngine.Object.FindObjectOfType<InventoryHandle>(true);
+                if (Page == null || handle == null || handle.playerLoadoutPanelContext == null) { return; }
+                if (handle.playerLoadoutPanelHandle != null) { Page.SyncContextFromPlayer(handle.playerLoadoutPanelContext, handle.playerLoadoutPanelHandle); }
+                if (handle.loadoutPanelHandle != null) { Page.SyncContextFromPlayer(handle.playerLoadoutPanelContext, handle.loadoutPanelHandle); }
+            }
+            catch (Exception e) { Plugin.Log.LogWarning("Страница характеристик обновится при открытии: " + e.Message); }
         }
 
         // --- talents ---
@@ -151,10 +197,13 @@ namespace ElvenWatcherTweaks
         // --- when ---
 
         // After loading a save, and after the slider has been applied. Returns what was reset.
-        internal static string Settle(PlayerProfileCmpt p, GlobalParameterCmpt g)
+        internal static string Settle(PlayerProfileCmpt p, GlobalParameterCmpt g, bool live = false)
         {
             if (p == null || g == null || p.playerProperty == null) { return ""; }
             var reset = new List<string>();
+            string stats = SetAttributes(p, g);
+            if (stats.Length > 0) { reset.Add(stats); }
+            if (live) { ShowAttributes(p); }
             int now = Mathf.RoundToInt(Skill.Value * 100f);
             if (now < g.GetInt(RateKey, 100)) // only a lowered multiple takes skills away, never a change of prices
             {
@@ -192,19 +241,22 @@ namespace ElvenWatcherTweaks
 
         // --- the sliders: nothing changes until the button is pressed ---
 
-        private static float _skill = -1f, _talent = -1f, _nextText;
+        private static float _stat, _skill = -1f, _talent = -1f, _nextText;
         private static string _text = "";
         private static bool _can;
 
         internal static void Draw(GlobalParameterCmpt g, Action<string> say)
         {
-            if (_skill < 0f) { _skill = Skill.Value; _talent = Talent.Value; }
+            if (_skill < 0f) { _stat = LevelPoints.Rate.Value; _skill = Skill.Value; _talent = Talent.Value; }
+            GUILayout.Label("Очки характеристик: x" + _stat.ToString("0.##") + (_stat == 1f ? " (как в игре, 4 за уровень)" : ", " + (_stat * 4f).ToString("0.#") + " за уровень"));
+            float stat = Mathf.Round(GUILayout.HorizontalSlider(_stat, 1f, 10f) * 4f) / 4f;
             GUILayout.Label("Очки навыков: x" + _skill.ToString("0.#") + (_skill == 1f ? " (как в игре, 2 за уровень)" : ", " + (_skill * 2f).ToString("0.#") + " за уровень"));
             float skill = Mathf.Round(GUILayout.HorizontalSlider(_skill, 1f, 10f) * 2f) / 2f;
             GUILayout.Label("Очки талантов: x" + _talent.ToString("0.#") + (_talent == 1f ? " (как в игре)" : ""));
             float talent = Mathf.Round(GUILayout.HorizontalSlider(_talent, 1f, 10f) * 2f) / 2f;
-            bool moved = skill != _skill || talent != _talent;
+            bool moved = stat != _stat || skill != _skill || talent != _talent;
             if (Event.current.type == EventType.Layout && Time.unscaledTime >= _nextText) { _nextText = Time.unscaledTime + 0.5f; _text = Explain(g, out _can); }
+            _stat = stat;
             _skill = skill;
             _talent = talent;
             if (moved) { _nextText = 0f; }
@@ -213,29 +265,40 @@ namespace ElvenWatcherTweaks
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Применить"))
             {
+                LevelPoints.Rate.Value = _stat;
                 Skill.Value = _skill;
                 Talent.Value = _talent;
-                string reset = Settle(Profile, g);
+                string reset = Settle(Profile, g, true);
                 _nextText = 0f;
                 say(reset.Length == 0 ? "Очки пересчитаны" : "Сброшены " + reset + ", очки свободны");
             }
-            if (GUILayout.Button("Отмена")) { _skill = Skill.Value; _talent = Talent.Value; _nextText = 0f; }
+            if (GUILayout.Button("Отмена")) { _stat = LevelPoints.Rate.Value; _skill = Skill.Value; _talent = Talent.Value; _nextText = 0f; }
             GUILayout.EndHorizontal();
         }
 
         private static string Explain(GlobalParameterCmpt g, out bool can)
         {
             can = false;
-            if (_skill == Skill.Value && _talent == Talent.Value) { return ""; }
+            if (_stat == LevelPoints.Rate.Value && _skill == Skill.Value && _talent == Talent.Value) { return ""; }
             PlayerProfileCmpt p = Profile;
             if (p == null || g == null || p.playerProperty == null || p.playerProperty.Count == 0 || p.playerProperty.GetStableValue(StablePropertyKey.Level) < 1f) { return "Сначала загрузите сохранение"; }
             if (Companions.Battle != null && Companions.Battle.isOpen) { return "Во время боя менять нельзя"; }
             Count c;
             if (!Talents(p, g, _talent, out c)) { return "Таланты ещё не загружены"; }
             can = true;
-            string text = "Навыки: всего " + SkillTotal(p, Skill.Value) + " > " + SkillTotal(p, _skill) + " на класс. Таланты: " + (c.Free + c.Spent) + " > " + c.Total;
+            var changes = new List<string>();
+            if (_stat != LevelPoints.Rate.Value) { changes.Add("Характеристики: было " + AttributeTotal(p, LevelPoints.Rate.Value) + ", станет " + AttributeTotal(p, _stat)); }
+            if (_skill != Skill.Value) { changes.Add("Навыки на класс: было " + SkillTotal(p, Skill.Value) + ", станет " + SkillTotal(p, _skill)); }
+            if (_talent != Talent.Value) { changes.Add("Таланты: было " + (c.Free + c.Spent) + ", станет " + c.Total); }
+            string text = string.Join("\n", changes.ToArray());
             List<string> reset = _skill < Skill.Value ? Over(p, _skill).Select(job => "навыки (" + Jobs[job] + ")").ToList() : new List<string>();
             if (c.Over) { reset.Add("таланты"); }
+            if (_stat < LevelPoints.Rate.Value && AttributeSpent(p) > AttributeTotal(p, _stat))
+            {
+                bool command = Of(p, StablePropertyKey.DomesticationPoint) > AttributeTotal(p, _stat);
+                reset.Insert(0, command ? "характеристики" : "характеристики (кроме Command)");
+                if (command) { text += "\nCommand тоже уменьшится: проверьте, помещается ли отряд"; }
+            }
             return reset.Count == 0 ? text : text + "\nПотрачено больше, чем останется. Будут сброшены: " + string.Join(", ", reset.ToArray());
         }
     }
@@ -277,14 +340,16 @@ namespace ElvenWatcherTweaks
         {
             yield return AccessTools.DeclaredMethod(typeof(InventoryControllerSub), "GetSkillPointsForPage");
             yield return AccessTools.DeclaredMethod(typeof(RedDotPointUtility), "HasUpgradableSkill");
+            yield return AccessTools.DeclaredMethod(typeof(RedDotPointUtility), "HasStatPoints");
         }
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code, MethodBase original)
         {
             List<CodeInstruction> all = code.ToList();
             int at = all.FindIndex(1, c => c.opcode == OpCodes.Mul);
-            if (at < 1 || all[at - 1].opcode != OpCodes.Ldc_I4_2) { throw new InvalidOperationException("подсчёт очков навыков изменился: " + original.Name); }
-            all.Insert(at + 1, new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Points), "Scale")));
+            bool stats = original.Name == "HasStatPoints"; // (level - 1) * 4
+            if (at < 1 || all[at - 1].opcode != (stats ? OpCodes.Ldc_I4_4 : OpCodes.Ldc_I4_2)) { throw new InvalidOperationException("подсчёт очков навыков изменился: " + original.Name); }
+            all.Insert(at + 1, new CodeInstruction(OpCodes.Call, AccessTools.Method(stats ? typeof(LevelPoints) : typeof(Points), "Scale")));
             return all;
         }
     }
