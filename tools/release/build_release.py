@@ -20,6 +20,9 @@ PLUGINS = 'BepInEx/plugins/'
 # Files that are new in the repository go into the game only from these places: next to the mods there are sources and tools too.
 NEW = re.compile(r'ElvenWatcherTweaks/[^/]+\.cs$|HeroineOutfits/outfits/.+\.(outfit|png)$|MenuHeroine/redrawn/.+\.(outfit|attacks|masks)$|SceneOutfits/assets/.+\.(png|bin)$|[^/]+/[^/]+\.(dll|masks)$')
 
+# Settings belong to the player: the mods write them on the first start, with the game's own values.
+DROP = 'BepInEx/config/'
+
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -124,14 +127,14 @@ def build(args):
             fetch(assets[m['asset']]['browser_download_url'], kept)
             if kept.stat().st_size != m['size'] or file_sha(kept) != m['sha256']:
                 sys.exit(f'Пакет «{label}» из {before} не совпал с контрольной суммой.')
-            if label not in todo:
+            if label not in todo and not any(p.startswith(DROP) for p in m['files']):
                 modules.append({k: m[k] for k in ('label', 'asset', 'sha256', 'size', 'files')})
                 print(f'  без изменений  {label}', flush=True)
                 continue
             with zipfile.ZipFile(kept) as z:
-                contents = {path: z.read(ROOT + path) for path in m['files']}
+                contents = {path: z.read(ROOT + path) for path in m['files'] if not path.startswith(DROP)}
             kept.unlink()
-        for path, file in todo[label].items():
+        for path, file in todo.get(label, {}).items():
             contents[path] = file.read_bytes()
         part = out / 'part.tmp'
         pack(part, contents)
@@ -140,7 +143,7 @@ def build(args):
         part.rename(out / asset)
         modules.append({'label': label, 'asset': asset, 'sha256': digest, 'size': (out / asset).stat().st_size,
                         'files': {p: sha(contents[p]) for p in sorted(contents)}})
-        print(f'  НОВЫЙ          {label}: ' + ', '.join(sorted(p.split('/')[-1] for p in todo[label])), flush=True)
+        print(f'  НОВЫЙ          {label}: ' + ', '.join(sorted(p.split('/')[-1] for p in todo.get(label, {}))), flush=True)
     (out / f'ElvenWatcherMods-modules-{args.tag}.json').write_text(
         json.dumps({'format': 1, 'tag': args.tag, 'modules': modules}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (out / 'ElvenWatcherLauncher.exe').write_bytes(Path(args.launcher).read_bytes())
