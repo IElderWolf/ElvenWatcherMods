@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.38.0.0")]
+[assembly: AssemblyVersion("1.39.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.38.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.39.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -105,6 +105,7 @@ namespace ElvenWatcherTweaks
             Spawns.Bind(Config);
             Calm.Bind(Config);
             Updates.Bind(Config);
+            Points.Bind(Config);
             _painter = gameObject.AddComponent<Painter>();
             _painter.Draw = () => { long since = Measure.Now; DrawGui(); Measure.Mine(since); };
             _painter.enabled = false;
@@ -135,7 +136,8 @@ namespace ElvenWatcherTweaks
             typeof(LongArrows), typeof(PointsOnLoad), typeof(PointsRecount), typeof(PointsOnLevelUp), typeof(PointsShown), typeof(FocusGain), typeof(FocusFull),
             typeof(FrostHit), typeof(FrostCrit), typeof(PassiveBinding), typeof(WoundHit), typeof(WoundCrit), typeof(WoundTick), typeof(ExtraBarTick),
             typeof(ExtraSlotsAdd), typeof(ExtraSlotsSave), typeof(ExtraSlotsClear), typeof(ExtraSlotsLoad),
-            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(TitleMenu), typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
+            typeof(TamingCooldown), typeof(TamingCancelled), typeof(TamingFinished), typeof(SpecimenRoll), typeof(FlurryArrowLook), typeof(TitleMenu), typeof(BonusPointsOnLoad), typeof(TalentPointEarned), typeof(SkillPointsByLevel), typeof(SkillPageFound), typeof(SkillPointsShown),
+            typeof(WorkbenchLevels), typeof(SpawnField), typeof(SpawnOrder),
             typeof(MoreHit), typeof(MoreCrit), typeof(RainAim), typeof(MeteorAim), typeof(LeapAim), typeof(LongChoice), typeof(LevelPrices)
         };
 
@@ -154,6 +156,7 @@ namespace ElvenWatcherTweaks
             Measure.Since("[моды на наряды]", since);
             SkillLook.Tick();
             SkillPages.Tick();
+            if (BonusPointsOnLoad.Note != null) { Toast(BonusPointsOnLoad.Note); BonusPointsOnLoad.Note = null; }
             IInputSystem input = UnityInput.Current;
             if (input.GetKeyDown(_menuKey.Value)) { _open = !_open; }
             if (input.GetKeyDown(_editorKey.Value)) { _editor.Open = !_editor.Open; }
@@ -353,6 +356,7 @@ namespace ElvenWatcherTweaks
             else if (_tab == 1)
             {
                 if (_outfits.Found && GUILayout.Button((_outfitsOpen ? "< " : "") + "Наряды героини: " + _outfits.Current() + (_outfitsOpen ? "" : " >"), GUILayout.Height(30))) { _outfitsOpen = !_outfitsOpen; _skillsOpen = false; }
+                Points.Draw(Params, Toast);
                 if (ExtraSlots.Ready)
                 {
                     GUILayout.Label("Навыки на кнопки 1-5 ставятся на странице навыков игры");
