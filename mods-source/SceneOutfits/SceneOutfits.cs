@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -9,16 +10,19 @@ using HarmonyLib;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.2")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.6")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
-public sealed class SceneOutfits : BaseUnityPlugin {
+public sealed partial class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
  object plugin;
  static SceneOutfits instance;
  Harmony sceneHooks;
  FieldInfo galleryRenderer;
- FieldInfo outfitField,hairField,shadesField,originalField;
+ FieldInfo shadesField,originalField;
+ ConfigEntry<string> outfitSetting,hairSetting;
+ bool lookRefreshQueued;
  MethodInfo findHair;
  string root,look;
  float nextScan;
@@ -40,7 +44,9 @@ public sealed class SceneOutfits : BaseUnityPlugin {
  sealed class GraphicBinding {
   public SkeletonDataAsset asset;
   public Spine.Skeleton skeleton;
+  public bool canvasTextureApplied;
   public readonly List<GraphicState> states=new List<GraphicState>();
+  public readonly Dictionary<Texture,Texture> pages=new Dictionary<Texture,Texture>();
  }
  readonly Dictionary<SkeletonGraphic,GraphicBinding> graphics=new Dictionary<SkeletonGraphic,GraphicBinding>();
  void Awake(){
@@ -49,19 +55,19 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    Type t=Type.GetType("HeroineOutfits.Plugin, HeroineOutfits",true);
    plugin=t.GetField("Instance",Flags).GetValue(null);
    if(plugin==null)throw new Exception("HeroineOutfits is not ready");
-   outfitField=t.GetField("_outfit",Flags);hairField=t.GetField("_hair",Flags);
+   outfitSetting=(ConfigEntry<string>)t.GetField("_outfit",Flags).GetValue(plugin);
+   hairSetting=(ConfigEntry<string>)t.GetField("_hair",Flags).GetValue(plugin);
    Type h=t.Assembly.GetType("HeroineOutfits.HairColour",true);
    findHair=h.GetMethod("Find",Flags);shadesField=h.GetField("Shades",Flags);originalField=h.GetField("Original",Flags);
-   using(var r=new BinaryReader(File.OpenRead(Path.Combine(root,"clothlut.bin")),Encoding.UTF8)){
-    int n=r.ReadInt32();
-    for(int i=0;i<n;i++){
-     string name=Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
-     var table=new short[4096*3];for(int j=0;j<table.Length;j++)table[j]=r.ReadInt16();
-     palettes[name]=table;
-    }
-   }
+   ReadPalettes(Path.Combine(root,"clothlut.bin"),palettes);
+   string fabricPath=Path.Combine(root,"fabriclut.bin");
+   if(File.Exists(fabricPath))ReadPalettes(fabricPath,fabricPalettes);
+   string galleryPath=Path.Combine(root,"gallerylut.bin");
+   if(File.Exists(galleryPath))ReadPalettes(galleryPath,galleryPalettes);
    instance=this;
    InstallSceneHooks();
+   outfitSetting.SettingChanged+=OnLookChanged;
+   hairSetting.SettingChanged+=OnLookChanged;
   }catch(Exception e){plugin=null;Logger.LogError(e);}
  }
  Texture2D Load(string path){
@@ -78,7 +84,7 @@ public sealed class SceneOutfits : BaseUnityPlugin {
   if(!File.Exists(maskPath))return null;
   Texture2D cached;if(textures.TryGetValue(name,out cached))return cached;
   string imagePath=Path.Combine(root,"originals",name+".png");if(!File.Exists(imagePath))return null;
-  Texture2D image=null,mask=null;
+  Texture2D image=null,mask=null,details=null;
   try{
    image=Load(imagePath);mask=Load(maskPath);
    if(image.width!=mask.width||image.height!=mask.height||image.width!=source.width||image.height!=source.height)return null;
@@ -87,23 +93,34 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    Color32[] to=colour==null?null:(Color32[])shadesField.GetValue(colour);
    Color32[] from=(Color32[])originalField.GetValue(null);
    short[] lut;palettes.TryGetValue(outfit,out lut);
+   short[] fabric;
+   Color32[] detailMask=null;
+   bool updatedPalette=fabricPalettes.TryGetValue(outfit,out fabric);
+   bool preserveClothing=name=="HCG_08"||name=="HCG_08_2";
+   if(preserveClothing)lut=null;
+   if(updatedPalette&&!preserveClothing){
+    string detailPath=Path.Combine(root,"fabric-masks",name+".png");
+    if(File.Exists(detailPath)){
+     details=Load(detailPath);
+     if(details.width==image.width&&details.height==image.height)detailMask=details.GetPixels32();
+    }
+   }
    for(int i=0;i<p.Length;i++){
     Color32 c=p[i];int shade=m[i].r,alpha=c.a;
     if(alpha==0)continue;
-    if(to!=null&&shade>=1&&shade<=5){
+    if(shade>=1&&shade<=5){
+     if(to==null)continue;
      Color32 a=from[shade-1],b=to[shade-1];
      c.r=Clamp(c.r+(b.r-a.r)*alpha/255);c.g=Clamp(c.g+(b.g-a.g)*alpha/255);c.b=Clamp(c.b+(b.b-a.b)*alpha/255);
-    }else if(lut!=null&&m[i].g!=0){
-     int index=(((c.r>>4)<<8)|((c.g>>4)<<4)|(c.b>>4))*3;
-     c.r=Clamp(c.r+lut[index]*alpha/255);c.g=Clamp(c.g+lut[index+1]*alpha/255);c.b=Clamp(c.b+lut[index+2]*alpha/255);
-    }
+    }else if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,updatedPalette);
+    else if(detailMask!=null&&detailMask[i].r!=0)c=PaintCloth(c,fabric,detailMask[i].r,true);
     p[i]=c;
    }
    image.SetPixels32(p);image.filterMode=source.filterMode;image.wrapMode=source.wrapMode;
    image.name="SceneOutfit_"+name;image.Apply(false,true);
    textures[name]=image;Logger.LogInfo("Scene atlas updated: "+name);
    var result=image;image=null;return result;
-  }finally{if(image!=null)Destroy(image);if(mask!=null)Destroy(mask);}
+  }finally{if(image!=null)Destroy(image);if(mask!=null)Destroy(mask);if(details!=null)Destroy(details);}
  }
  void InstallSceneHooks(){
   sceneHooks=new Harmony("user.elvenwatcher.sceneoutfits.start");
@@ -117,6 +134,41 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    "AfterRendererInitialize", true);
   var settlement=AccessTools.TypeByName("UI.NekokoUI.BattleSettlement.BattleSettlementControllerSub");
   if(settlement!=null)PatchStart(AccessTools.Method(settlement,"UpdateSpine"),"AfterGallerySelection",true);
+  PatchStart(AccessTools.Method(typeof(SkeletonGraphic),"UpdateMeshSingleCanvasRenderer"),"AfterSingleCanvasMesh",true);
+  PatchStart(AccessTools.Method(typeof(SkeletonGraphic),"UpdateMeshMultipleCanvasRenderers"),"AfterMultipleCanvasMeshes",true);
+  InstallGalleryHook();
+ }
+ static Texture TextureForSubmesh(GraphicBinding binding,Material material){
+  Texture replacement;
+  return material!=null&&material.mainTexture!=null&&binding.pages.TryGetValue(material.mainTexture,out replacement)?replacement:null;
+ }
+ static void AfterSingleCanvasMesh(SkeletonGraphic __instance,SkeletonRendererInstruction __0){
+  var current=instance;
+  GraphicBinding binding;
+  if(current==null||__instance==null||__0==null||!current.graphics.TryGetValue(__instance,out binding))return;
+  var meshes=__0.submeshInstructions;
+  if(meshes.Count==0)return;
+  Texture replacement=TextureForSubmesh(binding,meshes.Items[0].material);
+  if(replacement!=null)current.ApplyCanvasTexture(__instance.canvasRenderer,replacement,binding);
+ }
+ static void AfterMultipleCanvasMeshes(SkeletonGraphic __instance,SkeletonRendererInstruction __0){
+  var current=instance;
+  GraphicBinding binding;
+  if(current==null||__instance==null||__0==null||!current.graphics.TryGetValue(__instance,out binding))return;
+  var meshes=__0.submeshInstructions;
+  var canvases=__instance.canvasRenderers;
+  if(canvases==null)return;
+  int count=Math.Min(meshes.Count,canvases.Count);
+  for(int i=0;i<count;i++){
+   Texture replacement=TextureForSubmesh(binding,meshes.Items[i].material);
+   if(replacement!=null&&canvases[i]!=null)current.ApplyCanvasTexture(canvases[i],replacement,binding);
+  }
+ }
+ void ApplyCanvasTexture(CanvasRenderer canvas,Texture replacement,GraphicBinding binding){
+  canvas.SetTexture(replacement);
+  if(binding.canvasTextureApplied)return;
+  binding.canvasTextureApplied=true;
+  Logger.LogInfo("CG canvas texture applied: "+binding.asset.name+"; "+replacement.name);
  }
  void PatchStart(MethodInfo target,string callback,bool postfix){
   if(target==null){Logger.LogWarning("Missing scene hook: "+callback);return;}
@@ -167,15 +219,30 @@ public sealed class SceneOutfits : BaseUnityPlugin {
  }
  bool RefreshLook(out string outfit,out string hair){
   int current=SceneManager.GetActiveScene().handle;
-  outfit=((ConfigEntry<string>)outfitField.GetValue(plugin)).Value??"";
-  hair=((ConfigEntry<string>)hairField.GetValue(plugin)).Value??"";
+  outfit=outfitSetting.Value??"";
+  hair=hairSetting.Value??"";
   string key=outfit+"\n"+hair;
   if(sceneHandle!=current||look!=key){Clear();sceneHandle=current;look=key;}
   return outfit.Length!=0||hair.Length!=0;
  }
+ void OnLookChanged(object sender,EventArgs args){
+  if(lookRefreshQueued||plugin==null||!gameObject.activeInHierarchy)return;
+  lookRefreshQueued=true;
+  // Refresh after the wardrobe has committed both settings. The optimization
+  // plugin may disable Update on this component, so do not depend on polling.
+  StartCoroutine(RefreshOnNextFrame());
+ }
+ IEnumerator RefreshOnNextFrame(){
+  yield return null;
+  lookRefreshQueued=false;
+  RefreshActiveScenes();
+ }
  void Update(){
   if(plugin==null||Time.realtimeSinceStartup<nextScan)return;
   nextScan=Time.realtimeSinceStartup+0.25f;
+  RefreshActiveScenes();
+ }
+ void RefreshActiveScenes(){
   try{
    string outfit,hair;
    if(!RefreshLook(out outfit,out hair))return;
@@ -241,12 +308,13 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    Texture source=material.mainTexture;
    if(source==null||!seen.Add(source))continue;
    Texture replacement=Replacement(source,outfit,hair);
+   if(replacement!=null)binding.pages[source]=replacement;
    if(!graphic.allowMultipleCanvasRenderers){
-    if(replacement!=null){
+    if(replacement!=null&&binding.states.Count==0){
      binding.states.Add(new GraphicState{single=true,previous=graphic.OverrideTexture,replacement=replacement});
      graphic.OverrideTexture=replacement;
     }
-    break;
+    continue;
    }
    if(replacement==null)continue;
    Texture previous;
@@ -255,8 +323,10 @@ public sealed class SceneOutfits : BaseUnityPlugin {
    graphic.CustomTextureOverride[source]=replacement;
   }
   graphics.Add(graphic,binding);
-  if(binding.states.Count>0)
-   Logger.LogInfo("CG graphic applied: "+asset.name+" ("+binding.states.Count+" atlas pages)");
+  if(binding.states.Count>0){
+   graphic.SetVerticesDirty();
+   Logger.LogInfo("CG graphic applied: "+asset.name+"; outfit="+outfit+"; hair="+hair+" ("+binding.states.Count+" atlas pages)");
+  }
  }
  void UnbindGraphic(SkeletonGraphic graphic,GraphicBinding binding){
   if(graphic!=null){
@@ -271,9 +341,11 @@ public sealed class SceneOutfits : BaseUnityPlugin {
     else graphic.CustomTextureOverride.Remove(state.source);
    }
   }
+  if(graphic!=null&&binding.states.Count>0)graphic.SetVerticesDirty();
   graphics.Remove(graphic);
  }
  void Clear(){
+  ClearGallery();
   foreach(var item in skeletons){
    if(item.Key==null)continue;
    foreach(var state in item.Value){
@@ -291,5 +363,159 @@ public sealed class SceneOutfits : BaseUnityPlugin {
   foreach(var m in created)if(m!=null)Destroy(m);created.Clear();
   foreach(var t in textures.Values)if(t!=null)Destroy(t);textures.Clear();
  }
- void OnDestroy(){if(instance==this)instance=null;if(sceneHooks!=null)sceneHooks.UnpatchSelf();Clear();}
+ void OnDestroy(){
+  if(outfitSetting!=null)outfitSetting.SettingChanged-=OnLookChanged;
+  if(hairSetting!=null)hairSetting.SettingChanged-=OnLookChanged;
+  if(instance==this)instance=null;
+  if(sceneHooks!=null)sceneHooks.UnpatchSelf();
+  Clear();
+ }
+}
+
+public sealed partial class SceneOutfits {
+ readonly Dictionary<string,short[]> fabricPalettes=new Dictionary<string,short[]>();
+ readonly Dictionary<string,short[]> galleryPalettes=new Dictionary<string,short[]>();
+ readonly Dictionary<Image,Sprite> gallerySwaps=new Dictionary<Image,Sprite>();
+ readonly Dictionary<Sprite,Sprite> galleryPainted=new Dictionary<Sprite,Sprite>();
+ MethodInfo collectGalleryImages;
+ FieldInfo galleryImages,galleryStreamer;
+ float nextGalleryRefresh;
+
+ static void ReadPalettes(string path,Dictionary<string,short[]> destination){
+  using(var reader=new BinaryReader(File.OpenRead(path),Encoding.UTF8)){
+   int count=reader.ReadInt32();
+   for(int i=0;i<count;i++){
+    string name=Encoding.UTF8.GetString(reader.ReadBytes(reader.ReadInt32()));
+    var table=new short[4096*3];
+    for(int j=0;j<table.Length;j++)table[j]=reader.ReadInt16();
+    destination[name]=table;
+   }
+  }
+ }
+ static Color32 PaintCloth(Color32 color,short[] palette,int mask,bool smooth){
+  int r=smooth?Math.Max(0,Math.Min(240,color.r-7)):color.r;
+  int g=smooth?Math.Max(0,Math.Min(240,color.g-7)):color.g;
+  int b=smooth?Math.Max(0,Math.Min(240,color.b-7)):color.b;
+  int index=(((r>>4)<<8)|((g>>4)<<4)|(b>>4))*3;
+  int opacity=color.a*mask;
+  int dr=palette[index],dg=palette[index+1],db=palette[index+2];
+  if(smooth){
+   dr=PaletteDelta(palette,index,r,g,b);
+   dg=PaletteDelta(palette,index+1,r,g,b);
+   db=PaletteDelta(palette,index+2,r,g,b);
+  }
+  color.r=Clamp(color.r+dr*opacity/65025);
+  color.g=Clamp(color.g+dg*opacity/65025);
+  color.b=Clamp(color.b+db*opacity/65025);
+  return color;
+ }
+ static int PaletteDelta(short[] palette,int index,int r,int g,int b){
+  int rs=r<240?768:0,gs=g<240?48:0,bs=b<240?3:0;
+  int x=r&15,y=g&15,z=b&15;
+  int a=(palette[index]*(16-z)+palette[index+bs]*z)*(16-y);
+  int c=(palette[index+gs]*(16-z)+palette[index+gs+bs]*z)*y;
+  int d=(palette[index+rs]*(16-z)+palette[index+rs+bs]*z)*(16-y);
+  int e=(palette[index+rs+gs]*(16-z)+palette[index+rs+gs+bs]*z)*y;
+  return ((a+c)*(16-x)+(d+e)*x)/4096;
+ }
+ void InstallGalleryHook(){
+  Type archive=AccessTools.TypeByName("UI.NekokoUI.MemoryArchive.MemoryArchivePanelControllerSub");
+  Type panel=AccessTools.TypeByName("UI.NekokoUI.MemoryArchive.MemoryArchivePanelHandleCmpt");
+  if(archive==null||panel==null)return;
+  galleryImages=AccessTools.Field(panel,"streamerOriginalSprites");
+  galleryStreamer=AccessTools.Field(panel,"appliedStreamerMode");
+  collectGalleryImages=AccessTools.Method(archive,"CollectCgImages");
+  if(galleryImages!=null&&galleryStreamer!=null&&collectGalleryImages!=null)
+   PatchStart(AccessTools.Method(archive,"RefreshStreamerMode"),"AfterGalleryRefresh",true);
+ }
+ static void AfterGalleryRefresh(Component __0){
+  var current=instance;
+  if(current==null||current.plugin==null||__0==null||!__0.gameObject.activeInHierarchy)return;
+  float now=Time.realtimeSinceStartup;
+  if(now<current.nextGalleryRefresh)return;
+  current.nextGalleryRefresh=now+.3f;
+  try{current.RefreshGallery(__0);}
+  catch(Exception error){current.Logger.LogWarning(error);current.nextGalleryRefresh=now+5f;}
+ }
+ void RefreshGallery(Component panel){
+  string outfit,hair;
+  RefreshLook(out outfit,out hair);
+  short[] leather,green;
+  if((bool)galleryStreamer.GetValue(panel)||!galleryPalettes.TryGetValue(outfit+"/leather",out leather)
+     ||!galleryPalettes.TryGetValue(outfit+"/green",out green))return;
+  var images=galleryImages.GetValue(panel) as IDictionary;
+  if(images==null){
+   collectGalleryImages.Invoke(null,new object[]{panel});
+   images=galleryImages.GetValue(panel) as IDictionary;
+  }
+  if(images==null)return;
+  foreach(DictionaryEntry entry in images){
+   var image=entry.Key as Image;
+   if(image==null||!image.gameObject.activeInHierarchy)continue;
+   object data=entry.Value;
+   var original=data.GetType().GetField("Item2").GetValue(data) as Sprite;
+   if(original==null||image.sprite!=original)continue;
+   Sprite painted;
+   if(!galleryPainted.TryGetValue(original,out painted)){
+    painted=PaintGallerySprite(original,leather,green);
+    galleryPainted.Add(original,painted);
+   }
+   if(painted==null)continue;
+   image.sprite=painted;
+   gallerySwaps[image]=original;
+  }
+ }
+ Sprite PaintGallerySprite(Sprite original,short[] leather,short[] green){
+  string name=original.name;
+  if(String.IsNullOrEmpty(name)||Path.GetFileName(name)!=name||name=="BOSS2_BHCG8")return null;
+  string sourcePath=Path.Combine(root,"gallery-originals",name+".png");
+  string maskPath=Path.Combine(root,"gallery-masks",name+".png");
+  if(!File.Exists(sourcePath)||!File.Exists(maskPath))return null;
+  Texture2D source=null,mask=null;
+  try{
+   source=Load(sourcePath);
+   mask=Load(maskPath);
+   Rect rect=original.rect;
+   if(source.width!=mask.width||source.height!=mask.height||
+      source.width!=Mathf.RoundToInt(rect.width)||source.height!=Mathf.RoundToInt(rect.height))return null;
+   Color32[] colors=source.GetPixels32(),weights=mask.GetPixels32();
+   for(int i=0;i<colors.Length;i++){
+    Color32 color=colors[i],weight=weights[i];
+    if(weight.g==0)continue;
+    int index=((54*color.r+183*color.g+19*color.b)>>8)*3;
+    int opacity=color.a*weight.g/255;
+    int tint=weight.b;
+    color.r=Clamp(color.r+(leather[index]*(255-tint)+green[index]*tint)*opacity/65025);
+    color.g=Clamp(color.g+(leather[index+1]*(255-tint)+green[index+1]*tint)*opacity/65025);
+    color.b=Clamp(color.b+(leather[index+2]*(255-tint)+green[index+2]*tint)*opacity/65025);
+    colors[i]=color;
+   }
+   source.SetPixels32(colors);
+   source.filterMode=original.texture.filterMode;
+   source.wrapMode=TextureWrapMode.Clamp;
+   source.Apply(false,true);
+   Vector2 pivot=new Vector2(original.pivot.x/rect.width,original.pivot.y/rect.height);
+   var result=Sprite.Create(source,new Rect(0,0,rect.width,rect.height),pivot,
+    original.pixelsPerUnit,0,SpriteMeshType.FullRect,original.border);
+   result.name="SceneOutfit_"+name;
+   result.hideFlags=HideFlags.HideAndDontSave;
+   source=null;
+   Logger.LogInfo("Gallery outfit applied: "+name);
+   return result;
+  }finally{if(source!=null)Destroy(source);if(mask!=null)Destroy(mask);}
+ }
+ void ClearGallery(){
+  foreach(var swap in gallerySwaps){
+   Sprite painted;
+   if(swap.Key!=null&&galleryPainted.TryGetValue(swap.Value,out painted)&&swap.Key.sprite==painted)
+    swap.Key.sprite=swap.Value;
+  }
+  gallerySwaps.Clear();
+  foreach(var sprite in galleryPainted.Values){
+   if(sprite==null)continue;
+   Destroy(sprite.texture);
+   Destroy(sprite);
+  }
+  galleryPainted.Clear();
+ }
 }
