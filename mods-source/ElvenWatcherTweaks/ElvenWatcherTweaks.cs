@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.36.0.0")]
+[assembly: AssemblyVersion("1.37.0.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.36.0")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.37.0")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -106,7 +106,7 @@ namespace ElvenWatcherTweaks
             Calm.Bind(Config);
             Updates.Bind(Config);
             _painter = gameObject.AddComponent<Painter>();
-            _painter.Draw = DrawGui;
+            _painter.Draw = () => { long since = Measure.Now; DrawGui(); Measure.Mine(since); };
             _painter.enabled = false;
             _editor = new PartnerEditor(Toast);
             _apText = _apValue.Value.ToString();
@@ -149,6 +149,7 @@ namespace ElvenWatcherTweaks
 
         private void Update()
         {
+            long since = Measure.Now;
             Calm.Tick();
             SkillLook.Tick();
             SkillPages.Tick();
@@ -174,6 +175,7 @@ namespace ElvenWatcherTweaks
             }
             bool seen = Seen;
             if (_painter.enabled != seen) { _painter.enabled = seen; }
+            Measure.Mine(since);
         }
 
         private void SetPassive(bool passive)
@@ -412,6 +414,7 @@ namespace ElvenWatcherTweaks
                 Look.Enabled.Value = GUILayout.Toggle(Look.Enabled.Value, " Оформление окон в стиле игры");
                 Updates.Enabled.Value = GUILayout.Toggle(Updates.Enabled.Value, " Сообщать об обновлениях модов в главном меню");
                 if (GUILayout.Button("Проверить обновления (сейчас " + Updates.Installed + ")")) { Updates.Check(true); }
+                if (!Measure.Running && GUILayout.Button("Замерить нагрузку (30 секунд)")) { _open = false; StartCoroutine(Measure.Run(Toast)); }
             }
             GUILayout.Space(4f);
             if (GUILayout.Button("Закрыть [" + _menuKey.Value + "]")) { _open = false; }
