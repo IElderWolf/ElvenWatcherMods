@@ -155,25 +155,32 @@ def gh(*command):
 
 
 def draft(args):
+    name = 'Elven Watcher Mods ' + args.tag
+
     def find():
-        return next((r for r in json.loads(gh('api', f'repos/{args.repo}/releases?per_page=50')) if r['tag_name'] == args.tag), None)
+        found = json.loads(gh('api', f'repos/{args.repo}/releases?per_page=50'))
+        # a draft that has lost its tag is known by its name
+        return next((r for r in found if r['tag_name'] == args.tag), None) or next((r for r in found if r['draft'] and r['name'] == name), None)
 
     text = Path(args.mods) / 'tools' / 'release' / 'notes' / (args.tag + '.md')
     release = find()
     if release and not release['draft']:
         sys.exit(f'{args.tag} уже опубликован, его файлы не меняю.')
-    if not release:
-        commit = subprocess.run(['git', '-C', args.mods, 'rev-parse', 'HEAD'], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
-        body = text.read_text(encoding='utf-8') if text.exists() else 'Обновление модов. Установка через лаунчер 1.2.'
-        gh('api', f'repos/{args.repo}/releases', '-f', 'tag_name=' + args.tag, '-f', 'target_commitish=' + commit,
-           '-f', 'name=Elven Watcher Mods ' + args.tag, '-f', 'body=' + body, '-F', 'draft=true')
-        for _ in range(10):
-            release = find()
-            if release:
-                break
-            time.sleep(3)
-    elif text.exists():  # the same draft built again: its text may have changed too
-        gh('api', '-X', 'PATCH', f'repos/{args.repo}/releases/{release["id"]}', '-f', 'body=' + text.read_text(encoding='utf-8'))
+    commit = subprocess.run(['git', '-C', args.mods, 'rev-parse', 'HEAD'], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+    body = text.read_text(encoding='utf-8') if text.exists() else release['body'] if release else 'Обновление модов. Установка через лаунчер.'
+    # All fields every time: GitHub takes the tag off a draft that is changed without naming it.
+    fields = ['-f', 'tag_name=' + args.tag, '-f', 'target_commitish=' + commit, '-f', 'name=' + name, '-f', 'body=' + body, '-F', 'draft=true']
+    if release:
+        gh('api', '-X', 'PATCH', f'repos/{args.repo}/releases/{release["id"]}', *fields)
+    else:
+        gh('api', f'repos/{args.repo}/releases', *fields)
+    for _ in range(10):
+        release = find()
+        if release and release['tag_name'] == args.tag:
+            break
+        time.sleep(3)
+    else:
+        sys.exit(f'GitHub не показывает черновик {args.tag}. Запустите сборку ещё раз.')
     files = {p.name: p for p in Path(args.out).iterdir()}
 
     def uploaded():
