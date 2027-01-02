@@ -14,7 +14,7 @@ namespace MenuHeroine
 {
     // The heroine of the main menu in the chosen outfit and hair colour. Scene Outfits already puts a new picture in place of the
     // game's one there and takes it away again; this mod only draws that picture: every piece of clothing with its own colours.
-    [BepInPlugin("user.elvenwatcher.menuheroine", "Elven Watcher Menu Heroine", "1.2.0")]
+    [BepInPlugin("user.elvenwatcher.menuheroine", "Elven Watcher Menu Heroine", "1.2.1")]
     [BepInDependency("user.elvenwatcher.sceneoutfits", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("user.elvenwatcher.heroineoutfits", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
