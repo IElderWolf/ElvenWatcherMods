@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Reflection;
 using System.Text;
 using BepInEx;
@@ -12,7 +13,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.8")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.9")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
 public sealed partial class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
@@ -85,60 +86,34 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
   if(String.IsNullOrEmpty(name)||Path.GetFileName(name)!=name)return null;
   string maskPath=Path.Combine(root,"masks",name+".png");
   if(!File.Exists(maskPath))return null;
-  Texture2D cached;if(textures.TryGetValue(name,out cached))return cached;
+  Texture2D cached;if(textures.TryGetValue(name,out cached)){lastUse[name]=Time.realtimeSinceStartup;return cached;}
   string imagePath=Path.Combine(root,"originals",name+".png");if(!File.Exists(imagePath))return null;
-  Texture2D image=null,mask=null,details=null;
+  DropUnused();
+  Texture2D image=null;
   try{
-   image=Load(imagePath);mask=Load(maskPath);
-   if(image.width!=mask.width||image.height!=mask.height||image.width!=source.width||image.height!=source.height)return null;
-   Color32[] p=image.GetPixels32(),m=mask.GetPixels32();
+   string detailPath=Path.Combine(root,"fabric-masks",name+".png");
+   if(!File.Exists(detailPath))detailPath=null;
+   Spans spans=ReadSpans(Path.Combine(root,"spans",name+".bin"),maskPath,detailPath);
+   if(spans==null)spans=SpansFromMasks(maskPath,detailPath);
+   if(spans.width!=source.width||spans.height!=source.height)return null;
+   image=Load(imagePath);
+   if(image.width!=spans.width||image.height!=spans.height)return null;
+   Color32[] p=image.GetPixels32();
    object colour=findHair.Invoke(null,new object[]{hair});
    Color32[] to=colour==null?null:(Color32[])shadesField.GetValue(colour);
    Color32[] from=(Color32[])originalField.GetValue(null);
-   short[] lut;palettes.TryGetValue(outfit,out lut);
-   short[] armor,plate;
+   short[] lut,armor,plate,fabric;
+   palettes.TryGetValue(outfit,out lut);
    armorPalettes.TryGetValue(outfit,out armor);
    armorPalettes.TryGetValue(outfit+"/plate",out plate);
-   short[] fabric;
-   Color32[] detailMask=null;
-   bool updatedPalette=fabricPalettes.TryGetValue(outfit,out fabric);
-   bool preserveClothing=name=="HCG_08"||name=="HCG_08_2";
-   if(preserveClothing){lut=null;armor=null;}
-   if(updatedPalette&&!preserveClothing){
-    string detailPath=Path.Combine(root,"fabric-masks",name+".png");
-    if(File.Exists(detailPath)){
-     details=Load(detailPath);
-     if(details.width==image.width&&details.height==image.height)detailMask=details.GetPixels32();
-    }
-   }
-   for(int i=0;i<p.Length;i++){
-    Color32 c=p[i];int shade=m[i].r,alpha=c.a;
-    if(alpha==0)continue;
-    if(shade>=1&&shade<=5){
-     if(to==null)continue;
-     Color32 a=from[shade-1],b=to[shade-1];
-     c.r=Clamp(c.r+(b.r-a.r)*alpha/255);c.g=Clamp(c.g+(b.g-a.g)*alpha/255);c.b=Clamp(c.b+(b.b-a.b)*alpha/255);
-    }else{
-     Color32 unpainted=c;
-     if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,true);
-     else if(detailMask!=null&&detailMask[i].r!=0)c=PaintCloth(c,fabric,detailMask[i].r,true);
-     if(armor!=null&&m[i].b!=0){
-      short[] material=(m[i].b&128)!=0&&plate!=null?plate:armor;
-      Color32 painted=PaintCloth(unpainted,material,255,true);
-      int magnitude=m[i].b&127;
-      int blend=(magnitude<<1)|(magnitude>>6);
-      c.r=Clamp((c.r*(255-blend)+painted.r*blend+127)/255);
-      c.g=Clamp((c.g*(255-blend)+painted.g*blend+127)/255);
-      c.b=Clamp((c.b*(255-blend)+painted.b*blend+127)/255);
-     }
-    }
-    p[i]=c;
-   }
+   fabricPalettes.TryGetValue(outfit,out fabric);
+   if(name=="HCG_08"||name=="HCG_08_2"){lut=null;armor=null;fabric=null;} // clothing stays as drawn
+   PaintSpans(p,spans,from,to,lut,armor,plate,fabric);
    image.SetPixels32(p);image.filterMode=source.filterMode;image.wrapMode=source.wrapMode;
    image.name="SceneOutfit_"+name;image.Apply(false,true);
-   textures[name]=image;Logger.LogInfo("Scene atlas updated: "+name);
+   textures[name]=image;lastUse[name]=Time.realtimeSinceStartup;Logger.LogInfo("Scene atlas updated: "+name);
    var result=image;image=null;return result;
-  }finally{if(image!=null)Destroy(image);if(mask!=null)Destroy(mask);if(details!=null)Destroy(details);}
+  }finally{if(image!=null)Destroy(image);}
  }
  void InstallSceneHooks(){
   sceneHooks=new Harmony("user.elvenwatcher.sceneoutfits.start");
@@ -379,7 +354,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
   foreach(var item in new List<KeyValuePair<SkeletonGraphic,GraphicBinding>>(graphics))UnbindGraphic(item.Key,item.Value);
   graphics.Clear();
   foreach(var m in created)if(m!=null)Destroy(m);created.Clear();
-  foreach(var t in textures.Values)if(t!=null)Destroy(t);textures.Clear();
+  foreach(var t in textures.Values)if(t!=null)Destroy(t);textures.Clear();lastUse.Clear();
  }
  void OnDestroy(){
   if(outfitSetting!=null)outfitSetting.SettingChanged-=OnLookChanged;
@@ -535,5 +510,171 @@ public sealed partial class SceneOutfits {
    Destroy(sprite);
   }
   galleryPainted.Clear();
+ }
+}
+
+// Painting only what the masks cover, and letting go of the scenes that are over.
+public sealed partial class SceneOutfits {
+ const int KeepUnused=4;
+ const float KeepSeconds=5f;
+ readonly Dictionary<string,float> lastUse=new Dictionary<string,float>();
+
+ // The covered pixels of both masks, in the order of GetPixels32. hair, cloth and armor are the channels of masks/, detail is fabric-masks/.
+ sealed class Spans {
+  public int width,height;
+  public int[] starts,lengths;
+  public byte[] hair,cloth,armor,detail;
+ }
+ static void PaintSpans(Color32[] p,Spans s,Color32[] from,Color32[] to,short[] lut,short[] armor,short[] plate,short[] fabric){
+  int k=0;
+  for(int run=0;run<s.starts.Length;run++){
+   int end=s.starts[run]+s.lengths[run];
+   for(int i=s.starts[run];i<end;i++,k++){
+    Color32 c=p[i];int shade=s.hair[k],alpha=c.a;
+    if(alpha==0)continue;
+    if(shade>=1&&shade<=5){
+     if(to==null)continue;
+     Color32 a=from[shade-1],b=to[shade-1];
+     c.r=Clamp(c.r+(b.r-a.r)*alpha/255);c.g=Clamp(c.g+(b.g-a.g)*alpha/255);c.b=Clamp(c.b+(b.b-a.b)*alpha/255);
+    }else{
+     Color32 unpainted=c;
+     if(lut!=null&&s.cloth[k]!=0)c=PaintCloth(c,lut,s.cloth[k],true);
+     else if(fabric!=null&&s.detail[k]!=0)c=PaintCloth(c,fabric,s.detail[k],true);
+     if(armor!=null&&s.armor[k]!=0){
+      short[] material=(s.armor[k]&128)!=0&&plate!=null?plate:armor;
+      Color32 painted=PaintCloth(unpainted,material,255,true);
+      int magnitude=s.armor[k]&127;
+      int blend=(magnitude<<1)|(magnitude>>6);
+      c.r=Clamp((c.r*(255-blend)+painted.r*blend+127)/255);
+      c.g=Clamp((c.g*(255-blend)+painted.g*blend+127)/255);
+      c.b=Clamp((c.b*(255-blend)+painted.b*blend+127)/255);
+     }
+    }
+    p[i]=c;
+   }
+  }
+ }
+ // assets/spans is made from the masks by tools/scene_spans.py. Each file remembers the masks it was made of: after they are
+ // changed it is passed over and the masks themselves are read, as before, only slower.
+ Spans ReadSpans(string path,string maskPath,string detailPath){
+  try{
+   if(!File.Exists(path))return null;
+   using(var reader=new BinaryReader(new MemoryStream(File.ReadAllBytes(path)),Encoding.UTF8)){
+    if(Encoding.ASCII.GetString(reader.ReadBytes(4))!="EWS1")return null;
+    var s=new Spans{width=reader.ReadInt32(),height=reader.ReadInt32()};
+    int maskLength=reader.ReadInt32();uint maskSum=reader.ReadUInt32();
+    int detailLength=reader.ReadInt32();uint detailSum=reader.ReadUInt32();
+    if(!SameFile(maskPath,maskLength,maskSum)||!SameFile(detailPath,detailLength,detailSum)){
+     Logger.LogInfo("Masks are newer than spans: "+Path.GetFileName(path));return null;
+    }
+    int runs=reader.ReadInt32(),pixels=reader.ReadInt32(),area=s.width*s.height;
+    if(runs<0||runs>area||pixels<0||pixels>area)return null;
+    var data=new byte[runs*8+pixels*4];
+    using(var unpacked=new DeflateStream(reader.BaseStream,CompressionMode.Decompress))
+     for(int at=0;at<data.Length;){int n=unpacked.Read(data,at,data.Length-at);if(n<=0)return null;at+=n;}
+    s.starts=new int[runs];s.lengths=new int[runs];
+    Buffer.BlockCopy(data,0,s.starts,0,runs*4);Buffer.BlockCopy(data,runs*4,s.lengths,0,runs*4);
+    int total=0,last=0;
+    for(int i=0;i<runs;i++){
+     int start=s.starts[i],length=s.lengths[i];
+     if(start<last||length<=0||length>area-start)return null;
+     last=start+length;total+=length;
+    }
+    if(total!=pixels)return null;
+    s.hair=Part(data,runs*8,pixels);s.cloth=Part(data,runs*8+pixels,pixels);
+    s.armor=Part(data,runs*8+pixels*2,pixels);s.detail=Part(data,runs*8+pixels*3,pixels);
+    return s;
+   }
+  }catch(Exception e){Logger.LogWarning("Spans not read, masks are used: "+Path.GetFileName(path)+": "+e.Message);return null;}
+ }
+ static byte[] Part(byte[] data,int at,int count){var part=new byte[count];Buffer.BlockCopy(data,at,part,0,count);return part;}
+ static uint[] sums;
+ // length 0 stands for "there is no such file"
+ static bool SameFile(string path,int length,uint sum){
+  if(path==null||length==0)return path==null&&length==0;
+  byte[] data=File.ReadAllBytes(path);
+  if(data.Length!=length)return false;
+  if(sums==null){
+   var table=new uint[256];
+   for(uint i=0;i<256;i++){uint c=i;for(int j=0;j<8;j++)c=(c&1)!=0?0xEDB88320u^(c>>1):c>>1;table[i]=c;}
+   sums=table;
+  }
+  uint crc=0xFFFFFFFFu;
+  for(int i=0;i<data.Length;i++)crc=sums[(crc^data[i])&255]^(crc>>8);
+  return (crc^0xFFFFFFFFu)==sum;
+ }
+ Spans SpansFromMasks(string maskPath,string detailPath){
+  Texture2D mask=null,details=null;
+  try{
+   mask=Load(maskPath);
+   var s=new Spans{width=mask.width,height=mask.height};
+   Color32[] m=mask.GetPixels32(),d=null;
+   if(detailPath!=null){
+    details=Load(detailPath);
+    if(details.width==mask.width&&details.height==mask.height)d=details.GetPixels32();
+   }
+   var starts=new List<int>();var lengths=new List<int>();int pixels=0;
+   for(int i=0;i<m.Length;){
+    if(!Covered(m[i],d,i)){i++;continue;}
+    int start=i;while(i<m.Length&&Covered(m[i],d,i))i++;
+    starts.Add(start);lengths.Add(i-start);pixels+=i-start;
+   }
+   s.starts=starts.ToArray();s.lengths=lengths.ToArray();
+   s.hair=new byte[pixels];s.cloth=new byte[pixels];s.armor=new byte[pixels];s.detail=new byte[pixels];
+   int k=0;
+   for(int run=0;run<s.starts.Length;run++)
+    for(int i=s.starts[run],end=i+s.lengths[run];i<end;i++,k++){s.hair[k]=m[i].r;s.cloth[k]=m[i].g;s.armor[k]=m[i].b;if(d!=null)s.detail[k]=d[i].r;}
+   return s;
+  }finally{if(mask!=null)Destroy(mask);if(details!=null)Destroy(details);}
+ }
+ static bool Covered(Color32 mask,Color32[] details,int i){
+  return (mask.r>=1&&mask.r<=5)||mask.g!=0||mask.b!=0||(details!=null&&details[i].r!=0);
+ }
+
+ // Called before another scene is painted. A picture goes only when nothing that still exists shows it, some seconds have passed
+ // and it is not among the last few, so that going back and forth between scenes stays quick.
+ void DropUnused(){
+  try{
+   if(textures.Count<=KeepUnused)return;
+   var used=new HashSet<Texture>();
+   List<SkeletonRenderer> goneSkeletons=null;List<SkeletonGraphic> goneGraphics=null;List<Renderer> goneRenderers=null;
+   foreach(var item in skeletons){
+    if(item.Key==null){if(goneSkeletons==null)goneSkeletons=new List<SkeletonRenderer>();goneSkeletons.Add(item.Key);continue;}
+    foreach(var state in item.Value){Use(used,state.replacement);Use(used,state.previous);}
+   }
+   foreach(var item in graphics){
+    if(item.Key==null){if(goneGraphics==null)goneGraphics=new List<SkeletonGraphic>();goneGraphics.Add(item.Key);continue;}
+    foreach(var page in item.Value.pages.Values)used.Add(page);
+    foreach(var state in item.Value.states){used.Add(state.replacement);if(state.previous!=null)used.Add(state.previous);}
+   }
+   foreach(var item in renderers){
+    if(item.Key==null){if(goneRenderers==null)goneRenderers=new List<Renderer>();goneRenderers.Add(item.Key);continue;}
+    foreach(var material in item.Key.sharedMaterials)Use(used,material);
+   }
+   if(goneSkeletons!=null)foreach(var key in goneSkeletons){
+    foreach(var state in skeletons[key]){created.Remove(state.replacement);if(state.replacement!=null)Destroy(state.replacement);}
+    skeletons.Remove(key);
+   }
+   if(goneGraphics!=null)foreach(var key in goneGraphics)graphics.Remove(key);
+   if(goneRenderers!=null)foreach(var key in goneRenderers)renderers.Remove(key);
+   var unused=new List<string>();
+   foreach(var item in textures)if(item.Value==null||!used.Contains(item.Value))unused.Add(item.Key);
+   if(unused.Count<=KeepUnused)return;
+   unused.Sort((a,b)=>LastUse(b).CompareTo(LastUse(a)));
+   float now=Time.realtimeSinceStartup;
+   for(int i=KeepUnused;i<unused.Count;i++){
+    if(now-LastUse(unused[i])<KeepSeconds)continue;
+    Texture2D texture=textures[unused[i]];
+    textures.Remove(unused[i]);lastUse.Remove(unused[i]);
+    if(texture!=null)Destroy(texture);
+    Logger.LogInfo("Scene atlas released: "+unused[i]);
+   }
+  }catch(Exception e){Logger.LogWarning("Scene atlases are kept: "+e.Message);}
+ }
+ float LastUse(string name){float at;return lastUse.TryGetValue(name,out at)?at:0f;}
+ static void Use(HashSet<Texture> used,Material material){
+  if(material==null||!material.HasProperty("_MainTex"))return;
+  Texture texture=material.mainTexture;
+  if(texture!=null)used.Add(texture);
  }
 }
