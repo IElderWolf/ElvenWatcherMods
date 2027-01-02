@@ -15,7 +15,7 @@ The first download is about 1.4 GB. Later updates fetch only what has changed an
 ## Features
 
 - New skills for every class, with five extra skill keys
-- Outfits and hair colours on sprites, portraits and scenes
+- Outfits and hair colours on sprites and portraits
 - Partner editor and creature tracker
 - Optional multipliers for experience, gold, resources, points and monsters, all off by default
 

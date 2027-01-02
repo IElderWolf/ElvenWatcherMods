@@ -158,12 +158,12 @@ def draft(args):
     def find():
         return next((r for r in json.loads(gh('api', f'repos/{args.repo}/releases?per_page=50')) if r['tag_name'] == args.tag), None)
 
+    text = Path(args.mods) / 'tools' / 'release' / 'notes' / (args.tag + '.md')
     release = find()
     if release and not release['draft']:
         sys.exit(f'{args.tag} уже опубликован, его файлы не меняю.')
     if not release:
         commit = subprocess.run(['git', '-C', args.mods, 'rev-parse', 'HEAD'], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
-        text = Path(args.mods) / 'tools' / 'release' / 'notes' / (args.tag + '.md')
         body = text.read_text(encoding='utf-8') if text.exists() else 'Обновление модов. Установка через лаунчер 1.2.'
         gh('api', f'repos/{args.repo}/releases', '-f', 'tag_name=' + args.tag, '-f', 'target_commitish=' + commit,
            '-f', 'name=Elven Watcher Mods ' + args.tag, '-f', 'body=' + body, '-F', 'draft=true')
@@ -172,6 +172,8 @@ def draft(args):
             if release:
                 break
             time.sleep(3)
+    elif text.exists():  # the same draft built again: its text may have changed too
+        gh('api', '-X', 'PATCH', f'repos/{args.repo}/releases/{release["id"]}', '-f', 'body=' + text.read_text(encoding='utf-8'))
     files = {p.name: p for p in Path(args.out).iterdir()}
 
     def uploaded():
