@@ -17,7 +17,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("NewSkills", "ArcherRework", true, "Усиленные навыки лучника. Вступает в силу после перезапуска игры.");
+            Enabled = config.Bind("NewSkills", "ArcherRework", false, Lang.T("Усиленные навыки лучника. Вступает в силу после перезапуска игры."));
         }
 
         // What to change in a description: numbers as they stand there, and a sentence to add.

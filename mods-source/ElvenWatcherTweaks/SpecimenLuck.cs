@@ -18,7 +18,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Times = config.Bind("Loot", "SpecimenChance", 5, new ConfigDescription("Во сколько раз чаще выпадают статуэтки. 1 = как в игре.", new AcceptableValueRange<int>(1, 20)));
+            Times = config.Bind("Loot", "SpecimenChance", 1, new ConfigDescription(Lang.T("Во сколько раз чаще выпадают статуэтки. 1 = как в игре."), new AcceptableValueRange<int>(1, 20)));
         }
 
         internal static List<ArticleDropRate> Better(List<ArticleDropRate> rates, Func<ArticleDropRate, bool> without)

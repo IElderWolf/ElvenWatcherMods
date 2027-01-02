@@ -48,7 +48,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("NewSkills", "Enabled", true, "Новые навыки воина и лучника. Вступает в силу после перезапуска игры.");
+            Enabled = config.Bind("NewSkills", "Enabled", true, Lang.T("Новые навыки воина и лучника. Вступает в силу после перезапуска игры."));
         }
 
         private static readonly float[] LifeSpeed = { 0.10f, 0.15f, 0.20f }, LifeHeal = { 0.03f, 0.04f, 0.05f }, LifeTime = { 12f, 14f, 16f };

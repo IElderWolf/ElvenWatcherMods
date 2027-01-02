@@ -44,10 +44,10 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Arrows = config.Bind("Reach", "Arrows", 2f, new ConfigDescription("Во сколько раз дальше летят стрелы героини. 1 = как в игре. После перезапуска игры.", new AcceptableValueRange<float>(1f, 3f)));
-            Sword = config.Bind("Reach", "Sword", 1.2f, new ConfigDescription("Во сколько раз дальше достаёт меч героини. 1 = как в игре. После перезапуска игры.", new AcceptableValueRange<float>(1f, 2f)));
-            LongStep = config.Bind("NewSkills", "LongSpiritStep", true, "Spirit Step+: невидимость и усиление после неё по 10 секунд. После перезапуска игры.");
-            LongRevenge = config.Bind("NewSkills", "LongRevengeArrow", true, "Revenge Arrow действует 30 секунд. После перезапуска игры.");
+            Arrows = config.Bind("Reach", "Arrows", 1f, new ConfigDescription(Lang.T("Во сколько раз дальше летят стрелы героини. 1 = как в игре. После перезапуска игры."), new AcceptableValueRange<float>(1f, 3f)));
+            Sword = config.Bind("Reach", "Sword", 1f, new ConfigDescription(Lang.T("Во сколько раз дальше достаёт меч героини. 1 = как в игре. После перезапуска игры."), new AcceptableValueRange<float>(1f, 2f)));
+            LongStep = config.Bind("NewSkills", "LongSpiritStep", false, Lang.T("Spirit Step+: невидимость и усиление после неё по 10 секунд. После перезапуска игры."));
+            LongRevenge = config.Bind("NewSkills", "LongRevengeArrow", false, Lang.T("Revenge Arrow действует 30 секунд. После перезапуска игры."));
         }
 
         internal static bool Pending { get { return _skillsDone && (Arrows.Value != ArrowsNow || Sword.Value != SwordNow || LongStep.Value != StepNow || LongRevenge.Value != RevengeNow); } }
@@ -209,8 +209,8 @@ namespace ElvenWatcherTweaks
         internal static void Bind(ConfigFile config)
         {
             // before there was a multiple, a switch gave five points instead of four
-            bool five = config.Bind("Experience", "ExtraAttributePoint", true, "Больше не используется, см. AttributePointMultiplier.").Value;
-            Rate = config.Bind("Experience", "AttributePointMultiplier", five ? 1.25f : 1f, new ConfigDescription("Очки характеристик: во сколько раз больше, чем в игре (4 за уровень), в том числе за уже полученные уровни. Меняйте в меню F8: при уменьшении лишние очки отзываются.", new AcceptableValueRange<float>(1f, 10f)));
+            bool five = config.Bind("Experience", "ExtraAttributePoint", false, Lang.T("Больше не используется, см. AttributePointMultiplier.")).Value;
+            Rate = config.Bind("Experience", "AttributePointMultiplier", five ? 1.25f : 1f, new ConfigDescription(Lang.T("Очки характеристик: во сколько раз больше, чем в игре (4 за уровень), в том числе за уже полученные уровни. Меняйте в меню F8: при уменьшении лишние очки отзываются."), new AcceptableValueRange<float>(1f, 10f)));
         }
 
         internal static int Scale(int points) { return Points.Times(points, Rate.Value); }

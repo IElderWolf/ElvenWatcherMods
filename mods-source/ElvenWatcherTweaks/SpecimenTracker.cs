@@ -52,8 +52,8 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Expedition", "SpecimenTracker", true, "Список статуэток местных существ во время экспедиции, под кнопкой отступления.");
-            Paws = config.Bind("Expedition", "CaughtMarks", true, "В этом списке отмечать лапкой, какие существа уже пойманы, а какие нет.");
+            Enabled = config.Bind("Expedition", "SpecimenTracker", true, Lang.T("Список статуэток местных существ во время экспедиции, под кнопкой отступления."));
+            Paws = config.Bind("Expedition", "CaughtMarks", true, Lang.T("В этом списке отмечать лапкой, какие существа уже пойманы, а какие нет."));
         }
 
         // Called every frame while an expedition runs.

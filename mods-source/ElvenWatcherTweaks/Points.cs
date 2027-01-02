@@ -34,8 +34,8 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Skill = config.Bind("Experience", "SkillPointMultiplier", 1f, new ConfigDescription("Очки навыков: во сколько раз больше, чем в игре (2 за уровень), в том числе за уже полученные уровни. Меняйте в меню F8: при уменьшении лишние очки отзываются.", new AcceptableValueRange<float>(1f, 10f)));
-            Talent = config.Bind("Experience", "TalentPointMultiplier", 1f, new ConfigDescription("Очки талантов: во сколько раз больше, чем в игре, в том числе за уже полученные. Меняйте в меню F8: при уменьшении лишние очки отзываются.", new AcceptableValueRange<float>(1f, 10f)));
+            Skill = config.Bind("Experience", "SkillPointMultiplier", 1f, new ConfigDescription(Lang.T("Очки навыков: во сколько раз больше, чем в игре (2 за уровень), в том числе за уже полученные уровни. Меняйте в меню F8: при уменьшении лишние очки отзываются."), new AcceptableValueRange<float>(1f, 10f)));
+            Talent = config.Bind("Experience", "TalentPointMultiplier", 1f, new ConfigDescription(Lang.T("Очки талантов: во сколько раз больше, чем в игре, в том числе за уже полученные. Меняйте в меню F8: при уменьшении лишние очки отзываются."), new AcceptableValueRange<float>(1f, 10f)));
         }
 
         internal static int Times(int points, float rate) { return points <= 0 ? points : Mathf.FloorToInt(points * rate + 0.001f); }
@@ -101,7 +101,7 @@ namespace ElvenWatcherTweaks
             {
                 foreach (StablePropertyKey k in Stats) { p.playerProperty.SetStableValue(k, 0f); }
                 int command = Of(p, StablePropertyKey.DomesticationPoint);
-                reset = command > total ? "характеристики" : "характеристики (кроме Command)";
+                reset = command > total ? Lang.T("характеристики") : Lang.T("характеристики (кроме Command)");
                 if (command > total) { p.playerProperty.SetStableValue(StablePropertyKey.DomesticationPoint, total); }
                 spent = AttributeSpent(p);
             }
@@ -207,11 +207,11 @@ namespace ElvenWatcherTweaks
             int now = Mathf.RoundToInt(Skill.Value * 100f);
             if (now < g.GetInt(RateKey, 100)) // only a lowered multiple takes skills away, never a change of prices
             {
-                foreach (int job in Over(p, Skill.Value)) { ResetSkills(p, job); reset.Add("навыки (" + Jobs[job] + ")"); }
+                foreach (int job in Over(p, Skill.Value)) { ResetSkills(p, job); reset.Add(Lang.T("навыки (") + Lang.T(Jobs[job]) + ")"); }
             }
             g.SetInt(RateKey, now);
             bool talents;
-            if (SetTalents(p, g, out talents)) { if (talents) { reset.Add("таланты"); } }
+            if (SetTalents(p, g, out talents)) { if (talents) { reset.Add(Lang.T("таланты")); } }
             else { Plugin.Log.LogWarning("Очки талантов не пересчитаны: таблица цен ещё не загружена."); }
             Refresh();
             return string.Join(", ", reset.ToArray());
@@ -248,11 +248,11 @@ namespace ElvenWatcherTweaks
         internal static void Draw(GlobalParameterCmpt g, Action<string> say)
         {
             if (_skill < 0f) { _stat = LevelPoints.Rate.Value; _skill = Skill.Value; _talent = Talent.Value; }
-            GUILayout.Label("Очки характеристик: x" + _stat.ToString("0.##") + (_stat == 1f ? " (как в игре, 4 за уровень)" : ", " + (_stat * 4f).ToString("0.#") + " за уровень"));
+            GUILayout.Label(Lang.T("Очки характеристик: x") + _stat.ToString("0.##") + (_stat == 1f ? Lang.T(" (как в игре, 4 за уровень)") : ", " + (_stat * 4f).ToString("0.#") + Lang.T(" за уровень")));
             float stat = Mathf.Round(GUILayout.HorizontalSlider(_stat, 1f, 10f) * 4f) / 4f;
-            GUILayout.Label("Очки навыков: x" + _skill.ToString("0.#") + (_skill == 1f ? " (как в игре, 2 за уровень)" : ", " + (_skill * 2f).ToString("0.#") + " за уровень"));
+            GUILayout.Label(Lang.T("Очки навыков: x") + _skill.ToString("0.#") + (_skill == 1f ? Lang.T(" (как в игре, 2 за уровень)") : ", " + (_skill * 2f).ToString("0.#") + Lang.T(" за уровень")));
             float skill = Mathf.Round(GUILayout.HorizontalSlider(_skill, 1f, 10f) * 2f) / 2f;
-            GUILayout.Label("Очки талантов: x" + _talent.ToString("0.#") + (_talent == 1f ? " (как в игре)" : ""));
+            GUILayout.Label(Lang.T("Очки талантов: x") + _talent.ToString("0.#") + (_talent == 1f ? Lang.T(" (как в игре)") : ""));
             float talent = Mathf.Round(GUILayout.HorizontalSlider(_talent, 1f, 10f) * 2f) / 2f;
             bool moved = stat != _stat || skill != _skill || talent != _talent;
             if (Event.current.type == EventType.Layout && Time.unscaledTime >= _nextText) { _nextText = Time.unscaledTime + 0.5f; _text = Explain(g, out _can); }
@@ -263,16 +263,16 @@ namespace ElvenWatcherTweaks
             if (_text.Length > 0) { GUILayout.Label(_text); }
             if (!_can) { return; }
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Применить"))
+            if (GUILayout.Button(Lang.T("Применить")))
             {
                 LevelPoints.Rate.Value = _stat;
                 Skill.Value = _skill;
                 Talent.Value = _talent;
                 string reset = Settle(Profile, g, true);
                 _nextText = 0f;
-                say(reset.Length == 0 ? "Очки пересчитаны" : "Сброшены " + reset + ", очки свободны");
+                say(reset.Length == 0 ? Lang.T("Очки пересчитаны") : Lang.T("Сброшены ") + reset + Lang.T(", очки свободны"));
             }
-            if (GUILayout.Button("Отмена")) { _stat = LevelPoints.Rate.Value; _skill = Skill.Value; _talent = Talent.Value; _nextText = 0f; }
+            if (GUILayout.Button(Lang.T("Отмена"))) { _stat = LevelPoints.Rate.Value; _skill = Skill.Value; _talent = Talent.Value; _nextText = 0f; }
             GUILayout.EndHorizontal();
         }
 
@@ -281,25 +281,25 @@ namespace ElvenWatcherTweaks
             can = false;
             if (_stat == LevelPoints.Rate.Value && _skill == Skill.Value && _talent == Talent.Value) { return ""; }
             PlayerProfileCmpt p = Profile;
-            if (p == null || g == null || p.playerProperty == null || p.playerProperty.Count == 0 || p.playerProperty.GetStableValue(StablePropertyKey.Level) < 1f) { return "Сначала загрузите сохранение"; }
-            if (Companions.Battle != null && Companions.Battle.isOpen) { return "Во время боя менять нельзя"; }
+            if (p == null || g == null || p.playerProperty == null || p.playerProperty.Count == 0 || p.playerProperty.GetStableValue(StablePropertyKey.Level) < 1f) { return Lang.T("Сначала загрузите сохранение"); }
+            if (Companions.Battle != null && Companions.Battle.isOpen) { return Lang.T("Во время боя менять нельзя"); }
             Count c;
-            if (!Talents(p, g, _talent, out c)) { return "Таланты ещё не загружены"; }
+            if (!Talents(p, g, _talent, out c)) { return Lang.T("Таланты ещё не загружены"); }
             can = true;
             var changes = new List<string>();
-            if (_stat != LevelPoints.Rate.Value) { changes.Add("Характеристики: было " + AttributeTotal(p, LevelPoints.Rate.Value) + ", станет " + AttributeTotal(p, _stat)); }
-            if (_skill != Skill.Value) { changes.Add("Навыки на класс: было " + SkillTotal(p, Skill.Value) + ", станет " + SkillTotal(p, _skill)); }
-            if (_talent != Talent.Value) { changes.Add("Таланты: было " + (c.Free + c.Spent) + ", станет " + c.Total); }
+            if (_stat != LevelPoints.Rate.Value) { changes.Add(Lang.T("Характеристики: было ") + AttributeTotal(p, LevelPoints.Rate.Value) + Lang.T(", станет ") + AttributeTotal(p, _stat)); }
+            if (_skill != Skill.Value) { changes.Add(Lang.T("Навыки на класс: было ") + SkillTotal(p, Skill.Value) + Lang.T(", станет ") + SkillTotal(p, _skill)); }
+            if (_talent != Talent.Value) { changes.Add(Lang.T("Таланты: было ") + (c.Free + c.Spent) + Lang.T(", станет ") + c.Total); }
             string text = string.Join("\n", changes.ToArray());
-            List<string> reset = _skill < Skill.Value ? Over(p, _skill).Select(job => "навыки (" + Jobs[job] + ")").ToList() : new List<string>();
-            if (c.Over) { reset.Add("таланты"); }
+            List<string> reset = _skill < Skill.Value ? Over(p, _skill).Select(job => Lang.T("навыки (") + Lang.T(Jobs[job]) + ")").ToList() : new List<string>();
+            if (c.Over) { reset.Add(Lang.T("таланты")); }
             if (_stat < LevelPoints.Rate.Value && AttributeSpent(p) > AttributeTotal(p, _stat))
             {
                 bool command = Of(p, StablePropertyKey.DomesticationPoint) > AttributeTotal(p, _stat);
-                reset.Insert(0, command ? "характеристики" : "характеристики (кроме Command)");
-                if (command) { text += "\nCommand тоже уменьшится: проверьте, помещается ли отряд"; }
+                reset.Insert(0, command ? Lang.T("характеристики") : Lang.T("характеристики (кроме Command)"));
+                if (command) { text += Lang.T("\nCommand тоже уменьшится: проверьте, помещается ли отряд"); }
             }
-            return reset.Count == 0 ? text : text + "\nПотрачено больше, чем останется. Будут сброшены: " + string.Join(", ", reset.ToArray());
+            return reset.Count == 0 ? text : text + Lang.T("\nПотрачено больше, чем останется. Будут сброшены: ") + string.Join(", ", reset.ToArray());
         }
     }
 
@@ -313,7 +313,7 @@ namespace ElvenWatcherTweaks
             try
             {
                 string reset = Points.Settle(____playerProfile, ____globalParameter);
-                if (reset.Length > 0) { Note = "Множитель очков стал меньше. Сброшены " + reset; }
+                if (reset.Length > 0) { Note = Lang.T("Множитель очков стал меньше. Сброшены ") + reset; }
             }
             catch (Exception e) { Plugin.Log.LogError("Очки навыков и талантов не пересчитаны: " + e); }
         }

@@ -67,7 +67,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Interface", "GameStyle", true, "Оформление окон мода в стиле игры.");
+            Enabled = config.Bind("Interface", "GameStyle", true, Lang.T("Оформление окон мода в стиле игры."));
         }
 
         internal static bool On { get { return Enabled == null || Enabled.Value; } }

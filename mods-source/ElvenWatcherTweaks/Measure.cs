@@ -77,7 +77,7 @@ namespace ElvenWatcherTweaks
         {
             if (_running) { yield break; }
             _running = true;
-            say("Замер начнётся через 3 секунды. Играйте как обычно.");
+            say(Lang.T("Замер начнётся через 3 секунды. Играйте как обычно."));
             yield return new WaitForSecondsRealtime(Before);
             string trouble = Begin();
             if (trouble == null)
@@ -106,7 +106,7 @@ namespace ElvenWatcherTweaks
                 catch (Exception e) { trouble = e.Message; }
             }
             if (trouble != null) { Plugin.Log.LogWarning("Замер не получился: " + trouble); }
-            say(trouble == null ? "Замер готов, он записан в лог." : "Замер не получился, подробности в логе.");
+            say(trouble == null ? Lang.T("Замер готов, он записан в лог.") : Lang.T("Замер не получился, подробности в логе."));
         }
 
         private static string Begin()
@@ -125,13 +125,13 @@ namespace ElvenWatcherTweaks
                 _harmony = new Harmony("user.elvenwatcher.tweaks.measure");
                 _harmony.Patch(end, new HarmonyMethod(typeof(Measure).GetMethod("Ended", Any)));
                 MethodInfo loop = AccessTools.DeclaredMethod(typeof(Ecs.EcsWorld), "Update");
-                if (loop == null) { return "главный цикл игры не найден"; }
+                if (loop == null) { return Lang.T("главный цикл игры не найден"); }
                 _harmony.Patch(loop, new HarmonyMethod(typeof(Measure).GetMethod("Frame", Any)) { priority = Priority.First });
                 _frameStart = Stopwatch.GetTimestamp();
                 Parts.Clear();
-                Part("UnityEngine.UI.CanvasUpdateRegistry, UnityEngine.UI", "PerformUpdate", null, "[интерфейс: пересборка]");
-                Part("Spine.Unity.SkeletonGraphic, spine-unity", "Initialize", new[] { typeof(bool) }, "[рисунок Spine: создание]");
-                Part("Spine.Unity.SkeletonGraphic, spine-unity", "LateUpdate", null, "[рисунки Spine: кадр]");
+                Part("UnityEngine.UI.CanvasUpdateRegistry, UnityEngine.UI", "PerformUpdate", null, Lang.T("[интерфейс: пересборка]"));
+                Part("Spine.Unity.SkeletonGraphic, spine-unity", "Initialize", new[] { typeof(bool) }, Lang.T("[рисунок Spine: создание]"));
+                Part("Spine.Unity.SkeletonGraphic, spine-unity", "LateUpdate", null, Lang.T("[рисунки Spine: кадр]"));
                 Hitches.Clear();
                 This.Clear();
                 _thisSystems = _thisToEnd = 0.0;
@@ -164,8 +164,8 @@ namespace ElvenWatcherTweaks
             bool cleaned = GC.CollectionCount(0) != _cleanings;
             if (Frames.Count > 0 && last > Slow && Hitches.Count < 60)
             {
-                Hitches.Add((Time.realtimeSinceStartup - _started).ToString("00.0") + " с: " + last.ToString("0") + " мс; системы " + _thisSystems.ToString("0") + ", прочее " + Math.Max(0.0, _thisToEnd - _thisSystems).ToString("0") + ", вне кадра " + Math.Max(0.0, last - _thisToEnd).ToString("0")
-                    + (cleaned ? ", уборка памяти" : "") + (This.Count == 0 ? "" : "; " + string.Join(", ", This.OrderByDescending(x => x.Value).Take(7).Select(x => x.Key + " " + x.Value.ToString("0")).ToArray())));
+                Hitches.Add((Time.realtimeSinceStartup - _started).ToString("00.0") + Lang.T(" с: ") + last.ToString("0") + Lang.T(" мс; системы ") + _thisSystems.ToString("0") + Lang.T(", прочее ") + Math.Max(0.0, _thisToEnd - _thisSystems).ToString("0") + Lang.T(", вне кадра ") + Math.Max(0.0, last - _thisToEnd).ToString("0")
+                    + (cleaned ? Lang.T(", уборка памяти") : "") + (This.Count == 0 ? "" : "; " + string.Join(", ", This.OrderByDescending(x => x.Value).Take(7).Select(x => x.Key + " " + x.Value.ToString("0")).ToArray())));
             }
             This.Clear();
             _thisSystems = _thisToEnd = 0.0;
@@ -214,18 +214,18 @@ namespace ElvenWatcherTweaks
             float[] sorted = Frames.OrderBy(x => x).ToArray();
             double total = Frames.Sum(x => (double)x), frame = total / n;
             var b = new StringBuilder();
-            b.AppendLine("=== Замер нагрузки, " + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ", Tweaks " + typeof(Plugin).Assembly.GetName().Version.ToString(3) + " ===");
-            b.AppendLine(SystemInfo.processorType + " | " + SystemInfo.graphicsDeviceName + " | " + Screen.width + "x" + Screen.height + " | vSync " + QualitySettings.vSyncCount + ", предел " + Application.targetFrameRate + " | монстры x" + F(Spawns.Times.Value));
-            b.AppendLine("Кадров " + Frames.Count + ", FPS " + F(1000.0 / frame) + "; кадр в среднем " + F(frame) + " мс, 99% быстрее " + F(At(sorted, 0.99)) + ", худший " + F(At(sorted, 1.0)) + "; дольше 33 мс: " + Frames.Count(x => x > 33.4f) + ", дольше 50 мс: " + Frames.Count(x => x > 50f));
-            b.AppendLine("Из кадра: системы игры " + F(_systems / n) + ", прочее до конца кадра (анимация, интерфейс, отрисовка) " + F(Math.Max(0.0, (_toEnd - _systems) / n)) + ", ожидание видеокарты и экрана " + F(Math.Max(0.0, frame - _toEnd / n)) + " мс; окно и обновление этого мода " + F(Ms(_mine) / n));
-            b.AppendLine("В бою в среднем: существ " + _monsters / n + ", снарядов " + _shots / n + "; мусор " + F(_garbage / 1048576.0 / (total / 1000.0)) + " МБ/с, уборок памяти " + _cleaned + (_cleaned > 0 ? ", кадр с уборкой " + F(_cleanTime / _cleaned) + " мс" : ""));
-            b.AppendLine("Самые дорогие (мс на кадр | худший раз | мусор КБ на кадр):");
+            b.AppendLine(Lang.T("=== Замер нагрузки, ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ", Tweaks " + typeof(Plugin).Assembly.GetName().Version.ToString(3) + " ===");
+            b.AppendLine(SystemInfo.processorType + " | " + SystemInfo.graphicsDeviceName + " | " + Screen.width + "x" + Screen.height + " | vSync " + QualitySettings.vSyncCount + Lang.T(", предел ") + Application.targetFrameRate + Lang.T(" | монстры x") + F(Spawns.Times.Value));
+            b.AppendLine(Lang.T("Кадров ") + Frames.Count + ", FPS " + F(1000.0 / frame) + Lang.T("; кадр в среднем ") + F(frame) + Lang.T(" мс, 99% быстрее ") + F(At(sorted, 0.99)) + Lang.T(", худший ") + F(At(sorted, 1.0)) + Lang.T("; дольше 33 мс: ") + Frames.Count(x => x > 33.4f) + Lang.T(", дольше 50 мс: ") + Frames.Count(x => x > 50f));
+            b.AppendLine(Lang.T("Из кадра: системы игры ") + F(_systems / n) + Lang.T(", прочее до конца кадра (анимация, интерфейс, отрисовка) ") + F(Math.Max(0.0, (_toEnd - _systems) / n)) + Lang.T(", ожидание видеокарты и экрана ") + F(Math.Max(0.0, frame - _toEnd / n)) + Lang.T(" мс; окно и обновление этого мода ") + F(Ms(_mine) / n));
+            b.AppendLine(Lang.T("В бою в среднем: существ ") + _monsters / n + Lang.T(", снарядов ") + _shots / n + Lang.T("; мусор ") + F(_garbage / 1048576.0 / (total / 1000.0)) + Lang.T(" МБ/с, уборок памяти ") + _cleaned + (_cleaned > 0 ? Lang.T(", кадр с уборкой ") + F(_cleanTime / _cleaned) + Lang.T(" мс") : ""));
+            b.AppendLine(Lang.T("Самые дорогие (мс на кадр | худший раз | мусор КБ на кадр):"));
             foreach (Share s in Shares.Values.OrderByDescending(x => x.Sum).Take(25)) { b.AppendLine("  " + F(s.Sum / n) + " | " + F(s.Worst) + " | " + F(s.Garbage / 1024.0 / n) + "  " + s.Name); }
-            b.AppendLine("Больше всего мусора (КБ на кадр):");
+            b.AppendLine(Lang.T("Больше всего мусора (КБ на кадр):"));
             foreach (Share s in Shares.Values.OrderByDescending(x => x.Garbage).Take(10)) { b.AppendLine("  " + F(s.Garbage / 1024.0 / n) + "  " + s.Name); }
-            b.AppendLine("Самые долгие разовые (мс):");
+            b.AppendLine(Lang.T("Самые долгие разовые (мс):"));
             foreach (Share s in Shares.Values.OrderByDescending(x => x.Worst).Take(8)) { b.AppendLine("  " + F(s.Worst) + "  " + s.Name); }
-            b.AppendLine("Кадры дольше " + Slow.ToString("0") + " мс:" + (Hitches.Count == 0 ? " не было" : ""));
+            b.AppendLine(Lang.T("Кадры дольше ") + Slow.ToString("0") + Lang.T(" мс:") + (Hitches.Count == 0 ? Lang.T(" не было") : ""));
             foreach (string h in Hitches) { b.AppendLine("  " + h); }
             return b.ToString().TrimEnd();
         }

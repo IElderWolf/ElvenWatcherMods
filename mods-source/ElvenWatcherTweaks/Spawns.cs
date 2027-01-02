@@ -15,7 +15,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Times = config.Bind("Expedition", "SpawnMultiplier", 2f, new ConfigDescription("Во сколько раз больше монстров на карте экспедиции. 1 = как в игре.", new AcceptableValueRange<float>(0.5f, 5f)));
+            Times = config.Bind("Expedition", "SpawnMultiplier", 1f, new ConfigDescription(Lang.T("Во сколько раз больше монстров на карте экспедиции. 1 = как в игре."), new AcceptableValueRange<float>(0.5f, 5f)));
         }
 
         internal static float K { get { return Mathf.Clamp(Times.Value, 0.5f, 5f); } }

@@ -33,12 +33,12 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("ExtraSkills", "Enabled", true, "Дополнительные навыки на кнопках 1-5.");
+            Enabled = config.Bind("ExtraSkills", "Enabled", true, Lang.T("Дополнительные навыки на кнопках 1-5."));
             Keys = new ConfigEntry<KeyCode>[Slots];
-            for (int i = 0; i < Slots; i++) { Keys[i] = config.Bind("ExtraSkills", "Key" + (i + 1), KeyCode.Alpha1 + i, "Кнопка дополнительного навыка " + (i + 1) + "."); }
-            Saved = new[] { "Warrior", "Shooter", "Mage" }.Select(c => config.Bind("ExtraSkills", c, "", "Навыки на дополнительных кнопках, через |.")).ToArray();
-            HudX = config.Bind("ExtraSkills", "HudX", 50f, new ConfigDescription("Положение панели навыков по горизонтали, %.", new AcceptableValueRange<float>(0f, 100f)));
-            HudY = config.Bind("ExtraSkills", "HudY", 80f, new ConfigDescription("Положение панели навыков по вертикали, %.", new AcceptableValueRange<float>(0f, 100f)));
+            for (int i = 0; i < Slots; i++) { Keys[i] = config.Bind("ExtraSkills", "Key" + (i + 1), KeyCode.Alpha1 + i, Lang.T("Кнопка дополнительного навыка ") + (i + 1) + "."); }
+            Saved = new[] { "Warrior", "Shooter", "Mage" }.Select(c => config.Bind("ExtraSkills", c, "", Lang.T("Навыки на дополнительных кнопках, через |."))).ToArray();
+            HudX = config.Bind("ExtraSkills", "HudX", 50f, new ConfigDescription(Lang.T("Положение панели навыков по горизонтали, %."), new AcceptableValueRange<float>(0f, 100f)));
+            HudY = config.Bind("ExtraSkills", "HudY", 80f, new ConfigDescription(Lang.T("Положение панели навыков по вертикали, %."), new AcceptableValueRange<float>(0f, 100f)));
         }
 
         internal static string[] Split(string saved)
@@ -258,17 +258,17 @@ namespace ElvenWatcherTweaks
 
         internal void Draw(int id)
         {
-            if (!Ready()) { GUILayout.Label("Сначала загрузите сохранение."); return; }
+            if (!Ready()) { GUILayout.Label(Lang.T("Сначала загрузите сохранение.")); return; }
             if (_job == 0) { _job = Mathf.Clamp(_battle.battlefieldContext != null ? _battle.battlefieldContext.playerAbilityIndex : 1, 1, 3); }
-            ExtraSkills.Enabled.Value = GUILayout.Toggle(ExtraSkills.Enabled.Value, " Включить дополнительные кнопки");
-            _job = GUILayout.Toolbar(_job - 1, Jobs) + 1;
+            ExtraSkills.Enabled.Value = GUILayout.Toggle(ExtraSkills.Enabled.Value, Lang.T(" Включить дополнительные кнопки"));
+            _job = GUILayout.Toolbar(_job - 1, Lang.T(Jobs)) + 1;
 
             Dictionary<string, AbilityProgressionDefinition> defs = ExtraSkills.Defs(_profile, _job);
             List<AbilityProgressionContext> skills = ExtraSkills.Learned(_profile, _job);
             if (Event.current.type == EventType.Layout) { _choices = ExtraSkills.Bindable(defs, skills).OrderBy(n => defs.Keys.ToList().IndexOf(n)).ToList(); }
             string[] slots = ExtraSkills.Get(_job);
 
-            GUILayout.Label("1. Выберите кнопку:");
+            GUILayout.Label(Lang.T("1. Выберите кнопку:"));
             GUILayout.BeginHorizontal();
             for (int i = 0; i < ExtraSkills.Slots; i++)
             {
@@ -280,8 +280,8 @@ namespace ElvenWatcherTweaks
             }
             GUILayout.EndHorizontal();
 
-            GUILayout.Label("2. Выберите навык:");
-            if (_choices.Count == 0) { GUILayout.Label("У этого оружия пока нет изученных навыков."); }
+            GUILayout.Label(Lang.T("2. Выберите навык:"));
+            if (_choices.Count == 0) { GUILayout.Label(Lang.T("У этого оружия пока нет изученных навыков.")); }
             const int columns = 2;
             for (int i = 0; i < _choices.Count; i += columns)
             {
@@ -298,22 +298,22 @@ namespace ElvenWatcherTweaks
                     GUI.enabled = true;
                     int number = Number(defs, skills, name);
                     Icon(new Rect(r.x + 4f, r.y + 4f, 36f, 36f), number, bound ? 0.4f : 1f);
-                    string note = bound ? " (уже на " + GameButton(skills, name) + ")" : at >= 0 ? " [" + KeyName(ExtraSkills.Keys[at].Value) + "]" : "";
+                    string note = bound ? Lang.T(" (уже на ") + GameButton(skills, name) + ")" : at >= 0 ? " [" + KeyName(ExtraSkills.Keys[at].Value) + "]" : "";
                     GUI.Label(new Rect(r.x + 44f, r.y + 2f, r.width - 46f, 40f), Title(number, name) + note);
                 }
                 GUILayout.EndHorizontal();
             }
-            if (slots[_slot] != "" && GUILayout.Button("Очистить кнопку " + KeyName(ExtraSkills.Keys[_slot].Value))) { ExtraSkills.Set(_job, _slot, ""); }
+            if (slots[_slot] != "" && GUILayout.Button(Lang.T("Очистить кнопку ") + KeyName(ExtraSkills.Keys[_slot].Value))) { ExtraSkills.Set(_job, _slot, ""); }
 
             if (ExtraBar.Failed)
             {
-                GUILayout.Label("Положение панели навыков на экране:");
+                GUILayout.Label(Lang.T("Положение панели навыков на экране:"));
                 float x = GUILayout.HorizontalSlider(ExtraSkills.HudX.Value, 0f, 100f), y = GUILayout.HorizontalSlider(ExtraSkills.HudY.Value, 0f, 100f);
                 if (Mathf.Abs(x - ExtraSkills.HudX.Value) > 0.2f) { ExtraSkills.HudX.Value = x; }
                 if (Mathf.Abs(y - ExtraSkills.HudY.Value) > 0.2f) { ExtraSkills.HudY.Value = y; }
             }
-            else { ExtraBar.Small.Value = GUILayout.Toggle(ExtraBar.Small.Value, " Полоска 1-5 поменьше"); }
-            GUILayout.Label(_battle.isOpen ? "Сейчас вы на карте: изменения заработают со следующего выхода." : "Изменения заработают при следующем выходе на карту.");
+            else { ExtraBar.Small.Value = GUILayout.Toggle(ExtraBar.Small.Value, Lang.T(" Полоска 1-5 поменьше")); }
+            GUILayout.Label(_battle.isOpen ? Lang.T("Сейчас вы на карте: изменения заработают со следующего выхода.") : Lang.T("Изменения заработают при следующем выходе на карту."));
         }
 
         // The bar on the map. While the window is open it is shown everywhere, so that it can be placed.
@@ -368,7 +368,7 @@ namespace ElvenWatcherTweaks
         private static string GameButton(List<AbilityProgressionContext> skills, string name)
         {
             AbilityProgressionContext s = skills.Find(k => k != null && k.abilityName == name);
-            return s == null ? "" : s.correspondButton == AbilityCorrespondButton.RightMouse ? "ПКМ" : s.correspondButton.ToString();
+            return s == null ? "" : s.correspondButton == AbilityCorrespondButton.RightMouse ? Lang.T("ПКМ") : s.correspondButton.ToString();
         }
 
         private static int Number(Dictionary<string, AbilityProgressionDefinition> defs, List<AbilityProgressionContext> skills, string name)

@@ -22,7 +22,7 @@ namespace ElvenWatcherTweaks
     internal static class Updates
     {
         // The release this build is meant for: for those who have no mark left by the launcher, or try a build before its release.
-        internal const string Built = "v1.5.2";
+        internal const string Built = "v1.6.0";
         private const string Repo = "https://github.com/IElderWolf/ElvenWatcherMods", Api = "https://api.github.com/repos/IElderWolf/ElvenWatcherMods/releases/latest", LauncherName = "ElvenWatcherLauncher.exe";
 
         internal static ConfigEntry<bool> Enabled;
@@ -37,7 +37,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Updates", "CheckAtStart", true, "При запуске игры спрашивать GitHub, нет ли новой версии модов, и сообщать о ней в главном меню. Сам мод ничего не скачивает и не ставит.");
+            Enabled = config.Bind("Updates", "CheckAtStart", true, Lang.T("При запуске игры спрашивать GitHub, нет ли новой версии модов, и сообщать о ней в главном меню. Сам мод ничего не скачивает и не ставит."));
             try
             {
                 string mark = Path.Combine(Paths.ConfigPath, "ElvenWatcherMods.version");
@@ -88,7 +88,7 @@ namespace ElvenWatcherTweaks
                 if (_busy) { return; }
                 _busy = true;
                 _asked = asked;
-                _message = asked ? "Проверяю обновления модов…" : null;
+                _message = asked ? Lang.T("Проверяю обновления модов…") : null;
             }
             _hidden = false;
             ThreadPool.QueueUserWorkItem(o =>
@@ -100,7 +100,7 @@ namespace ElvenWatcherTweaks
                 {
                     _busy = false;
                     if (trouble == null) { _latest = tag; }
-                    _message = !asked ? null : trouble != null ? "Не удалось проверить обновления. Попробуйте позже." : null;
+                    _message = !asked ? null : trouble != null ? Lang.T("Не удалось проверить обновления. Попробуйте позже.") : null;
                 }
                 Plugin.Log.LogInfo(trouble != null ? "Обновления не проверены: " + trouble : "Версия модов: " + _installed + ", последняя на GitHub: " + tag);
             });
@@ -152,7 +152,7 @@ namespace ElvenWatcherTweaks
             {
                 if (_busy) { return; }
                 _busy = true;
-                _message = "Скачиваю лаунчер…";
+                _message = Lang.T("Скачиваю лаунчер…");
             }
             string root = Paths.GameRootPath;
             ThreadPool.QueueUserWorkItem(o =>
@@ -178,7 +178,7 @@ namespace ElvenWatcherTweaks
                 {
                     _busy = false;
                     _ready = ready;
-                    _message = ready == null ? "Не удалось скачать лаунчер. Он есть на странице релиза." : "Закрываю игру…";
+                    _message = ready == null ? Lang.T("Не удалось скачать лаунчер. Он есть на странице релиза.") : Lang.T("Закрываю игру…");
                 }
             });
         }
@@ -225,15 +225,15 @@ namespace ElvenWatcherTweaks
             lock (Gate) { latest = _latest; message = _message; busy = _busy; }
             bool news = IsNew(latest, _installed), title = OnTitle;
             GUI.Box(_place, GUIContent.none);
-            string text = message ?? (news ? "Вышло обновление модов " + latest + "\nСейчас стоит " + _installed : "Моды обновлены, версия " + _installed);
-            if (message == null && !title) { text += "\nОбновить можно из главного меню"; }
+            string text = message ?? (news ? Lang.T("Вышло обновление модов ") + latest + Lang.T("\nСейчас стоит ") + _installed : Lang.T("Моды обновлены, версия ") + _installed);
+            if (message == null && !title) { text += Lang.T("\nОбновить можно из главного меню"); }
             GUI.Label(new Rect(_place.x + 10f, _place.y + 6f, Width - 20f, 34f), text);
             float y = _place.yMax - 30f;
             if (!busy && _ready == null)
             {
-                if (title && latest != null && GUI.Button(new Rect(_place.x + 8f, y, 92f, 24f), news ? "Обновить" : "Лаунчер")) { Fetch(); }
-                if (latest != null && GUI.Button(new Rect(_place.x + 104f, y, 92f, 24f), "Что нового")) { Application.OpenURL(Repo + "/releases/tag/" + latest); }
-                if (GUI.Button(new Rect(_place.x + 200f, y, 92f, 24f), news ? "Позже" : "Закрыть")) { _hidden = true; _asked = false; }
+                if (title && latest != null && GUI.Button(new Rect(_place.x + 8f, y, 92f, 24f), news ? Lang.T("Обновить") : Lang.T("Лаунчер"))) { Fetch(); }
+                if (latest != null && GUI.Button(new Rect(_place.x + 104f, y, 92f, 24f), Lang.T("Что нового"))) { Application.OpenURL(Repo + "/releases/tag/" + latest); }
+                if (GUI.Button(new Rect(_place.x + 200f, y, 92f, 24f), news ? Lang.T("Позже") : Lang.T("Закрыть"))) { _hidden = true; _asked = false; }
             }
         }
 

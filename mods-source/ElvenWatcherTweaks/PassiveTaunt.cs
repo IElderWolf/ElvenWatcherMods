@@ -29,7 +29,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("NewSkills", "PassiveTaunt", true, "Таунт воина работает всегда, без кнопки. Вступает в силу после перезапуска игры.");
+            Enabled = config.Bind("NewSkills", "PassiveTaunt", false, Lang.T("Таунт воина работает всегда, без кнопки. Вступает в силу после перезапуска игры."));
         }
 
         internal static bool Is(int ability) { return ability >= First && ability < First + Levels; }

@@ -26,7 +26,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Workshop", "ThirtyLevels", true, "Мастерство обработки материалов растёт до 30 уровня вместо 10.");
+            Enabled = config.Bind("Workshop", "ThirtyLevels", false, Lang.T("Мастерство обработки материалов растёт до 30 уровня вместо 10."));
         }
 
         // true: the numbers changed and the levels have to be worked out again

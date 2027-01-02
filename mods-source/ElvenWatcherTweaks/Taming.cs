@@ -21,7 +21,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Cut = config.Bind("Taming", "CooldownCut", 50, new ConfigDescription("На сколько процентов короче перезарядка приручения. 0 = как в игре, 100 = без перезарядки.", new AcceptableValueRange<int>(0, 100)));
+            Cut = config.Bind("Taming", "CooldownCut", 0, new ConfigDescription(Lang.T("На сколько процентов короче перезарядка приручения. 0 = как в игре, 100 = без перезарядки."), new AcceptableValueRange<int>(0, 100)));
         }
 
         internal static float Shorter(float seconds) { return Cut.Value <= 0 ? seconds : Mathf.Max(0.1f, seconds * (100 - Cut.Value) / 100f); }

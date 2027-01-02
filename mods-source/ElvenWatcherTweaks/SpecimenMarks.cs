@@ -29,8 +29,8 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Expedition", "SpecimenMarks", true, "Отмечать на выборе места экспедиции существ, чьей статуэтки ещё нет в библиотеке.");
-            Paws = config.Bind("Expedition", "MapCaughtMarks", true, "На выборе места экспедиции отмечать лапкой, какие существа уже пойманы, а какие нет.");
+            Enabled = config.Bind("Expedition", "SpecimenMarks", true, Lang.T("Отмечать на выборе места экспедиции существ, чьей статуэтки ещё нет в библиотеке."));
+            Paws = config.Bind("Expedition", "MapCaughtMarks", true, Lang.T("На выборе места экспедиции отмечать лапкой, какие существа уже пойманы, а какие нет."));
         }
 
         internal static void AddTexts(LocalizationContainerCmpt loc)

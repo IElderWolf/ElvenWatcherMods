@@ -49,10 +49,10 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("ForgeTracker", "Enabled", true, "Показывать трекер мастерства на странице создания снаряжения.");
-            Folded = config.Bind("ForgeTracker", "Folded", false, "Трекер свёрнут.");
-            PosX = config.Bind("ForgeTracker", "X", -1f, "Положение окна, меньше 0 = у правого края.");
-            PosY = config.Bind("ForgeTracker", "Y", 90f, "Положение окна.");
+            Enabled = config.Bind("ForgeTracker", "Enabled", true, Lang.T("Показывать трекер мастерства на странице создания снаряжения."));
+            Folded = config.Bind("ForgeTracker", "Folded", false, Lang.T("Трекер свёрнут."));
+            PosX = config.Bind("ForgeTracker", "X", -1f, Lang.T("Положение окна, меньше 0 = у правого края."));
+            PosY = config.Bind("ForgeTracker", "Y", 90f, Lang.T("Положение окна."));
         }
 
         // Evaluated once per frame, so that Layout and Repaint agree.
@@ -121,7 +121,7 @@ namespace ElvenWatcherTweaks
         private string GradeName(int grade)
         {
             string name = Text(GradeKeys[grade - 1]);
-            return name == "" ? GradeNames[grade - 1] : name;
+            return name == "" ? Lang.T(GradeNames[grade - 1]) : name;
         }
 
         private int Money(string id, int grade, int tier) { return grade <= 0 ? 0 : _money.GetEquipmentMoney(id, grade, tier); }
@@ -187,7 +187,7 @@ namespace ElvenWatcherTweaks
             if (!Folded.Value)
             {
                 int all = Manifest.equipmentArticleRecord.Values.Where(r => r != null).Sum(r => Done(r));
-                GUILayout.Label("Всего по всем видам: " + all + " / " + types.Count * Tiers * Grades, Centre);
+                GUILayout.Label(Lang.T("Всего по всем видам: ") + all + " / " + types.Count * Tiers * Grades, Centre);
             }
             GUI.DragWindow();
         }
@@ -200,17 +200,17 @@ namespace ElvenWatcherTweaks
 
         private string About(string type, List<ArticleContext> records, int tier, CraftingPanelEquipmentContext craft, bool forging)
         {
-            if (tier <= 0) { return "Положите материалы, чтобы увидеть шанс улучшить запись. Наведите мышь на предмет для подробностей."; }
+            if (tier <= 0) { return Lang.T("Положите материалы, чтобы увидеть шанс улучшить запись. Наведите мышь на предмет для подробностей."); }
             ArticleDefinition def;
             string name = Defs.articleDefDict.TryGetValue(type, out def) ? Text("EQ" + (def.equipmentUsingImageIndex + tier)) : "";
             int have = GradeAt(records, tier);
-            string text = (name == "" ? "Ступень " + tier : name) + ": " + (have == 0 ? "ещё не было" : have + "/" + Grades + ", " + GradeName(have));
-            text += "\nДоход: " + Money(type, have, tier) + " в день" + (have < Grades ? ", дальше " + Money(type, have + 1, tier) + " (" + GradeName(have + 1) + ")" : "");
+            string text = (name == "" ? Lang.T("Ступень ") + tier : name) + ": " + (have == 0 ? Lang.T("ещё не было") : have + "/" + Grades + ", " + GradeName(have));
+            text += Lang.T("\nДоход: ") + Money(type, have, tier) + Lang.T(" в день") + (have < Grades ? Lang.T(", дальше ") + Money(type, have + 1, tier) + " (" + GradeName(have + 1) + ")" : "");
             if (!forging) { return text; }
-            if (have >= Grades) { return text + "\nУже максимум, ковать для записи незачем"; }
+            if (have >= Grades) { return text + Lang.T("\nУже максимум, ковать для записи незачем"); }
             float bonus = CompanionTraitResolverUtility.GetFacilityEffectPercent(Manifest, Defs, CompanionTraitFacilityEffectId.LegendaryCraftBonusPercent);
             float chance = Chance(Handle._craftRateDictionary, craft.level, tier, have, bonus);
-            return chance < 0f ? text : text + "\nШанс улучшить запись: " + chance.ToString("0.#") + "%";
+            return chance < 0f ? text : text + Lang.T("\nШанс улучшить запись: ") + chance.ToString("0.#") + "%";
         }
 
         private void DrawTile(Rect cell, ArticleDefinition def, int tier, int grade, bool forging)

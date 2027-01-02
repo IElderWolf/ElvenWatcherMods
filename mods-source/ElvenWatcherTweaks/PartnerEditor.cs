@@ -117,6 +117,7 @@ namespace ElvenWatcherTweaks
                     .ToDictionary(kv => kv.Key, kv => kv.Value.Where(x => x.Item2 > 0f).Select(x => x.Item1).DefaultIfEmpty(0).Max());
             }
             int n;
+            if (Traits.NoLimit.Value) { return int.MaxValue; }
             return _perStar.TryGetValue(star, out n) ? n : 0;
         }
 
@@ -404,24 +405,24 @@ namespace ElvenWatcherTweaks
         // Who gets the bonus and when it works, by the game's own marks on the trait.
         internal static string Whom(CompanionTraitDefinition t)
         {
-            if (t.scope == CompanionTraitScope.Innate) { return "на себя"; }
+            if (t.scope == CompanionTraitScope.Innate) { return Lang.T("на себя"); }
             string who;
             switch (t.appliesTo)
             {
-                case CompanionTraitAppliesTo.Town: who = "на город"; break;
-                case CompanionTraitAppliesTo.Expedition: who = "на вылазку"; break;
-                case CompanionTraitAppliesTo.Player: who = "на игрока"; break;
+                case CompanionTraitAppliesTo.Town: who = Lang.T("на город"); break;
+                case CompanionTraitAppliesTo.Expedition: who = Lang.T("на вылазку"); break;
+                case CompanionTraitAppliesTo.Player: who = Lang.T("на игрока"); break;
                 // the game gives "all" bonuses to the heroine too, kin bonuses only to companions of that kind
                 case CompanionTraitAppliesTo.AllPartners:
                     who = t.effects != null && t.effects.Any(e => e.target == CompanionTraitEffectTarget.PartyFactionMatch)
-                        ? ((t.requiredFaction & GolemFactionType.Player) != 0 ? "на игрока и свой вид в отряде" : "на свой вид в отряде") : "на игрока и весь отряд";
+                        ? ((t.requiredFaction & GolemFactionType.Player) != 0 ? Lang.T("на игрока и свой вид в отряде") : Lang.T("на свой вид в отряде")) : Lang.T("на игрока и весь отряд");
                     break;
-                default: who = "на себя"; break;
+                default: who = Lang.T("на себя"); break;
             }
             switch (t.scope)
             {
-                case CompanionTraitScope.Owned: return who + ", всегда";
-                case CompanionTraitScope.Dispatch: return who + ", при отправке на территорию";
+                case CompanionTraitScope.Owned: return who + Lang.T(", всегда");
+                case CompanionTraitScope.Dispatch: return who + Lang.T(", при отправке на территорию");
                 default: return who;
             }
         }
@@ -449,11 +450,11 @@ namespace ElvenWatcherTweaks
         internal void Draw(int id)
         {
             if (Event.current.type == EventType.Layout) { Sync(); }
-            if (!_ready) { GUILayout.Label("Сначала загрузите сохранение."); Footer(); return; }
+            if (!_ready) { GUILayout.Label(Lang.T("Сначала загрузите сохранение.")); Footer(); return; }
             GUILayout.BeginHorizontal();
             DrawList();
             GUILayout.BeginVertical();
-            if (_golem == null) { GUILayout.Label("Выберите партнёра слева."); }
+            if (_golem == null) { GUILayout.Label(Lang.T("Выберите партнёра слева.")); }
             else if (_pickTrait) { DrawTraitPicker(); }
             else { DrawForm(); }
             GUILayout.EndVertical();
@@ -464,19 +465,19 @@ namespace ElvenWatcherTweaks
         private void Footer()
         {
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Закрыть редактор")) { Open = false; }
+            if (GUILayout.Button(Lang.T("Закрыть редактор"))) { Open = false; }
             GUI.DragWindow(new Rect(0, 0, 10000, Look.On ? Look.TitleHeight : 22));
         }
 
         private void DrawList()
         {
             GUILayout.BeginVertical(GUILayout.Width(300));
-            GUILayout.Label("Партнёров: " + _list.Count + ". Сортировка:");
-            _sort = GUILayout.Toolbar(_sort, new[] { "Уровень", "Звёзды", "Имя" });
+            GUILayout.Label(Lang.T("Партнёров: ") + _list.Count + Lang.T(". Сортировка:"));
+            _sort = GUILayout.Toolbar(_sort, new[] { Lang.T("Уровень"), Lang.T("Звёзды"), Lang.T("Имя") });
             _listScroll = GUILayout.BeginScrollView(_listScroll, GUILayout.Height(500));
             foreach (GolemContext g in _list)
             {
-                string label = PartnerEdit.Get(g.partnerPropertyDefinitions, StablePropertyKey.StarLevel).ToString("0") + "*  ур. "
+                string label = PartnerEdit.Get(g.partnerPropertyDefinitions, StablePropertyKey.StarLevel).ToString("0") + Lang.T("*  ур. ")
                     + PartnerEdit.Get(g.partnerPropertyDefinitions, StablePropertyKey.Level).ToString("0") + "  " + Name(g);
                 bool on = ReferenceEquals(g, _golem);
                 if (GUILayout.Toggle(on, label, GUI.skin.button) && !on) { Select(g); GUIUtility.ExitGUI(); }
@@ -506,9 +507,9 @@ namespace ElvenWatcherTweaks
                 return v;
             }
             if (GUILayout.Button("+", GUILayout.Width(34))) { v = value + step; }
-            if (GUILayout.Button(maxText, GUILayout.Width(60))) { v = maxText == "Мин." ? min : max; }
+            if (GUILayout.Button(Lang.T(maxText), GUILayout.Width(60))) { v = maxText == "Мин." ? min : max; }
             GUILayout.Label(min.ToString("0.#", CultureInfo.InvariantCulture) + " - " + max.ToString("0.#", CultureInfo.InvariantCulture)
-                + (value > max + 0.0001f ? " (выше)" : value < min - 0.0001f ? " (ниже)" : ""));
+                + (value > max + 0.0001f ? Lang.T(" (выше)") : value < min - 0.0001f ? Lang.T(" (ниже)") : ""));
             GUILayout.EndHorizontal();
             if (v != value) { _text.Remove(key); v = Mathf.Clamp(v, low, high); }
             return v;
@@ -519,23 +520,23 @@ namespace ElvenWatcherTweaks
             _formScroll = GUILayout.BeginScrollView(_formScroll, GUILayout.Height(490));
             GUILayout.BeginHorizontal();
             GUILayout.Label(Name(_golem));
-            if (GUILayout.Button("Переименовать", GUILayout.Width(130))) { Rename(); }
+            if (GUILayout.Button(Lang.T("Переименовать"), GUILayout.Width(130))) { Rename(); }
             GUILayout.EndHorizontal();
 
-            _draft.Level = Mathf.RoundToInt(Number("lvl", "Уровень", _draft.Level, 1, 1, _limits.Level, "0"));
-            _draft.Star = Mathf.RoundToInt(Number("star", "Звёзды", _draft.Star, 1, 1, PartnerLimits.MaxStar, "0"));
+            _draft.Level = Mathf.RoundToInt(Number("lvl", Lang.T("Уровень"), _draft.Level, 1, 1, _limits.Level, "0"));
+            _draft.Star = Mathf.RoundToInt(Number("star", Lang.T("Звёзды"), _draft.Star, 1, 1, PartnerLimits.MaxStar, "0"));
             for (int i = 0; i < 4; i++)
             {
-                _draft.Potential[i] = Number("pot" + i, "Потенциал: " + PotentialNames[i], _draft.Potential[i], 0.1f, _limits.PotentialMin[i], _limits.PotentialMax[i], "0.##");
+                _draft.Potential[i] = Number("pot" + i, Lang.T("Потенциал: ") + Lang.T(PotentialNames[i]), _draft.Potential[i], 0.1f, _limits.PotentialMin[i], _limits.PotentialMax[i], "0.##");
             }
-            _draft.Loyalty = Mathf.RoundToInt(Number("loy", "Верность", _draft.Loyalty, 10, 0, _limits.Loyalty, "0"));
-            _draft.Cost = Mathf.RoundToInt(Number("cost", "Цена приручения", _draft.Cost, 1, _limits.CostMin, _limits.CostMax, "0", "Мин."));
+            _draft.Loyalty = Mathf.RoundToInt(Number("loy", Lang.T("Верность"), _draft.Loyalty, 10, 0, _limits.Loyalty, "0"));
+            _draft.Cost = Mathf.RoundToInt(Number("cost", Lang.T("Цена приручения"), _draft.Cost, 1, _limits.CostMin, _limits.CostMax, "0", "Мин."));
 
             List<PropertyDefinition> p = _golem.partnerPropertyDefinitions;
-            GUILayout.Label("Сейчас: HP " + S(p, StablePropertyKey.MaxHealth) + ", атака " + S(p, StablePropertyKey.Damage) + ", защита " + S(p, StablePropertyKey.Defense)
-                + ", крит " + S(p, StablePropertyKey.CriticalRate) + "%, место в отряде " + PartyDomesticationUtility.GetPartnerCost(_golem));
+            GUILayout.Label(Lang.T("Сейчас: HP ") + S(p, StablePropertyKey.MaxHealth) + Lang.T(", атака ") + S(p, StablePropertyKey.Damage) + Lang.T(", защита ") + S(p, StablePropertyKey.Defense)
+                + Lang.T(", крит ") + S(p, StablePropertyKey.CriticalRate) + Lang.T("%, место в отряде ") + PartyDomesticationUtility.GetPartnerCost(_golem));
 
-            GUILayout.Label("Особенности (" + _draft.Traits.Count + "). Работают, только если звёзд у партнёра не меньше, чем у особенности.");
+            GUILayout.Label(Lang.T("Особенности (") + _draft.Traits.Count + Lang.T("). Работают, только если звёзд у партнёра не меньше, чем у особенности."));
             for (int i = 0; i < _draft.Traits.Count; i++)
             {
                 GUILayout.BeginHorizontal();
@@ -544,9 +545,10 @@ namespace ElvenWatcherTweaks
                 GUILayout.EndHorizontal();
                 if (remove) { _draft.Traits.RemoveAt(i); GUIUtility.ExitGUI(); }
             }
+            Traits.NoLimit.Value = GUILayout.Toggle(Traits.NoLimit.Value, Lang.T(" Без лимита: сколько угодно особенностей каждого ранга"));
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Добавить особенность")) { _pickTrait = true; GUIUtility.ExitGUI(); }
-            if (GUILayout.Button("Случайный набор"))
+            if (GUILayout.Button(Lang.T("Добавить особенность"))) { _pickTrait = true; GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(Lang.T("Случайный набор")))
             {
                 _draft.Traits = CompanionTraitResolverUtility.RollCompanionTraitIds(_golem.golemFactionType, _defs, _manifest);
                 GUIUtility.ExitGUI();
@@ -557,14 +559,14 @@ namespace ElvenWatcherTweaks
             bool dirty = !_draft.SameAs(_saved);
             GUILayout.BeginHorizontal();
             GUI.enabled = dirty && !_inBattle;
-            if (GUILayout.Button("Применить", GUILayout.Height(30))) { Apply(); }
+            if (GUILayout.Button(Lang.T("Применить"), GUILayout.Height(30))) { Apply(); }
             GUI.enabled = dirty;
-            if (GUILayout.Button("Сбросить правки", GUILayout.Height(30))) { Load(); }
+            if (GUILayout.Button(Lang.T("Сбросить правки"), GUILayout.Height(30))) { Load(); }
             GUI.enabled = _undo.ContainsKey(_golem) && !_inBattle;
-            if (GUILayout.Button("Вернуть как было", GUILayout.Height(30))) { Undo(); }
+            if (GUILayout.Button(Lang.T("Вернуть как было"), GUILayout.Height(30))) { Undo(); }
             GUI.enabled = true;
             GUILayout.EndHorizontal();
-            GUILayout.Label(_inBattle ? "Во время боя и экспедиции менять партнёров нельзя." : (dirty ? "Есть непримененные правки." : " "));
+            GUILayout.Label(_inBattle ? Lang.T("Во время боя и экспедиции менять партнёров нельзя.") : (dirty ? Lang.T("Есть непримененные правки.") : " "));
         }
 
         private static string S(List<PropertyDefinition> p, StablePropertyKey k) { return PartnerEdit.Get(p, k).ToString("0.#"); }
@@ -572,13 +574,13 @@ namespace ElvenWatcherTweaks
         private void DrawTraitPicker()
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Выберите особенность, звёзды:", GUILayout.Width(220));
+            GUILayout.Label(Lang.T("Выберите особенность, звёзды:"), GUILayout.Width(220));
             _traitStar = GUILayout.Toolbar(_traitStar - 1, new[] { "1", "2", "3", "4", "5" }) + 1;
-            if (GUILayout.Button("Назад", GUILayout.Width(80))) { _pickTrait = false; GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(Lang.T("Назад"), GUILayout.Width(80))) { _pickTrait = false; GUIUtility.ExitGUI(); }
             GUILayout.EndHorizontal();
             _traitScroll = GUILayout.BeginScrollView(_traitScroll, GUILayout.Height(500));
             int have = DraftTraits().Count(t => t.starLevel == _traitStar);
-            GUILayout.Label("Особенностей этого уровня: " + have + " из " + PartnerLimits.TraitsPerStar(_traitStar) + ". Показаны только те, что игра могла бы дать этому партнёру. В скобках - на кого действует; «всегда» - достаточно владеть партнёром, остальное - пока он в отряде.");
+            GUILayout.Label(Lang.T("Особенностей этого уровня: ") + have + (Traits.NoLimit.Value ? Lang.T(", без лимита") : Lang.T(" из ") + PartnerLimits.TraitsPerStar(_traitStar)) + Lang.T(". Показаны только те, что игра могла бы дать этому партнёру. В скобках - на кого действует; «всегда» - достаточно владеть партнёром, остальное - пока он в отряде."));
             foreach (CompanionTraitDefinition t in _traitChoices)
             {
                 if (GUILayout.Button(TraitText(t.id), LeftButton))
@@ -604,13 +606,13 @@ namespace ElvenWatcherTweaks
             {
                 PartnerEdit.Write(_golem, _draft, _spawn.golemExperienceTable, _limits);
                 Recalculate();
-                _toast("Изменения применены: " + Name(_golem));
+                _toast(Lang.T("Изменения применены: ") + Name(_golem));
             }
             catch (Exception e)
             {
                 before.Restore(_golem);
                 Plugin.Log.LogError("Правка партнёра не применена: " + e);
-                _toast("Ошибка, партнёр не изменён");
+                _toast(Lang.T("Ошибка, партнёр не изменён"));
             }
             Load();
         }
@@ -620,7 +622,7 @@ namespace ElvenWatcherTweaks
             _undo[_golem].Restore(_golem);
             _undo.Remove(_golem);
             Recalculate();
-            _toast("Возвращено как было: " + Name(_golem));
+            _toast(Lang.T("Возвращено как было: ") + Name(_golem));
             Load();
         }
 
@@ -654,7 +656,7 @@ namespace ElvenWatcherTweaks
         private void Rename()
         {
             PromptStateCmpt prompt = UnityEngine.Object.FindObjectOfType<PromptStateCmpt>(true);
-            if (prompt == null) { _toast("Окно переименования недоступно"); return; }
+            if (prompt == null) { _toast(Lang.T("Окно переименования недоступно")); return; }
             Open = false;
             PartnerRenameUtility.OpenRenamePrompt(_golem, prompt, _loc, delegate { RefreshPanels(); Open = true; });
         }

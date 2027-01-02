@@ -57,7 +57,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Enabled = config.Bind("Performance", "CalmOutfitMods", true, "Моды на наряды ищут, что переодеть, только когда появилось что-то новое, а не несколько раз в секунду.");
+            Enabled = config.Bind("Performance", "CalmOutfitMods", true, Lang.T("Моды на наряды ищут, что переодеть, только когда появилось что-то новое, а не несколько раз в секунду."));
         }
 
         internal static void Tick()
