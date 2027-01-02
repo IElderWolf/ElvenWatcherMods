@@ -70,6 +70,7 @@ namespace ElvenWatcherTweaks
                 if (!_resting) { return; }
                 float now = Time.realtimeSinceStartup;
                 if (now >= _nextCheck) { _nextCheck = now + 1f; Textures(now); }
+                Portrait(now);
                 if (now >= _nextLook) { _nextLook = now + 0.25f; Drawings(now); }
             }
             catch (Exception e)
@@ -183,7 +184,7 @@ namespace ElvenWatcherTweaks
             return Left.TryGetValue(t.GetInstanceID(), out n) ? n : 0;
         }
 
-        private static void Look() { _lookSheets = _lookDrawings = true; }
+        private static void Look() { _lookSheets = _lookDrawings = true; _stale = Time.realtimeSinceStartup + 0.5f; }
 
         // The dearer the search on this computer, the rarer it is: at most about a thousandth of the time.
         internal static float Pause(double milliseconds) { return Mathf.Clamp((float)milliseconds, 2f, 20f); }
@@ -265,11 +266,41 @@ namespace ElvenWatcherTweaks
                 }
                 if (graphic != null && !portrait)
                 {
-                    Texture t = graphic.mainTexture;
-                    portrait = t != null && t.name == "H001";
+                    portrait = Big(d);
                 }
             }
             if (portrait && _hairOnly != null) { _hairOnly.Wake(); Slim(); }
+        }
+
+        private static readonly List<Behaviour> Bigs = new List<Behaviour>();
+        private static float _stale; // the look has changed: the portrait has to be dressed anew, not before this time; 0 when it is done
+
+        // The portrait on the character page. Once dressed it shows a picture of the mod that dresses it, under another name.
+        private static bool Big(Behaviour d)
+        {
+            var graphic = d as UnityEngine.UI.Graphic;
+            Texture t = graphic == null ? null : graphic.mainTexture;
+            if (t == null || !PortraitName(t.name)) { return false; }
+            if (!Bigs.Contains(d)) { Bigs.Add(d); }
+            return true;
+        }
+
+        internal static bool PortraitName(string name) { return name == "H001" || name == "ElvenWatcher_PortraitOverride"; }
+
+        // That mod passes by what is not on the screen. If the outfit was changed with the page closed, it is woken in the very frame the
+        // page opens, or the old outfit would be seen there.
+        private static void Portrait(float now)
+        {
+            if (_stale <= 0f || now < _stale || _hairOnly == null) { return; }
+            for (int i = Bigs.Count - 1; i >= 0; i--)
+            {
+                if (Bigs[i] == null) { Bigs.RemoveAt(i); continue; }
+                if (!Bigs[i].isActiveAndEnabled) { continue; }
+                _stale = 0f;
+                _hairOnly.Wake();
+                Slim();
+                return;
+            }
         }
 
         private static void Born(Behaviour __instance)
@@ -297,6 +328,7 @@ namespace ElvenWatcherTweaks
                     _nextWake = now + 0.5f;
                     foreach (Neighbour n in Scenes) { n.Wake(); }
                     Slim();
+                    foreach (Behaviour d in Drawn) { if (d != null && d.isActiveAndEnabled) { Big(d); } }
                     return;
                 }
                 Serve(now);
