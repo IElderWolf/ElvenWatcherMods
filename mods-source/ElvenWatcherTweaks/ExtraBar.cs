@@ -57,7 +57,7 @@ namespace ElvenWatcherTweaks
 
         internal static void Bind(ConfigFile config)
         {
-            Small = config.Bind("ExtraSkills", "SmallBar", true, Lang.T("Полоска навыков 1-5 на треть меньше обычной."));
+            Small = config.Bind("ExtraSkills", "CompactBar", true, Lang.T("Полоска навыков 1-5 на треть меньше обычной."));
         }
 
         internal static void Tick(UpdateBattlefieldAppearanceSub sub, BattlefieldPanelHandleCmpt panel, BattlefieldTransferCmpt battle, EcsEntity player, GlobalDefinitionContainerCmpt defs, SpriteContainerCmpt sprites)
