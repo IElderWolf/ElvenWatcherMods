@@ -1,71 +1,87 @@
 # Elven Watcher Mods
 
-Сборка из 10 модов для Elven Watcher с лаунчером для Windows: новые навыки, 24 наряда, цвета волос и удобства.
+A set of 10 mods for Elven Watcher with a Windows launcher: new skills, 24 outfits, hair colours and quality-of-life features. The mods are in English and Russian.
 
-**[Скачать лаунчер](https://github.com/IElderWolf/ElvenWatcherMods/releases/latest/download/ElvenWatcherLauncher.exe)** · [Все релизы](https://github.com/IElderWolf/ElvenWatcherMods/releases)
+**[Download the launcher](https://github.com/IElderWolf/ElvenWatcherMods/releases/latest/download/ElvenWatcherLauncher.exe)** · [All releases](https://github.com/IElderWolf/ElvenWatcherMods/releases)
 
-## Установка
+## Installation
 
-1. Скачайте и запустите лаунчер. Токен и вход в GitHub не нужны.
-2. Проверьте путь к игре и закройте её.
-3. Нажмите «Проверить обновления».
-4. Запустите игру из лаунчера или через Steam.
+1. Download and run the launcher. No token or GitHub account is needed.
+2. Check the path to the game and close the game.
+3. Press "Проверить обновления" (Check for updates).
+4. Start the game from the launcher or through Steam.
 
-Первая установка скачивает около 1,4 ГБ. BepInEx входит в сборку.
+The launcher itself is in Russian for now. The first installation downloads about 1.4 GB. BepInEx is included.
 
-## Обновление
+## Updating
 
-Лаунчер проверяет новые версии при запуске и скачивает только отличающиеся моды и наряды.
+The launcher looks for a new version when it starts and downloads only the mods and outfits that have changed. The game also tells you about updates in its main menu.
 
-- Ваши настройки сохраняются.
-- Заменённые файлы копируются в `ElvenWatcherMods-backup` в папке игры.
-- Нужен лаунчер 1.2. Версии 1.0 и 1.1 не установят v1.5.0 и новее.
+- Your settings are kept.
+- Replaced files are copied to `ElvenWatcherMods-backup` in the game folder.
+- You need launcher 1.2. Versions 1.0 and 1.1 cannot install v1.5.0 or later.
 
-## Что внутри
+## Language
 
-| Мод | Что делает |
+Since v1.6.0 the mods start in English. To switch to Russian, press F8 and then the button in the bottom right corner. No restart is needed.
+
+## Balance
+
+Since v1.6.0, all multipliers and other changes to the game's own numbers are off on a first installation. Turn on what you want in the F8 menu:
+
+- experience, gold, resources, and attribute, skill and talent points
+- number of monsters, chance of statuettes, traits of caught monsters
+- range of the bow and the sword, taming cooldown, partner limit and upkeep
+- free respec, and a stopped expedition timer
+
+More monsters mean more load. If the game slows down in fights, lower their number in F8 → "Loot".
+
+## What is inside
+
+| Mod | What it does |
 |---|---|
-| ElvenWatcherTweaks | Новые навыки, кнопки навыков 1–5, меню F8, множители добычи и монстров, трекер существ |
-| HeroineOutfits | 24 наряда и цвета волос |
-| WardrobePages | Страницы в окне нарядов |
-| MenuHeroine | Выбранный наряд в главном меню, перерисованные спрайты |
-| SceneOutfits | Наряд и цвет волос в сценах |
-| HeroineLowHealth, ExtraHeroineSprites, PortraitHairFix | Наряд и цвет волос на остальных спрайтах и портретах |
-| SwordMouseAim | Удары мечом в сторону мыши |
-| QueenQuizExport | Сохраняет вопросы и ответы викторины в текстовый файл |
+| ElvenWatcherTweaks | New skills, skill keys 1–5, F8 menu, multipliers, partner editor, creature tracker |
+| HeroineOutfits | 24 outfits and hair colours |
+| WardrobePages | Pages in the outfit window |
+| MenuHeroine | The chosen outfit in the main menu, redrawn sprites |
+| SceneOutfits | Outfit and hair colour in scenes |
+| HeroineLowHealth, ExtraHeroineSprites, PortraitHairFix | Outfit and hair colour on the remaining sprites and portraits |
+| SwordMouseAim | Sword strikes go toward the mouse |
+| QueenQuizExport | Saves the quiz questions and answers to a text file |
 
-## Управление
+## Controls
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| F6 | Остановить или запустить таймер экспедиции |
-| F7 | Выставить AP |
-| F8 | Меню модов |
-| F9 | Редактор партнёров |
-| F10 | Удары мечом за мышью |
-| F11 | Следующий наряд |
-| Shift+F11 | Следующий цвет волос |
+| F6 | Stop or start the expedition timer |
+| F7 | Set AP |
+| F8 | Mod menu |
+| F9 | Partner editor |
+| F10 | Sword strikes toward the mouse |
+| F11 | Next outfit |
+| Shift+F11 | Next hair colour |
+| Left Alt | Companions: passive mode or fighting |
+| 1–5 | Extra skills |
 
-По умолчанию монстров в экспедиции вдвое больше. Если игра тормозит в бою, уменьшите множитель в F8 → «Добыча».
+## Removal
 
-## Удаление
+To switch all mods off, delete `winhttp.dll` from the game folder. To remove them completely, also delete the `BepInEx` folder, `doorstop_config.ini` and `.doorstop_version`. Deleting `BepInEx` also removes any other mods you have put there.
 
-Чтобы отключить все моды, удалите `winhttp.dll` из папки игры. Чтобы убрать их совсем, удалите ещё папку `BepInEx`, `doorstop_config.ini` и `.doorstop_version`. Вместе с `BepInEx` удалятся и другие моды, которые вы ставили в неё сами.
+## For developers
 
-## Для разработчиков
+- `launcher/` is the source code of the launcher. Build it on Windows with .NET Framework 4.8: `launcher/build.ps1`.
+- `mods-source/` holds the files and sources of the mods. Some DLLs were adjusted after compilation, so for playing use the ready files from a release.
+- The latest mod files are in the [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites) branch.
+- Mod texts are translated in `mods-source/ElvenWatcherTweaks/Lang.cs` of that branch.
 
-- `launcher/` — исходный код лаунчера. Сборка на Windows с .NET Framework 4.8: `launcher/build.ps1`.
-- `mods-source/` — файлы и исходники модов. Некоторые DLL доработаны после компиляции, поэтому для игры берите готовую сборку из релиза.
-- Свежие файлы модов находятся в ветке [tweaks-1.29-sprites](https://github.com/IElderWolf/ElvenWatcherMods/tree/tweaks-1.29-sprites).
+### Making a release
 
-### Выпуск новой версии
+1. Put the changed files into `mods-source/` of the mod branch. Release notes go to `tools/release/notes/<version>.md`.
+2. Open Actions → "Собрать релиз" (Build a release) → Run workflow and enter the version, for example `v1.6.0`.
+3. Check the draft on the releases page and press Publish release.
 
-1. Положите изменённые файлы в `mods-source/` ветки с модами. Описание релиза можно добавить в `tools/release/notes/<версия>.md`.
-2. Откройте Actions → «Собрать релиз» → Run workflow и введите номер версии, например `v1.6.0`.
-3. Проверьте черновик в релизах и нажмите Publish release.
+GitHub takes unchanged packages from the previous release and builds only the new ones. It publishes nothing by itself. If a build was interrupted, run it again with the same version.
 
-GitHub возьмёт неизменившиеся пакеты из прошлого релиза и соберёт только новые. Сам он ничего не публикует. Если сборка прервалась, запустите её ещё раз с тем же номером.
+A release consists of `mods-*.zip` packages, the list `ElvenWatcherMods-modules-<version>.json` with SHA-256 checksums, and `ElvenWatcherLauncher.exe`. Do not rename these files: the launcher and the link at the top of this page find them by name. Player settings are not part of a release.
 
-Релиз состоит из пакетов `mods-*.zip`, списка `ElvenWatcherMods-modules-<версия>.json` с контрольными суммами SHA-256 и файла `ElvenWatcherLauncher.exe`. Не переименовывайте эти файлы: по именам их находят лаунчер и ссылка в начале страницы.
-
-Список изменений каждой версии находится в [релизах](https://github.com/IElderWolf/ElvenWatcherMods/releases).
+Changes in each version are listed in the [releases](https://github.com/IElderWolf/ElvenWatcherMods/releases).
