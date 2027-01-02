@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.7")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.8")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
 public sealed partial class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
@@ -28,6 +28,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
  float nextScan;
  int sceneHandle=-1;
  readonly Dictionary<string,short[]> palettes=new Dictionary<string,short[]>();
+ readonly Dictionary<string,short[]> armorPalettes=new Dictionary<string,short[]>();
  readonly Dictionary<string,Texture2D> textures=new Dictionary<string,Texture2D>();
  readonly Dictionary<Renderer,Material[]> renderers=new Dictionary<Renderer,Material[]>();
  readonly List<Material> created=new List<Material>();
@@ -60,6 +61,8 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    Type h=t.Assembly.GetType("HeroineOutfits.HairColour",true);
    findHair=h.GetMethod("Find",Flags);shadesField=h.GetField("Shades",Flags);originalField=h.GetField("Original",Flags);
    ReadPalettes(Path.Combine(root,"clothlut.bin"),palettes);
+   string armorPath=Path.Combine(root,"armorlut.bin");
+   if(File.Exists(armorPath))ReadPalettes(armorPath,armorPalettes);
    string fabricPath=Path.Combine(root,"fabriclut.bin");
    if(File.Exists(fabricPath))ReadPalettes(fabricPath,fabricPalettes);
    string galleryPath=Path.Combine(root,"gallerylut.bin");
@@ -93,12 +96,14 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    Color32[] to=colour==null?null:(Color32[])shadesField.GetValue(colour);
    Color32[] from=(Color32[])originalField.GetValue(null);
    short[] lut;palettes.TryGetValue(outfit,out lut);
+   short[] armor,plate;
+   armorPalettes.TryGetValue(outfit,out armor);
+   armorPalettes.TryGetValue(outfit+"/plate",out plate);
    short[] fabric;
    Color32[] detailMask=null;
    bool updatedPalette=fabricPalettes.TryGetValue(outfit,out fabric);
-   bool smoothClothes=updatedPalette&&outfit!="Звёздная бездна";
    bool preserveClothing=name=="HCG_08"||name=="HCG_08_2";
-   if(preserveClothing)lut=null;
+   if(preserveClothing){lut=null;armor=null;}
    if(updatedPalette&&!preserveClothing){
     string detailPath=Path.Combine(root,"fabric-masks",name+".png");
     if(File.Exists(detailPath)){
@@ -113,8 +118,20 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
      if(to==null)continue;
      Color32 a=from[shade-1],b=to[shade-1];
      c.r=Clamp(c.r+(b.r-a.r)*alpha/255);c.g=Clamp(c.g+(b.g-a.g)*alpha/255);c.b=Clamp(c.b+(b.b-a.b)*alpha/255);
-    }else if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,smoothClothes);
-    else if(detailMask!=null&&detailMask[i].r!=0)c=PaintCloth(c,fabric,detailMask[i].r,true);
+    }else{
+     Color32 unpainted=c;
+     if(lut!=null&&m[i].g!=0)c=PaintCloth(c,lut,m[i].g,true);
+     else if(detailMask!=null&&detailMask[i].r!=0)c=PaintCloth(c,fabric,detailMask[i].r,true);
+     if(armor!=null&&m[i].b!=0){
+      short[] material=(m[i].b&128)!=0&&plate!=null?plate:armor;
+      Color32 painted=PaintCloth(unpainted,material,255,true);
+      int magnitude=m[i].b&127;
+      int blend=(magnitude<<1)|(magnitude>>6);
+      c.r=Clamp((c.r*(255-blend)+painted.r*blend+127)/255);
+      c.g=Clamp((c.g*(255-blend)+painted.g*blend+127)/255);
+      c.b=Clamp((c.b*(255-blend)+painted.b*blend+127)/255);
+     }
+    }
     p[i]=c;
    }
    image.SetPixels32(p);image.filterMode=source.filterMode;image.wrapMode=source.wrapMode;
