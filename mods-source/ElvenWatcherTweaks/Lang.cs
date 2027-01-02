@@ -447,6 +447,7 @@ namespace ElvenWatcherTweaks
             { " на каждый ранг", " of every rank" },
             { " Без лимита: сколько угодно особенностей каждого ранга", " No limit: any number of traits of every rank" },
             { ", без лимита", ", no limit" },
+            { " Наряд в сценах и галерее CG", " Outfit in scenes and the CG gallery" },
             { "Добыча", "Loot" },
             { "Героиня", "Heroine" },
             { "Отряд", "Party" },

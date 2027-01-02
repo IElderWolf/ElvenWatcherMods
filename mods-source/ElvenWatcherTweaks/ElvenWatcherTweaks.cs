@@ -19,11 +19,11 @@ using UI.NekokoUI.Inventory;
 using UI.NekokoUI.MonsterFarm;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.41.1.0")]
+[assembly: AssemblyVersion("1.41.2.0")]
 
 namespace ElvenWatcherTweaks
 {
-    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.41.1")]
+    [BepInPlugin("user.elvenwatcher.tweaks", "Elven Watcher Tweaks", "1.41.2")]
     public class Plugin : BaseUnityPlugin
     {
         private const string ApKey = "Player.Action.DailyActionPoints";
@@ -316,6 +316,15 @@ namespace ElvenWatcherTweaks
         private static readonly string[] Tabs = { "Добыча", "Героиня", "Отряд", "Экран" };
         private int _tab, _nextTab;
 
+        // a setting of Scene Outfits, when that mod is there
+        private static ConfigEntry<bool> SceneDress()
+        {
+            BepInEx.PluginInfo info;
+            ConfigEntry<bool> entry;
+            return BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("user.elvenwatcher.sceneoutfits", out info) && info.Instance != null
+                && info.Instance.Config.TryGetEntry("General", "OutfitsInScenes", out entry) ? entry : null;
+        }
+
         private void DrawWindow(int id)
         {
             GUI.changed = false;
@@ -423,6 +432,8 @@ namespace ElvenWatcherTweaks
                 SpecimenMarks.Paws.Value = GUILayout.Toggle(SpecimenMarks.Paws.Value, Lang.T(" Лапки пойманных на карте экспедиций"));
                 SpecimenTracker.Enabled.Value = GUILayout.Toggle(SpecimenTracker.Enabled.Value, Lang.T(" Список статуэток во время экспедиции"));
                 if (SpecimenTracker.Enabled.Value) { SpecimenTracker.Paws.Value = GUILayout.Toggle(SpecimenTracker.Paws.Value, Lang.T(" В списке: лапка - кто пойман, кто нет")); }
+                ConfigEntry<bool> scenes = SceneDress();
+                if (scenes != null) { scenes.Value = GUILayout.Toggle(scenes.Value, Lang.T(" Наряд в сценах и галерее CG")); }
                 Look.Enabled.Value = GUILayout.Toggle(Look.Enabled.Value, Lang.T(" Оформление окон в стиле игры"));
                 Updates.Enabled.Value = GUILayout.Toggle(Updates.Enabled.Value, Lang.T(" Сообщать об обновлениях модов в главном меню"));
                 if (GUILayout.Button(Lang.T("Проверить обновления (сейчас ") + Updates.Installed + ")")) { Updates.Check(true); }

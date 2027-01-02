@@ -13,7 +13,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.2.9")]
+[BepInPlugin("user.elvenwatcher.sceneoutfits","Elven Watcher Scene Outfits","1.3.0")]
 [BepInDependency("user.elvenwatcher.heroineoutfits")]
 public sealed partial class SceneOutfits : BaseUnityPlugin {
  const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
@@ -23,6 +23,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
  FieldInfo galleryRenderer;
  FieldInfo shadesField,originalField;
  ConfigEntry<string> outfitSetting,hairSetting;
+ ConfigEntry<bool> outfitsInScenes;
  bool lookRefreshQueued;
  MethodInfo findHair;
  string root,look;
@@ -61,6 +62,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    hairSetting=(ConfigEntry<string>)t.GetField("_hair",Flags).GetValue(plugin);
    Type h=t.Assembly.GetType("HeroineOutfits.HairColour",true);
    findHair=h.GetMethod("Find",Flags);shadesField=h.GetField("Shades",Flags);originalField=h.GetField("Original",Flags);
+   outfitsInScenes=Config.Bind("General","OutfitsInScenes",false,"Show the chosen outfit in scenes and the CG gallery. Hair colour and the title picture do not depend on it.");
    ReadPalettes(Path.Combine(root,"clothlut.bin"),palettes);
    string armorPath=Path.Combine(root,"armorlut.bin");
    if(File.Exists(armorPath))ReadPalettes(armorPath,armorPalettes);
@@ -72,6 +74,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    InstallSceneHooks();
    outfitSetting.SettingChanged+=OnLookChanged;
    hairSetting.SettingChanged+=OnLookChanged;
+   outfitsInScenes.SettingChanged+=OnLookChanged;
   }catch(Exception e){plugin=null;Logger.LogError(e);}
  }
  Texture2D Load(string path){
@@ -80,6 +83,12 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
   t.hideFlags=HideFlags.HideAndDontSave;return t;
  }
  static byte Clamp(int x){return (byte)Math.Max(0,Math.Min(255,x));}
+ // With outfits in scenes switched off only the title picture wears one; the rest keeps its own clothes and gets the hair colour.
+ Texture2D Dressed(Texture source,string outfit,string hair){
+  if(source==null)return null;
+  if(!outfitsInScenes.Value&&source.name!="Cover"&&source.name!="Cover_2")outfit="";
+  return outfit.Length==0&&hair.Length==0?null:Replacement(source,outfit,hair);
+ }
  Texture2D Replacement(Texture source,string outfit,string hair){
   if(source==null)return null;
   string name=source.name;
@@ -214,7 +223,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
   int current=SceneManager.GetActiveScene().handle;
   outfit=outfitSetting.Value??"";
   hair=hairSetting.Value??"";
-  string key=outfit+"\n"+hair;
+  string key=outfit+"\n"+hair+(outfitsInScenes.Value?"\n+":"");
   if(sceneHandle!=current||look!=key){Clear();sceneHandle=current;look=key;}
   return outfit.Length!=0||hair.Length!=0;
  }
@@ -249,7 +258,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
     Material[] old=renderer.sharedMaterials,changed=null;
     for(int i=0;i<old.Length;i++){
      if(old[i]==null)continue;
-     Texture replacement=Replacement(old[i].mainTexture,outfit,hair);if(replacement==null)continue;
+     Texture replacement=Dressed(old[i].mainTexture,outfit,hair);if(replacement==null)continue;
      if(changed==null)changed=(Material[])old.Clone();
      var mat=new Material(old[i]){hideFlags=HideFlags.HideAndDontSave};mat.mainTexture=replacement;created.Add(mat);changed[i]=mat;
     }
@@ -276,7 +285,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
    Material previous;
    bool had=skeleton.CustomMaterialOverride.TryGetValue(material,out previous);
    Material basis=previous!=null?previous:material;
-   Texture replacement=Replacement(basis.mainTexture,outfit,hair);
+   Texture replacement=Dressed(basis.mainTexture,outfit,hair);
    if(replacement==null)continue;
    var clone=new Material(basis){hideFlags=HideFlags.HideAndDontSave};
    clone.mainTexture=replacement;
@@ -300,7 +309,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
   foreach(var material in AtlasMaterials(asset)){
    Texture source=material.mainTexture;
    if(source==null||!seen.Add(source))continue;
-   Texture replacement=Replacement(source,outfit,hair);
+   Texture replacement=Dressed(source,outfit,hair);
    if(replacement!=null)binding.pages[source]=replacement;
    if(!graphic.allowMultipleCanvasRenderers){
     if(replacement!=null&&binding.states.Count==0){
@@ -359,6 +368,7 @@ public sealed partial class SceneOutfits : BaseUnityPlugin {
  void OnDestroy(){
   if(outfitSetting!=null)outfitSetting.SettingChanged-=OnLookChanged;
   if(hairSetting!=null)hairSetting.SettingChanged-=OnLookChanged;
+  if(outfitsInScenes!=null)outfitsInScenes.SettingChanged-=OnLookChanged;
   if(instance==this)instance=null;
   if(sceneHooks!=null)sceneHooks.UnpatchSelf();
   Clear();
@@ -434,7 +444,7 @@ public sealed partial class SceneOutfits {
   string outfit,hair;
   RefreshLook(out outfit,out hair);
   short[] leather,green;
-  if((bool)galleryStreamer.GetValue(panel)||!galleryPalettes.TryGetValue(outfit+"/leather",out leather)
+  if(!outfitsInScenes.Value||(bool)galleryStreamer.GetValue(panel)||!galleryPalettes.TryGetValue(outfit+"/leather",out leather)
      ||!galleryPalettes.TryGetValue(outfit+"/green",out green))return;
   var images=galleryImages.GetValue(panel) as IDictionary;
   if(images==null){
